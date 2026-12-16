@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#090d16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="হিসাব খাতা" />
@@ -14,24 +14,29 @@
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
-      --bg: #0b1120;
+      --bg: #090d16;
       --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #334155;
-      --primary: #0d9488;
-      --primary-hover: #0f766e;
-      --primary-soft: rgba(13, 148, 136, 0.15);
+      --surface-elevated: #172033;
+      --surface-glass: rgba(17, 24, 39, 0.82);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --primary: #14b8a6;
+      --primary-dark: #0f766e;
+      --primary-soft: rgba(20, 184, 166, 0.14);
       --text: #f8fafc;
-      --text-muted: #94a3b8;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
       --income: #10b981;
-      --income-soft: rgba(16, 185, 129, 0.15);
-      --expense: #f43f5e;
-      --expense-soft: rgba(244, 63, 94, 0.15);
-      --warning: #f59e0b;
-      --warning-soft: rgba(245, 158, 11, 0.15);
-      --purple: #a855f7;
-      --purple-soft: rgba(168, 85, 247, 0.15);
-      --radius: 16px;
+      --income-soft: rgba(16, 185, 129, 0.14);
+      --expense: #fb7185;
+      --expense-soft: rgba(251, 113, 133, 0.14);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.14);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
     }
 
     * {
@@ -47,40 +52,44 @@
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
-      padding-bottom: 84px;
+      padding-bottom: 96px;
+      overflow-x: hidden;
     }
 
-    /* Login Screen */
+    /* ==================== LOGIN SCREEN ==================== */
     .login-wrapper {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top right, #134e4a 0%, #0b1120 55%);
+      background:
+        radial-gradient(circle at 85% 10%, rgba(20, 184, 166, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 15% 90%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+        var(--bg);
     }
 
     .login-card {
       width: 100%;
-      max-width: 440px;
-      background: rgba(17, 24, 39, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 24px;
+      max-width: 420px;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border-strong);
+      border-radius: 28px;
       padding: 28px 22px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(12px);
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(16px);
     }
 
     .top-badge-row {
       display: flex;
       justify-content: flex-end;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .version-btn {
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
-      color: var(--text-muted);
+      color: var(--text-secondary);
       font-family: inherit;
       font-size: 12px;
       padding: 5px 12px;
@@ -91,47 +100,43 @@
       gap: 6px;
     }
 
-    .version-btn:hover {
-      border-color: var(--primary);
-      color: var(--text);
-    }
-
     .app-logo {
-      width: 64px;
-      height: 64px;
+      width: 68px;
+      height: 68px;
       margin: 0 auto 14px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      border-radius: 20px;
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 25px rgba(20, 184, 166, 0.35);
+      box-shadow: 0 14px 30px rgba(20, 184, 166, 0.32);
     }
 
     .login-title {
       text-align: center;
-      font-size: 26px;
+      font-size: 27px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+      letter-spacing: -0.3px;
     }
 
     .login-title span {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--text-muted);
     }
 
     .login-sub {
       text-align: center;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       font-size: 14px;
       margin-bottom: 20px;
     }
 
     .client-box {
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 14px;
       margin-bottom: 18px;
     }
@@ -141,47 +146,49 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
+      color: var(--text-secondary);
     }
 
     .api-pill {
       font-size: 11px;
       color: #5eead4;
-      background: rgba(20, 184, 166, 0.15);
+      background: var(--primary-soft);
       padding: 2px 8px;
       border-radius: 8px;
     }
 
     .input-field {
       width: 100%;
-      background: #0f172a;
-      border: 1px solid var(--border);
+      background: #0b101b;
+      border: 1px solid var(--border-strong);
       color: var(--text);
-      padding: 11px 12px;
-      border-radius: 12px;
-      font-size: 13px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .input-field:focus {
-      border-color: #14b8a6;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
     }
 
     .helper-note {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       margin-top: 8px;
     }
 
     .btn-google {
       width: 100%;
-      background: linear-gradient(135deg, #0d9488, #0f766e);
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
       color: #fff;
       border: none;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px 18px;
       font-family: inherit;
       font-size: 16px;
@@ -191,8 +198,8 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35);
-      transition: transform 0.15s, opacity 0.15s;
+      box-shadow: 0 10px 25px rgba(20, 184, 166, 0.3);
+      transition: transform 0.15s;
     }
 
     .btn-google:active {
@@ -205,7 +212,7 @@
       gap: 12px;
       margin: 16px 0;
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .divider::before,
@@ -218,10 +225,10 @@
 
     .btn-offline {
       width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 12px 16px;
       font-family: inherit;
       font-size: 14px;
@@ -237,16 +244,16 @@
       margin-top: 14px;
       padding: 10px 12px;
       border-radius: 12px;
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fcd34d;
+      background: var(--warning-soft);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fde68a;
       font-size: 12px;
       display: none;
     }
 
-    /* Main App Layout */
+    /* ==================== APP SHELL & HEADER ==================== */
     .app-container {
-      max-width: 740px;
+      max-width: 640px;
       margin: 0 auto;
       display: none;
     }
@@ -255,10 +262,11 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(11, 17, 32, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(9, 13, 22, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 12px 16px 10px;
     }
 
     .header-top {
@@ -266,38 +274,43 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .brand-info {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-mini-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
       background: linear-gradient(135deg, #14b8a6, #0f766e);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(20, 184, 166, 0.25);
     }
 
     .brand-title {
       font-size: 18px;
       font-weight: 700;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .user-status {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #5eead4;
       display: flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .status-dot {
@@ -305,46 +318,51 @@
       height: 7px;
       border-radius: 50%;
       background: #10b981;
-      display: inline-block;
+      flex-shrink: 0;
     }
 
     .header-actions {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      flex-shrink: 0;
     }
 
-    .chip-btn {
-      background: var(--surface-2);
+    .icon-pill-btn {
+      background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 10px;
+      color: var(--text-secondary);
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 11px;
       font-family: inherit;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       text-decoration: none;
+      transition: background 0.15s;
     }
 
-    .chip-btn.sheet-link {
+    .icon-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-pill-btn.sheet-link {
       background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.4);
+      border-color: rgba(16, 185, 129, 0.35);
       color: #6ee7b7;
     }
 
-    /* Sub-sheet Month Switcher */
+    /* Month Selector Strip */
     .month-bar {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
       scrollbar-width: none;
     }
 
@@ -353,13 +371,13 @@
     }
 
     .month-tab {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       color: var(--text-muted);
       padding: 6px 14px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
@@ -367,13 +385,15 @@
     }
 
     .month-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
+      background: #f8fafc;
+      border-color: #f8fafc;
+      color: #090d16;
+      box-shadow: 0 4px 12px rgba(248, 250, 252, 0.15);
     }
 
     .month-tab.add-month {
       border-style: dashed;
+      border-color: rgba(20, 184, 166, 0.45);
       color: #5eead4;
     }
 
@@ -381,233 +401,314 @@
       padding: 16px;
     }
 
-    /* Summary Cards */
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
+    /* ==================== TAB VIEWS ==================== */
+    .tab-view {
+      display: none;
+      animation: fadeIn 0.2s ease;
     }
 
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 12px;
+    .tab-view.active {
+      display: block;
     }
 
-    .stat-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .stat-value {
-      font-size: 18px;
+    /* ==================== HERO WALLET CARD ==================== */
+    .hero-wallet {
+      background: linear-gradient(135deg, #0f766e 0%, #065f46 52%, #064e3b 100%);
+      border: 1px solid rgba(94, 234, 212, 0.25);
+      border-radius: 26px;
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -15px rgba(15, 118, 110, 0.45);
+    }
+
+    .hero-wallet::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -30px;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .hero-label {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+      font-weight: 500;
+    }
+
+    .hero-month-badge {
+      background: rgba(0, 0, 0, 0.24);
+      color: #ccfbf1;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-balance {
+      font-size: 34px;
       font-weight: 700;
-      word-break: break-word;
+      color: #ffffff;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 14px;
     }
 
-    .stat-income .stat-value { color: var(--income); }
-    .stat-expense .stat-value { color: var(--expense); }
-    .stat-balance .stat-value { color: #38bdf8; }
-
-    /* Carry-Forward Persistent Loan Overview Strip */
-    .loan-summary-strip {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .hero-ratio-wrap {
       margin-bottom: 16px;
     }
 
-    .loan-stat-card {
-      background: linear-gradient(145deg, #161f33, #111827);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: var(--radius);
-      padding: 13px 14px;
-      position: relative;
+    .hero-ratio-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 5px;
+    }
+
+    .ratio-bar-bg {
+      height: 7px;
+      background: rgba(0, 0, 0, 0.28);
+      border-radius: 999px;
       overflow: hidden;
+      display: flex;
     }
 
-    .loan-stat-card.receivable {
-      border-color: rgba(168, 85, 247, 0.38);
+    .ratio-income {
+      background: #6ee7b7;
+      height: 100%;
+      transition: width 0.35s ease;
     }
 
-    .loan-stat-top {
+    .ratio-expense {
+      background: #fda4af;
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    .hero-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hero-mini-box {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-mini-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .hero-mini-icon.inc {
+      background: rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+    }
+
+    .hero-mini-icon.exp {
+      background: rgba(251, 113, 133, 0.25);
+      color: #fda4af;
+    }
+
+    .hero-mini-label {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .hero-mini-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* ==================== QUICK ACTION STRIP ==================== */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .qa-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      transition: transform 0.15s, border-color 0.2s;
+    }
+
+    .qa-btn:active {
+      transform: scale(0.96);
+    }
+
+    .qa-icon-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .qa-btn.exp .qa-icon-circle {
+      background: var(--expense-soft);
+      color: var(--expense);
+    }
+
+    .qa-btn.inc .qa-icon-circle {
+      background: var(--income-soft);
+      color: var(--income);
+    }
+
+    .qa-btn.loan .qa-icon-circle {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .qa-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* ==================== SECTION HEADERS & CARDS ==================== */
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 4px;
+      margin-bottom: 10px;
+      gap: 8px;
     }
 
-    .loan-stat-label {
-      font-size: 12px;
-      color: #fcd34d;
-      font-weight: 600;
-    }
-
-    .loan-stat-card.receivable .loan-stat-label {
-      color: #d8b4fe;
-    }
-
-    .carry-badge {
-      font-size: 10px;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fde68a;
-      padding: 1px 7px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .loan-stat-card.receivable .carry-badge {
-      background: rgba(168, 85, 247, 0.18);
-      color: #e9d5ff;
-    }
-
-    .loan-stat-value {
-      font-size: 19px;
+    .section-title {
+      font-size: 16px;
       font-weight: 700;
-      color: #fbbf24;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .loan-stat-card.receivable .loan-stat-value {
-      color: #c084fc;
+    .link-action {
+      background: none;
+      border: none;
+      color: #5eead4;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .loan-stat-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    /* Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-lg);
       padding: 16px;
       margin-bottom: 16px;
     }
 
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .type-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .type-btn {
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .type-btn.active-expense {
-      background: var(--expense-soft);
-      border-color: var(--expense);
-      color: #fda4af;
-    }
-
-    .type-btn.active-income {
-      background: var(--income-soft);
-      border-color: var(--income);
-      color: #6ee7b7;
-    }
-
-    .type-btn.active-loan-taken {
-      background: var(--warning-soft);
-      border-color: var(--warning);
-      color: #fcd34d;
-    }
-
-    .type-btn.active-loan-given {
-      background: var(--purple-soft);
-      border-color: var(--purple);
-      color: #e9d5ff;
-    }
-
-    .form-grid {
+    /* ==================== CARRY-FORWARD LOAN OVERVIEW ==================== */
+    .loan-overview-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 16px;
     }
 
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+    .loan-pill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s;
     }
 
-    .cat-label-row {
+    .loan-pill-card.debt {
+      border-left: 3px solid var(--warning);
+    }
+
+    .loan-pill-card.receivable {
+      border-left: 3px solid var(--purple);
+    }
+
+    .loan-pill-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 4px;
-      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
-    .cat-label-row label {
-      margin-bottom: 0;
+    .carry-tag {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
     }
 
-    .mini-cat-btn {
-      background: var(--primary-soft);
-      border: 1px solid rgba(20, 184, 166, 0.45);
-      color: #5eead4;
-      font-family: inherit;
+    .loan-pill-amount {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--warning);
+      line-height: 1.2;
+    }
+
+    .loan-pill-card.receivable .loan-pill-amount {
+      color: var(--purple);
+    }
+
+    .loan-pill-sub {
       font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
+      color: var(--text-muted);
+      margin-top: 3px;
     }
 
-    .mini-cat-btn:hover {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-submit {
-      width: 100%;
-      margin-top: 6px;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 13px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-submit:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    /* Loan List Cards inside Dashboard */
+    /* ==================== LOAN CARDS ==================== */
     .loan-list {
       display: flex;
       flex-direction: column;
@@ -615,15 +716,14 @@
     }
 
     .loan-item {
-      background: var(--surface-2);
-      border: 1px solid rgba(71, 85, 105, 0.75);
-      border-radius: 14px;
-      padding: 13px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
     }
 
     .loan-item.paid-item {
-      opacity: 0.72;
-      border-style: dashed;
+      opacity: 0.65;
     }
 
     .loan-item-header {
@@ -631,17 +731,12 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .loan-title-wrap {
-      min-width: 0;
+      margin-bottom: 10px;
     }
 
     .loan-name {
       font-size: 15px;
       font-weight: 700;
-      color: var(--text);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -649,25 +744,25 @@
     }
 
     .loan-dir-pill {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
-      padding: 1px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
     }
 
     .loan-dir-pill.taken {
       background: var(--warning-soft);
-      color: #fcd34d;
+      color: var(--warning);
     }
 
     .loan-dir-pill.given {
       background: var(--purple-soft);
-      color: #e9d5ff;
+      color: var(--purple);
     }
 
     .loan-dir-pill.done {
       background: var(--income-soft);
-      color: #6ee7b7;
+      color: var(--income);
     }
 
     .loan-sub-meta {
@@ -680,17 +775,16 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      background: rgba(15, 23, 42, 0.65);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-bottom: 8px;
-      font-size: 12px;
+      background: rgba(9, 13, 22, 0.55);
+      border-radius: 12px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
     }
 
     .loan-amt-col span {
       display: block;
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 10.5px;
     }
 
     .loan-amt-col strong {
@@ -699,8 +793,8 @@
     }
 
     .loan-progress-bg {
-      height: 7px;
-      background: #0f172a;
+      height: 6px;
+      background: #090d16;
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 8px;
@@ -717,12 +811,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .loan-emi-hint {
-      font-size: 11px;
+      font-size: 11.5px;
       color: #5eead4;
     }
 
@@ -730,70 +819,75 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-left: auto;
+      flex-shrink: 0;
     }
 
     .pay-emi-btn {
-      background: linear-gradient(135deg, #0d9488, #0f766e);
-      color: #fff;
+      background: var(--primary);
+      color: #042f2e;
       border: none;
-      padding: 5px 11px;
-      border-radius: 9px;
+      padding: 6px 11px;
+      border-radius: 10px;
       font-family: inherit;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    /* Progress / Ratio Bar */
-    .ratio-bar-bg {
-      height: 10px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
+    /* ==================== TRANSACTION ITEMS & SEARCH ==================== */
+    .search-filter-bar {
       display: flex;
-      margin: 10px 0 6px;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .ratio-income {
-      background: var(--income);
-      height: 100%;
-      transition: width 0.3s;
+    .search-input-wrap {
+      position: relative;
     }
 
-    .ratio-expense {
-      background: var(--expense);
-      height: 100%;
-      transition: width 0.3s;
+    .search-input-wrap input {
+      padding-left: 36px;
     }
 
-    /* Transaction List */
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
     .filter-pills {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .filter-pill {
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
       font-size: 12px;
+      font-weight: 600;
       font-family: inherit;
       cursor: pointer;
     }
 
     .filter-pill.active {
       background: var(--primary-soft);
-      border-color: var(--primary);
+      border-color: rgba(20, 184, 166, 0.45);
       color: #5eead4;
     }
 
     .tx-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .tx-item {
@@ -801,28 +895,28 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--surface-2);
-      border: 1px solid rgba(51, 65, 85, 0.7);
-      border-radius: 14px;
-      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      transition: background 0.15s;
     }
 
     .tx-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
     }
 
     .tx-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 16px;
+      font-size: 18px;
       flex-shrink: 0;
     }
 
@@ -841,8 +935,9 @@
     }
 
     .tx-cat {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -851,6 +946,9 @@
     .tx-meta {
       font-size: 12px;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tx-right {
@@ -871,66 +969,227 @@
 
     .action-icon-btn {
       border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
 
     .edit-btn {
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.12);
       color: #7dd3fc;
     }
 
     .del-btn {
-      background: rgba(244, 63, 94, 0.14);
+      background: rgba(251, 113, 133, 0.12);
       color: #fda4af;
     }
 
     .empty-state {
       text-align: center;
-      padding: 22px 14px;
+      padding: 28px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 18px;
       color: var(--text-muted);
       font-size: 13px;
     }
 
-    /* Toast */
-    .toast {
+    /* ==================== BOTTOM NAVIGATION BAR ==================== */
+    .bottom-nav {
       position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #1e293b;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(13, 19, 32, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto 1fr;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 0;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    .nav-item.active {
+      color: #5eead4;
+    }
+
+    .nav-item svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .fab-add-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #14b8a6, #0d9488);
+      border: none;
       color: #fff;
-      border: 1px solid #14b8a6;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      z-index: 130;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      transition: transform 0.25s ease;
-      max-width: 90%;
-      text-align: center;
+      font-size: 26px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin: -18px 8px 0;
+      box-shadow: 0 10px 24px rgba(20, 184, 166, 0.45);
+      transition: transform 0.15s;
     }
 
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
+    .fab-add-btn:active {
+      transform: scale(0.93);
     }
 
-    /* Modal */
+    /* ==================== FORMS & MODALS ==================== */
+    .type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: #0b101b;
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .type-btn {
+      padding: 9px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .type-btn.active-expense {
+      background: var(--expense-soft);
+      color: #fda4af;
+    }
+
+    .type-btn.active-income {
+      background: var(--income-soft);
+      color: #6ee7b7;
+    }
+
+    .type-btn.active-loan-taken {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .type-btn.active-loan-given {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .cat-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+
+    .cat-label-row label {
+      margin-bottom: 0;
+    }
+
+    .mini-cat-btn {
+      background: var(--primary-soft);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      color: #5eead4;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 8px;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.25);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(3, 6, 12, 0.8);
+      backdrop-filter: blur(6px);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 16px;
+      padding: 0;
       z-index: 95;
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 16px;
+      }
     }
 
     .modal-backdrop.open {
@@ -939,14 +1198,27 @@
 
     .modal-box {
       width: 100%;
-      max-width: 450px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-      max-height: 90vh;
+      max-width: 460px;
+      background: #131b2e;
+      border: 1px solid var(--border-strong);
+      border-radius: 24px 24px 0 0;
+      padding: 20px 20px calc(22px + env(safe-area-inset-bottom));
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+      max-height: 92vh;
       overflow-y: auto;
+      animation: slideUp 0.22s ease;
+    }
+
+    @media (min-width: 520px) {
+      .modal-box {
+        border-radius: 24px;
+        padding-bottom: 22px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
     }
 
     .modal-header {
@@ -957,12 +1229,12 @@
     }
 
     .close-modal {
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid var(--border);
-      color: var(--text);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       cursor: pointer;
     }
 
@@ -970,7 +1242,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       padding: 10px 12px;
       border-radius: 12px;
@@ -983,10 +1255,8 @@
       width: 17px;
       height: 17px;
       accent-color: var(--primary);
-      cursor: pointer;
     }
 
-    /* Custom Category Manager List */
     .cat-add-row {
       display: flex;
       gap: 8px;
@@ -995,13 +1265,13 @@
 
     .cat-add-btn {
       background: var(--primary);
-      color: #fff;
+      color: #042f2e;
       border: none;
       border-radius: 12px;
       padding: 0 16px;
       font-family: inherit;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -1010,16 +1280,15 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 250px;
+      max-height: 240px;
       overflow-y: auto;
-      padding-right: 2px;
     }
 
     .cat-manage-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       padding: 9px 12px;
       border-radius: 12px;
@@ -1037,12 +1306,32 @@
       color: var(--text-muted);
     }
 
-    @media (max-width: 460px) {
-      .summary-grid {
-        grid-template-columns: 1fr;
-      }
-      .loan-summary-strip {
-        grid-template-columns: 1fr;
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--primary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 130;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 420px) {
+      .hero-balance {
+        font-size: 29px;
       }
       .form-grid {
         grid-template-columns: 1fr;
@@ -1057,12 +1346,12 @@
     <div class="login-card">
       <div class="top-badge-row">
         <button class="version-btn" onclick="openUpdateModal()">
-          <span>↻</span> <span id="loginVersionLabel">v3.0.0 • আপডেট</span>
+          <span>↻</span> <span id="loginVersionLabel">v3.1.0 • আপডেট</span>
         </button>
       </div>
 
       <div class="app-logo">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="5" width="20" height="14" rx="3"></rect>
           <line x1="2" y1="10" x2="22" y2="10"></line>
           <circle cx="17" cy="14.5" r="1.2" fill="#ffffff"></circle>
@@ -1070,7 +1359,7 @@
       </div>
 
       <h1 class="login-title">হিসাব খাতা <span>(Hisab Khata)</span></h1>
-      <p class="login-sub">আপনার Gmail দিয়ে লগইন করলে Google Drive-এ প্রতি মাসের আয়-ব্যয় এবং দীর্ঘমেয়াদি অপরিশোধিত লোন ও দেনা-পাওনা অটো-সিঙ্ক হয়ে সেভ থাকবে।</p>
+      <p class="login-sub">আপনার Gmail দিয়ে লগইন করলে Google Drive-এ প্রতি মাসের আয়-ব্যয় এবং দীর্ঘমেয়াদি লোন ও দেনা-পাওনা অটো-সিঙ্ক হয়ে সেভ থাকবে।</p>
 
       <div class="client-box">
         <div class="client-box-header">
@@ -1117,7 +1406,7 @@
               <line x1="2" y1="10" x2="22" y2="10"></line>
             </svg>
           </div>
-          <div>
+          <div style="min-width:0;">
             <div class="brand-title">হিসাব খাতা</div>
             <div class="user-status" id="userStatusText">
               <span class="status-dot"></span> <span>সংযুক্ত হচ্ছে...</span>
@@ -1126,12 +1415,11 @@
         </div>
 
         <div class="header-actions">
-          <a id="openSheetLink" href="#" target="_blank" class="chip-btn sheet-link" style="display:none;">
-            📊 Google Sheet
+          <a id="openSheetLink" href="#" target="_blank" class="icon-pill-btn sheet-link" style="display:none;">
+            📊 Sheet
           </a>
-          <button class="chip-btn" onclick="syncNow()" id="syncBtn">🔄 সিঙ্ক</button>
-          <button class="chip-btn" onclick="openUpdateModal()">↻ v3.0.0</button>
-          <button class="chip-btn" onclick="logoutApp()">লগআউট</button>
+          <button class="icon-pill-btn" onclick="syncNow()" id="syncBtn">🔄 সিঙ্ক</button>
+          <button class="icon-pill-btn" onclick="logoutApp()">লগআউট</button>
         </div>
       </div>
 
@@ -1140,123 +1428,216 @@
     </header>
 
     <main class="main-content">
-      <!-- Monthly Summary -->
-      <div class="summary-grid">
-        <div class="stat-card stat-income">
-          <div class="stat-label">মোট আয় (<span class="active-month-label"></span>)</div>
-          <div class="stat-value" id="totalIncomeEl">৳ ০</div>
-        </div>
-        <div class="stat-card stat-expense">
-          <div class="stat-label">মোট খরচ (<span class="active-month-label"></span>)</div>
-          <div class="stat-value" id="totalExpenseEl">৳ ০</div>
-        </div>
-        <div class="stat-card stat-balance">
-          <div class="stat-label">অবশিষ্ট সঞ্চয়</div>
-          <div class="stat-value" id="netBalanceEl">৳ ০</div>
-        </div>
-      </div>
 
-      <!-- Carry-Forward Unpaid Loan & Dena-Paona Summary (Always Visible Across All Months) -->
-      <div class="loan-summary-strip">
-        <div class="loan-stat-card">
-          <div class="loan-stat-top">
-            <span class="loan-stat-label">🏦 অপরিশোধিত লোন (দেনা)</span>
-            <span class="carry-badge">সব মাস চলমান</span>
+      <!-- TAB 1: HOME DASHBOARD -->
+      <section id="tabHome" class="tab-view active">
+        <!-- Hero Wallet Card -->
+        <div class="hero-wallet">
+          <div class="hero-top-row">
+            <span class="hero-label">অবশিষ্ট সঞ্চয় (Net Balance)</span>
+            <span class="hero-month-badge active-month-label"></span>
           </div>
-          <div class="loan-stat-value" id="totalUnpaidLoanTakenEl">৳ ০</div>
-          <div class="loan-stat-sub" id="unpaidLoanTakenCountEl">০টি চলমান লোন বাকি আছে</div>
-        </div>
+          <div class="hero-balance" id="netBalanceEl">৳ ০</div>
 
-        <div class="loan-stat-card receivable">
-          <div class="loan-stat-top">
-            <span class="loan-stat-label">🤝 অপরিশোধিত পাওনা (পাবো)</span>
-            <span class="carry-badge">সব মাস চলমান</span>
-          </div>
-          <div class="loan-stat-value" id="totalUnpaidLoanGivenEl">৳ ০</div>
-          <div class="loan-stat-sub" id="unpaidLoanGivenCountEl">০টি বকেয়া পাওনা আছে</div>
-        </div>
-      </div>
-
-      <!-- Active Carry-Forward Loans & Installment Tracker Section -->
-      <div class="card" style="border-color: rgba(245, 158, 11, 0.35);">
-        <div class="card-title">
-          <span>💳 চলমান লোন ও কিস্তি (অপরিশোধিত ব্যালেন্স)</span>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <button type="button" class="filter-pill active" id="loanFilterActiveBtn" onclick="setLoanFilter('ACTIVE', this)">বাকি (Active)</button>
-            <button type="button" class="filter-pill" id="loanFilterAllBtn" onclick="setLoanFilter('ALL', this)">সব</button>
-            <button type="button" class="mini-cat-btn" style="padding:5px 10px; font-size:12px;" onclick="openLoanModal()">+ নতুন লোন</button>
-          </div>
-        </div>
-        <div id="loanListContainer" class="loan-list"></div>
-      </div>
-
-      <!-- Income vs Expense Ratio -->
-      <div class="card" style="padding: 12px 16px;">
-        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted);">
-          <span>আয় বনাম ব্যয় অনুপাত (<span class="active-month-label"></span>)</span>
-          <span id="ratioText">০% ব্যয়</span>
-        </div>
-        <div class="ratio-bar-bg">
-          <div class="ratio-income" id="incomeBar" style="width: 50%"></div>
-          <div class="ratio-expense" id="expenseBar" style="width: 50%"></div>
-        </div>
-      </div>
-
-      <!-- Add New Entry Form -->
-      <div class="card">
-        <div class="card-title">
-          <span>নতুন হিসাব যোগ করুন</span>
-          <span style="font-size:12px; color:#5eead4; font-weight:500;" id="targetSheetHint">Sub-Sheet: Auto</span>
-        </div>
-
-        <div class="type-toggle">
-          <button type="button" id="btnTypeExpense" class="type-btn active-expense" onclick="setEntryType('Expense')">➖ খরচ (Expense)</button>
-          <button type="button" id="btnTypeIncome" class="type-btn" onclick="setEntryType('Income')">➕ আয় (Income)</button>
-        </div>
-
-        <form onsubmit="handleAddTransaction(event)">
-          <div class="form-grid">
-            <div class="form-group">
-              <label>তারিখ (মাস অনুযায়ী Sub-Sheet হবে)</label>
-              <input type="date" id="txDate" class="input-field" required />
+          <div class="hero-ratio-wrap">
+            <div class="hero-ratio-meta">
+              <span>আয় বনাম ব্যয়</span>
+              <span id="ratioText">০% ব্যয়</span>
             </div>
-            <div class="form-group">
-              <label>পরিমাণ (টাকা)</label>
-              <input type="number" id="txAmount" class="input-field" placeholder="যেমন: 500" min="1" step="any" required />
+            <div class="ratio-bar-bg">
+              <div class="ratio-income" id="incomeBar" style="width: 50%"></div>
+              <div class="ratio-expense" id="expenseBar" style="width: 50%"></div>
             </div>
           </div>
 
-          <div class="form-grid">
-            <div class="form-group">
-              <div class="cat-label-row">
-                <label>ক্যাটাগরি</label>
-                <button type="button" class="mini-cat-btn" onclick="openCategoryModal(state.entryType, 'add')">+ নতুন তৈরি</button>
+          <div class="hero-split-grid">
+            <div class="hero-mini-box">
+              <div class="hero-mini-icon inc">↓</div>
+              <div>
+                <div class="hero-mini-label">মোট আয়</div>
+                <div class="hero-mini-val" id="totalIncomeEl">৳ ০</div>
               </div>
-              <select id="txCategory" class="input-field" onchange="handleCategorySelectChange(this, 'add')"></select>
             </div>
-            <div class="form-group">
-              <label>বিবরণ (ঐচ্ছিক)</label>
-              <input type="text" id="txDesc" class="input-field" placeholder="যেমন: বাজার খরচ / বেতন" />
+            <div class="hero-mini-box">
+              <div class="hero-mini-icon exp">↑</div>
+              <div>
+                <div class="hero-mini-label">মোট খরচ</div>
+                <div class="hero-mini-val" id="totalExpenseEl">৳ ০</div>
+              </div>
             </div>
-          </div>
-
-          <button type="submit" class="btn-submit" id="saveTxBtn">✅ হিসাব সেভ করুন</button>
-        </form>
-      </div>
-
-      <!-- Transaction History -->
-      <div class="card">
-        <div class="card-title">
-          <span>লেনদেনের তালিকা (<span class="active-month-label"></span>)</span>
-          <div class="filter-pills">
-            <button class="filter-pill active" onclick="setFilter('ALL', this)">সব</button>
-            <button class="filter-pill" onclick="setFilter('Income', this)">আয়</button>
-            <button class="filter-pill" onclick="setFilter('Expense', this)">ব্যয়</button>
           </div>
         </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions-grid">
+          <button type="button" class="qa-btn exp" onclick="openAddTxModal('Expense')">
+            <div class="qa-icon-circle">➖</div>
+            <span class="qa-label">খরচ লিখুন</span>
+          </button>
+          <button type="button" class="qa-btn inc" onclick="openAddTxModal('Income')">
+            <div class="qa-icon-circle">➕</div>
+            <span class="qa-label">আয় লিখুন</span>
+          </button>
+          <button type="button" class="qa-btn loan" onclick="openLoanModal()">
+            <div class="qa-icon-circle">💳</div>
+            <span class="qa-label">নতুন লোন</span>
+          </button>
+        </div>
+
+        <!-- Carry-Forward Unpaid Loan & Dena-Paona Snapshot -->
+        <div class="section-head">
+          <span class="section-title">🏦 চলমান লোন ও দেনা-পাওনা</span>
+          <button type="button" class="link-action" onclick="switchBottomTab('loans')">সব দেখুন →</button>
+        </div>
+
+        <div class="loan-overview-grid">
+          <div class="loan-pill-card debt" onclick="switchBottomTab('loans')">
+            <div class="loan-pill-head">
+              <span>অপরিশোধিত লোন</span>
+              <span class="carry-tag">দেনা</span>
+            </div>
+            <div class="loan-pill-amount" id="totalUnpaidLoanTakenEl">৳ ০</div>
+            <div class="loan-pill-sub" id="unpaidLoanTakenCountEl">০টি লোন বাকি</div>
+          </div>
+
+          <div class="loan-pill-card receivable" onclick="switchBottomTab('loans')">
+            <div class="loan-pill-head">
+              <span>বকেয়া পাওনা</span>
+              <span class="carry-tag">পাবো</span>
+            </div>
+            <div class="loan-pill-amount" id="totalUnpaidLoanGivenEl">৳ ০</div>
+            <div class="loan-pill-sub" id="unpaidLoanGivenCountEl">০টি পাওনা বাকি</div>
+          </div>
+        </div>
+
+        <!-- Recent Transactions on Home -->
+        <div class="section-head">
+          <span class="section-title">সাম্প্রতিক লেনদেন (<span class="active-month-label"></span>)</span>
+          <button type="button" class="link-action" onclick="switchBottomTab('transactions')">সব লেনদেন →</button>
+        </div>
+        <div id="homeTxListContainer" class="tx-list"></div>
+      </section>
+
+      <!-- TAB 2: ALL TRANSACTIONS -->
+      <section id="tabTransactions" class="tab-view">
+        <div class="section-head">
+          <span class="section-title">📑 লেনদেনের তালিকা (<span class="active-month-label"></span>)</span>
+          <button type="button" class="mini-cat-btn" onclick="openAddTxModal('Expense')">+ নতুন যোগ</button>
+        </div>
+
+        <div class="search-filter-bar">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="txSearchInput" class="input-field" placeholder="ক্যাটাগরি, বিবরণ বা টাকা লিখে খুঁজুন..." oninput="renderDashboard()" />
+          </div>
+          <div class="filter-pills">
+            <button class="filter-pill active" onclick="setFilter('ALL', this)">সব লেনদেন</button>
+            <button class="filter-pill" onclick="setFilter('Income', this)">➕ শুধু আয়</button>
+            <button class="filter-pill" onclick="setFilter('Expense', this)">➖ শুধু ব্যয়</button>
+          </div>
+        </div>
+
         <div id="txListContainer" class="tx-list"></div>
-      </div>
+      </section>
+
+      <!-- TAB 3: LOANS & DENA-PAONA -->
+      <section id="tabLoans" class="tab-view">
+        <div class="section-head">
+          <span class="section-title">💳 লোন ও দেনা-পাওনা ট্র্যাকার</span>
+          <button type="button" class="mini-cat-btn" style="padding:5px 10px; font-size:12px;" onclick="openLoanModal()">+ নতুন লোন</button>
+        </div>
+
+        <div class="filter-pills" style="margin-bottom:12px;">
+          <button type="button" class="filter-pill active" id="loanFilterActiveBtn" onclick="setLoanFilter('ACTIVE', this)">চলমান বাকি (Active)</button>
+          <button type="button" class="filter-pill" id="loanFilterAllBtn" onclick="setLoanFilter('ALL', this)">সব লোন (পরিশোধিতসহ)</button>
+        </div>
+
+        <div id="loanListContainer" class="loan-list"></div>
+      </section>
+
     </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-item active" id="navHome" onclick="switchBottomTab('home')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>হোম</span>
+        </button>
+
+        <button type="button" class="nav-item" id="navTransactions" onclick="switchBottomTab('transactions')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6"></line>
+            <line x1="8" y1="12" x2="21" y2="12"></line>
+            <line x1="8" y1="18" x2="21" y2="18"></line>
+            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+          <span>লেনদেন</span>
+        </button>
+
+        <button type="button" class="fab-add-btn" title="নতুন হিসাব যোগ করুন" onclick="openAddTxModal(state.entryType)">+</button>
+
+        <button type="button" class="nav-item" id="navLoans" onclick="switchBottomTab('loans')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+            <line x1="2" y1="10" x2="22" y2="10"></line>
+          </svg>
+          <span>লোন খাতা</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ADD NEW TRANSACTION BOTTOM SHEET MODAL -->
+  <div id="addTxModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size:17px;">নতুন হিসাব যোগ করুন</h3>
+          <span style="font-size:11.5px; color:#5eead4;" id="targetSheetHint">Sub-Sheet: Auto</span>
+        </div>
+        <button class="close-modal" onclick="closeAddTxModal()">✕</button>
+      </div>
+
+      <div class="type-toggle">
+        <button type="button" id="btnTypeExpense" class="type-btn active-expense" onclick="setEntryType('Expense')">➖ খরচ (Expense)</button>
+        <button type="button" id="btnTypeIncome" class="type-btn" onclick="setEntryType('Income')">➕ আয় (Income)</button>
+      </div>
+
+      <form onsubmit="handleAddTransaction(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>তারিখ</label>
+            <input type="date" id="txDate" class="input-field" required />
+          </div>
+          <div class="form-group">
+            <label>পরিমাণ (টাকা)</label>
+            <input type="number" id="txAmount" class="input-field" placeholder="যেমন: 500" min="1" step="any" required />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <div class="cat-label-row">
+              <label>ক্যাটাগরি</label>
+              <button type="button" class="mini-cat-btn" onclick="openCategoryModal(state.entryType, 'add')">+ নতুন তৈরি</button>
+            </div>
+            <select id="txCategory" class="input-field" onchange="handleCategorySelectChange(this, 'add')"></select>
+          </div>
+          <div class="form-group">
+            <label>বিবরণ (ঐচ্ছিক)</label>
+            <input type="text" id="txDesc" class="input-field" placeholder="যেমন: বাজার খরচ / বেতন" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="saveTxBtn">✅ হিসাব সেভ করুন</button>
+      </form>
+    </div>
   </div>
 
   <!-- ADD / EDIT LOAN MODAL -->
@@ -1324,9 +1705,9 @@
         <button class="close-modal" onclick="closePayLoanModal()">✕</button>
       </div>
 
-      <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; font-size:13px;">
+      <div style="background:rgba(255,255,255,0.04); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:12px; font-size:13px;">
         <div style="font-weight:700; font-size:15px; margin-bottom:4px;" id="payLoanNameDisplay"></div>
-        <div style="color:var(--text-muted);" id="payLoanBalanceDisplay"></div>
+        <div style="color:var(--text-secondary);" id="payLoanBalanceDisplay"></div>
       </div>
 
       <form onsubmit="handlePayLoanInstallment(event)">
@@ -1385,7 +1766,7 @@
 
       <div class="cat-reset-row">
         <span>যেকোনো ক্যাটাগরি যোগ বা ডিলিট করতে পারবেন</span>
-        <button type="button" class="chip-btn" onclick="resetDefaultCategories()">↺ ডিফল্ট রিসেট</button>
+        <button type="button" class="icon-pill-btn" onclick="resetDefaultCategories()">↺ ডিফল্ট রিসেট</button>
       </div>
     </div>
   </div>
@@ -1439,13 +1820,13 @@
   <div id="updateModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 style="font-size:17px;">অ্যাপ আপডেট ও ভার্সন (v3.0.0)</h3>
+        <h3 style="font-size:17px;">অ্যাপ আপডেট ও ভার্সন (v3.1.0)</h3>
         <button class="close-modal" onclick="closeUpdateModal()">✕</button>
       </div>
-      <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+      <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">
         অ্যাপটি GitHub Pages বা ওয়েব লিংকে হোস্ট করা থাকলে নতুন ভার্সন আপলোড করলেই অটো-আপডেট হয়ে যাবে।
       </p>
-      <div style="background:var(--surface-2); padding:12px; border-radius:12px; margin-bottom:12px;">
+      <div style="background:rgba(255,255,255,0.04); padding:12px; border-radius:12px; margin-bottom:12px;">
         <label style="display:flex; align-items:center; justify-content:space-between; font-size:13px; cursor:pointer;">
           <span>স্বয়ংক্রিয় অটো-আপডেট চালু রাখুন</span>
           <input type="checkbox" id="autoUpdateToggle" checked onchange="toggleAutoUpdate()" />
@@ -1482,7 +1863,7 @@
     // ==========================================
     // CONFIGURATION & PWA SETUP
     // ==========================================
-    const APP_VERSION = "3.0.0";
+    const APP_VERSION = "3.1.0";
     const DEFAULT_CLIENT_ID = "1037473794760-f8pb0hae3ujp30gc4kasb1e10pn2cole.apps.googleusercontent.com";
     const SPREADSHEET_TITLE = "হিসাব খাতা (Hisab Khata)";
     const SCOPES = "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/userinfo.email";
@@ -1558,8 +1939,8 @@
         short_name: "হিসাব খাতা",
         start_url: window.location.href,
         display: "standalone",
-        background_color: "#0b1120",
-        theme_color: "#0f766e",
+        background_color: "#090d16",
+        theme_color: "#090d16",
         icons: [
           { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
           { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
@@ -1611,6 +1992,37 @@
       }
     });
 
+    function switchBottomTab(tabName) {
+      document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
+
+      if (tabName === "transactions") {
+        document.getElementById("tabTransactions").classList.add("active");
+        document.getElementById("navTransactions").classList.add("active");
+      } else if (tabName === "loans") {
+        document.getElementById("tabLoans").classList.add("active");
+        document.getElementById("navLoans").classList.add("active");
+      } else {
+        document.getElementById("tabHome").classList.add("active");
+        document.getElementById("navHome").classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openAddTxModal(type) {
+      setEntryType(type || "Expense");
+      if (!document.getElementById("txDate").value) {
+        document.getElementById("txDate").value = getTodayISO();
+      }
+      updateTargetSheetHint();
+      document.getElementById("addTxModal").classList.add("open");
+      setTimeout(() => document.getElementById("txAmount").focus(), 120);
+    }
+
+    function closeAddTxModal() {
+      document.getElementById("addTxModal").classList.remove("open");
+    }
+
     function waitForGoogleAndSilentRefresh() {
       let attempts = 0;
       const timer = setInterval(() => {
@@ -1634,7 +2046,7 @@
 
     function showReconnectBanner() {
       document.getElementById("userStatusText").innerHTML =
-        `<span class="status-dot" style="background:#f43f5e;"></span> <span>সেশন মেয়াদ শেষ • <a href="#" onclick="reconnectNow(event)" style="color:#5eead4; text-decoration:underline;">পুনরায় কানেক্ট করুন</a></span>`;
+        `<span class="status-dot" style="background:#fb7185;"></span> <span>সেশন শেষ • <a href="#" onclick="reconnectNow(event)" style="color:#5eead4; text-decoration:underline;">পুনরায় কানেক্ট</a></span>`;
     }
 
     function reconnectNow(e) {
@@ -1651,7 +2063,7 @@
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 3400);
+      setTimeout(() => el.classList.remove("show"), 3200);
     }
 
     function getTodayISO() {
@@ -1692,6 +2104,22 @@
       return "Expense";
     }
 
+    function getCategoryEmoji(cat, type) {
+      const c = String(cat || "").toLowerCase();
+      if (c.includes("বাজার") || c.includes("খাবার")) return "🛒";
+      if (c.includes("ভাড়া") || c.includes("বিল") || c.includes("বাসা")) return "🏠";
+      if (c.includes("যাতায়াত") || c.includes("গাড়ি") || c.includes("ভাড়া")) return "🚗";
+      if (c.includes("লোন") || c.includes("কিস্তি") || c.includes("ধার")) return "💳";
+      if (c.includes("চিকিৎসা") || c.includes("ওষুধ")) return "💊";
+      if (c.includes("মোবাইল") || c.includes("ইন্টারনেট")) return "📱";
+      if (c.includes("কেনাকাটা")) return "🛍️";
+      if (c.includes("বেতন") || c.includes("salary")) return "💰";
+      if (c.includes("ব্যবসা")) return "💼";
+      if (c.includes("ফ্রিল্যান্স")) return "💻";
+      if (c.includes("বোনাস") || c.includes("উপহার")) return "🎁";
+      return type === "Income" ? "💵" : "🧾";
+    }
+
     function updateTargetSheetHint() {
       const dateVal = document.getElementById("txDate").value || getTodayISO();
       document.getElementById("targetSheetHint").textContent = "Sub-Sheet: " + formatMonthName(dateVal);
@@ -1704,7 +2132,7 @@
       localStorage.setItem("hk_offline_loans", JSON.stringify(state.loans));
     }
 
-    function setLoanFilter(filterType, btnEl) {
+    function setLoanFilter(filterType) {
       state.loanFilter = filterType;
       document.getElementById("loanFilterActiveBtn").classList.toggle("active", filterType === "ACTIVE");
       document.getElementById("loanFilterAllBtn").classList.toggle("active", filterType === "ALL");
@@ -2002,7 +2430,7 @@
 
         closeLoanModal();
         renderLoansSection();
-        showToast(editId ? "✅ লোনের তথ্য আপডেট হয়েছে!" : "✅ নতুন লোন সেভ হয়েছে — পরবর্তী মাসেও অপরিশোধিত ব্যালেন্স দেখাবে!");
+        showToast(editId ? "✅ লোনের তথ্য আপডেট হয়েছে!" : "✅ নতুন লোন সেভ হয়েছে!");
       } catch (err) {
         showToast("❌ সেভ করতে সমস্যা হয়েছে: " + err.message);
       } finally {
@@ -2021,7 +2449,7 @@
         loan.direction === "Taken" ? "💳 লোন কিস্তি পরিশোধ করুন" : "💰 পাওনা / ধার আদায় করুন";
       document.getElementById("payLoanNameDisplay").textContent = loan.title;
       document.getElementById("payLoanBalanceDisplay").textContent =
-        `মোট: ${formatBDT(loan.totalAmount)} • পরিশোধিত: ${formatBDT(loan.paidAmount)} • অপরিশোধিত বাকি: ${formatBDT(rem)}`;
+        `মোট: ${formatBDT(loan.totalAmount)} • পরিশোধিত: ${formatBDT(loan.paidAmount)} • বাকি: ${formatBDT(rem)}`;
 
       document.getElementById("payLoanDateInput").value = getTodayISO();
       const suggested = loan.monthlyInstallment > 0 ? Math.min(loan.monthlyInstallment, rem) : rem;
@@ -2178,11 +2606,11 @@
 
       document.getElementById("totalUnpaidLoanTakenEl").textContent = formatBDT(totalTakenUnpaid);
       document.getElementById("unpaidLoanTakenCountEl").textContent =
-        takenCount > 0 ? `${takenCount.toLocaleString("bn-BD")}টি চলমান লোন বাকি আছে` : "কোনো অপরিশোধিত লোন নেই";
+        takenCount > 0 ? `${takenCount.toLocaleString("bn-BD")}টি লোন বাকি` : "কোনো লোন বাকি নেই";
 
       document.getElementById("totalUnpaidLoanGivenEl").textContent = formatBDT(totalGivenUnpaid);
       document.getElementById("unpaidLoanGivenCountEl").textContent =
-        givenCount > 0 ? `${givenCount.toLocaleString("bn-BD")}টি বকেয়া পাওনা আছে` : "কোনো বকেয়া পাওনা নেই";
+        givenCount > 0 ? `${givenCount.toLocaleString("bn-BD")}টি পাওনা বাকি` : "কোনো পাওনা নেই";
 
       const container = document.getElementById("loanListContainer");
       const list = state.loans.filter(l => {
@@ -2214,7 +2642,7 @@
         return `
           <div class="loan-item${isPaid ? " paid-item" : ""}">
             <div class="loan-item-header">
-              <div class="loan-title-wrap">
+              <div style="min-width:0;">
                 <div class="loan-name">
                   <span>${escapeHtml(l.title)}</span>
                   <span class="loan-dir-pill ${dirCls}">${dirText}</span>
@@ -2222,7 +2650,7 @@
                 <div class="loan-sub-meta">${l.note ? escapeHtml(l.note) + " • " : ""}${pct.toLocaleString("bn-BD")}% সম্পন্ন</div>
               </div>
               <div class="loan-btns">
-                ${!isPaid ? `<button type="button" class="pay-emi-btn" onclick="openPayLoanModal('${l.id}')">${l.direction === "Taken" ? "💳 কিস্তি দিন" : "💰 আদায়"}</button>` : ""}
+                ${!isPaid ? `<button type="button" class="pay-emi-btn" onclick="openPayLoanModal('${l.id}')">${l.direction === "Taken" ? "কিস্তি দিন" : "আদায়"}</button>` : ""}
                 <button type="button" class="action-icon-btn edit-btn" title="এডিট" onclick="openLoanModal('${l.id}')">✏️</button>
                 <button type="button" class="action-icon-btn del-btn" title="মুছুন" onclick="deleteLoan('${l.id}')">✕</button>
               </div>
@@ -2239,7 +2667,7 @@
               </div>
               <div class="loan-amt-col">
                 <span>অপরিশোধিত বাকি</span>
-                <strong style="color:${isPaid ? 'var(--income)' : '#fbbf24'};">${formatBDT(rem)}</strong>
+                <strong style="color:${isPaid ? 'var(--income)' : 'var(--warning)'};">${formatBDT(rem)}</strong>
               </div>
             </div>
 
@@ -2248,7 +2676,7 @@
             </div>
 
             <div class="loan-footer-row">
-              <span class="loan-emi-hint">${emiText}</span>
+              <span>${emiText}</span>
             </div>
           </div>
         `;
@@ -2339,7 +2767,7 @@
         <div class="cat-manage-item">
           <span>${escapeHtml(cat)}</span>
           <div style="display:flex; gap:6px;">
-            <button type="button" class="chip-btn" style="padding:3px 8px; font-size:11px;" onclick="selectCategoryFromModal(${idx})">সিলেক্ট</button>
+            <button type="button" class="icon-pill-btn" style="height:26px; font-size:11px;" onclick="selectCategoryFromModal(${idx})">সিলেক্ট</button>
             <button type="button" class="action-icon-btn del-btn" style="width:26px; height:26px;" title="মুছুন" onclick="deleteCustomCategory(${idx})">✕</button>
           </div>
         </div>
@@ -2551,7 +2979,7 @@
       state.sheets = Object.keys(savedData);
       state.activeMonth = currentMonth;
       state.loans = loadSavedLoans();
-      document.getElementById("userStatusText").innerHTML = `<span class="status-dot" style="background:#f59e0b;"></span> <span>অফলাইন মোড (ফোন মেমোরি)</span>`;
+      document.getElementById("userStatusText").innerHTML = `<span class="status-dot" style="background:#f59e0b;"></span> <span>অফলাইন মোড</span>`;
       document.getElementById("openSheetLink").style.display = "none";
       renderMonthTabs();
       renderLoansSection();
@@ -2578,7 +3006,7 @@
     }
 
     // ==========================================
-    // SAFE GOOGLE API HELPER (NO STALE CACHE)
+    // SAFE GOOGLE API HELPER
     // ==========================================
     async function gapiFetch(url, options = {}) {
       const headers = Object.assign(
@@ -2636,32 +3064,19 @@
         const requests = [
           {
             updateSheetProperties: {
-              properties: {
-                sheetId: sheetId,
-                gridProperties: { frozenRowCount: 1 }
-              },
+              properties: { sheetId: sheetId, gridProperties: { frozenRowCount: 1 } },
               fields: "gridProperties.frozenRowCount"
             }
           },
           {
             repeatCell: {
-              range: {
-                sheetId: sheetId,
-                startRowIndex: 0,
-                endRowIndex: 1,
-                startColumnIndex: 0,
-                endColumnIndex: 7
-              },
+              range: { sheetId: sheetId, startRowIndex: 0, endRowIndex: 1, startColumnIndex: 0, endColumnIndex: 7 },
               cell: {
                 userEnteredFormat: {
                   backgroundColor: { red: 0.06, green: 0.46, blue: 0.43 },
                   horizontalAlignment: "CENTER",
                   verticalAlignment: "MIDDLE",
-                  textFormat: {
-                    foregroundColor: { red: 1, green: 1, blue: 1 },
-                    bold: true,
-                    fontSize: 11
-                  }
+                  textFormat: { foregroundColor: { red: 1, green: 1, blue: 1 }, bold: true, fontSize: 11 }
                 }
               },
               fields: "userEnteredFormat(backgroundColor,textFormat,horizontalAlignment,verticalAlignment)"
@@ -2669,55 +3084,11 @@
           },
           {
             repeatCell: {
-              range: {
-                sheetId: sheetId,
-                startRowIndex: 1,
-                endRowIndex: 1000,
-                startColumnIndex: 0,
-                endColumnIndex: 7
-              },
-              cell: {
-                userEnteredFormat: {
-                  horizontalAlignment: "LEFT",
-                  verticalAlignment: "MIDDLE"
-                }
-              },
-              fields: "userEnteredFormat(horizontalAlignment,verticalAlignment)"
-            }
-          },
-          {
-            repeatCell: {
-              range: {
-                sheetId: sheetId,
-                startRowIndex: 1,
-                endRowIndex: 1000,
-                startColumnIndex: 1,
-                endColumnIndex: 3
-              },
-              cell: {
-                userEnteredFormat: {
-                  horizontalAlignment: "CENTER"
-                }
-              },
-              fields: "userEnteredFormat.horizontalAlignment"
-            }
-          },
-          {
-            repeatCell: {
-              range: {
-                sheetId: sheetId,
-                startRowIndex: 1,
-                endRowIndex: 1000,
-                startColumnIndex: 5,
-                endColumnIndex: 6
-              },
+              range: { sheetId: sheetId, startRowIndex: 1, endRowIndex: 1000, startColumnIndex: 5, endColumnIndex: 6 },
               cell: {
                 userEnteredFormat: {
                   horizontalAlignment: "RIGHT",
-                  numberFormat: {
-                    type: "NUMBER",
-                    pattern: "#,##0.00"
-                  }
+                  numberFormat: { type: "NUMBER", pattern: "#,##0.00" }
                 }
               },
               fields: "userEnteredFormat(horizontalAlignment,numberFormat)"
@@ -2728,12 +3099,7 @@
         colWidths.forEach((px, idx) => {
           requests.push({
             updateDimensionProperties: {
-              range: {
-                sheetId: sheetId,
-                dimension: "COLUMNS",
-                startIndex: idx,
-                endIndex: idx + 1
-              },
+              range: { sheetId: sheetId, dimension: "COLUMNS", startIndex: idx, endIndex: idx + 1 },
               properties: { pixelSize: px },
               fields: "pixelSize"
             }
@@ -2742,10 +3108,7 @@
 
         await gapiFetch(
           `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}:batchUpdate`,
-          {
-            method: "POST",
-            body: JSON.stringify({ requests })
-          }
+          { method: "POST", body: JSON.stringify({ requests }) }
         );
       } catch (e) {}
     }
@@ -2906,7 +3269,7 @@
     }
 
     // ==========================================
-    // MONTH TABS & TRANSACTIONS CRUD (STRICT A:G)
+    // MONTH TABS & TRANSACTIONS CRUD
     // ==========================================
     function renderMonthTabs() {
       const bar = document.getElementById("monthTabsBar");
@@ -3111,6 +3474,7 @@
 
         document.getElementById("txAmount").value = "";
         document.getElementById("txDesc").value = "";
+        closeAddTxModal();
 
         if (state.activeMonth === targetMonth) {
           tx.rowIndex = state.transactions.length + 1;
@@ -3136,7 +3500,7 @@
     }
 
     // ==========================================
-    // EDIT / UPDATE TRANSACTION (SYNC TO SHEET)
+    // EDIT / UPDATE TRANSACTION
     // ==========================================
     function openEditModal(txId) {
       const tx = state.transactions.find(t => t.id === txId);
@@ -3347,7 +3711,7 @@
         return;
       }
       const btn = document.getElementById("syncBtn");
-      btn.textContent = "⏳ সিঙ্ক হচ্ছে...";
+      btn.textContent = "⏳...";
       await initGoogleSpreadsheet();
       btn.textContent = "🔄 সিঙ্ক";
       showToast("✅ Google Sheet ও লোন ব্যালেন্স সিঙ্ক সম্পন্ন হয়েছে");
@@ -3358,7 +3722,6 @@
     // ==========================================
     function setFilter(filterType, btnEl) {
       state.filter = filterType;
-      document.querySelectorAll("#txListContainer").forEach(() => {});
       const parent = btnEl && btnEl.parentElement;
       if (parent) {
         parent.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
@@ -3369,6 +3732,30 @@
 
     function formatBDT(num) {
       return "৳ " + Number(num || 0).toLocaleString("bn-BD");
+    }
+
+    function buildTxItemHtml(t) {
+      const isInc = t.type === "Income";
+      const sign = isInc ? "+" : "-";
+      const cls = isInc ? "income" : "expense";
+      const emoji = getCategoryEmoji(t.category, t.type);
+      const metaText = t.desc ? `${t.date} • ${escapeHtml(t.desc)}` : t.date;
+      return `
+        <div class="tx-item">
+          <div class="tx-left">
+            <div class="tx-badge ${cls}">${emoji}</div>
+            <div class="tx-info">
+              <div class="tx-cat">${escapeHtml(t.category)}</div>
+              <div class="tx-meta">${metaText}</div>
+            </div>
+          </div>
+          <div class="tx-right">
+            <div class="tx-amount ${cls}">${sign}${formatBDT(t.amount)}</div>
+            <button class="action-icon-btn edit-btn" title="পরিবর্তন করুন" onclick="openEditModal('${t.id}')">✏️</button>
+            <button class="action-icon-btn del-btn" title="মুছুন" onclick="deleteTransaction('${t.id}', ${t.rowIndex || 0})">✕</button>
+          </div>
+        </div>
+      `;
     }
 
     function renderDashboard() {
@@ -3398,36 +3785,37 @@
         document.getElementById("ratioText").textContent = "০% ব্যয়";
       }
 
-      const listEl = document.getElementById("txListContainer");
-      const filtered = state.transactions.filter(t => state.filter === "ALL" || t.type === state.filter);
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">এই মাসে এখনো কোনো লেনদেন যোগ করা হয়নি।</div>`;
-        return;
+      // Render Recent 5 Transactions on Home Tab
+      const homeListEl = document.getElementById("homeTxListContainer");
+      const recentList = state.transactions.slice(0, 5);
+      if (recentList.length === 0) {
+        homeListEl.innerHTML = `<div class="empty-state">এই মাসে এখনো কোনো লেনদেন যোগ করা হয়নি। নিচের <b>+</b> বাটনে চেপে প্রথম হিসাব লিখুন।</div>`;
+      } else {
+        homeListEl.innerHTML = recentList.map(buildTxItemHtml).join("");
       }
 
-      listEl.innerHTML = filtered.map(t => {
-        const isInc = t.type === "Income";
-        const sign = isInc ? "+" : "-";
-        const cls = isInc ? "income" : "expense";
-        const metaText = t.desc ? `${t.date} • ${escapeHtml(t.desc)}` : t.date;
-        return `
-          <div class="tx-item">
-            <div class="tx-left">
-              <div class="tx-badge ${cls}">${sign}</div>
-              <div class="tx-info">
-                <div class="tx-cat">${escapeHtml(t.category)}</div>
-                <div class="tx-meta">${metaText}</div>
-              </div>
-            </div>
-            <div class="tx-right">
-              <div class="tx-amount ${cls}">${sign}${formatBDT(t.amount)}</div>
-              <button class="action-icon-btn edit-btn" title="পরিবর্তন করুন" onclick="openEditModal('${t.id}')">✏️</button>
-              <button class="action-icon-btn del-btn" title="মুছুন" onclick="deleteTransaction('${t.id}', ${t.rowIndex || 0})">✕</button>
-            </div>
-          </div>
-        `;
-      }).join("");
+      // Render Filtered & Searched List on Transactions Tab
+      const searchInput = document.getElementById("txSearchInput");
+      const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const fullListEl = document.getElementById("txListContainer");
+
+      const filtered = state.transactions.filter(t => {
+        const matchType = state.filter === "ALL" || t.type === state.filter;
+        if (!matchType) return false;
+        if (!query) return true;
+        return (
+          String(t.category || "").toLowerCase().includes(query) ||
+          String(t.desc || "").toLowerCase().includes(query) ||
+          String(t.date || "").toLowerCase().includes(query) ||
+          String(t.amount || "").includes(query)
+        );
+      });
+
+      if (filtered.length === 0) {
+        fullListEl.innerHTML = `<div class="empty-state">কোনো লেনদেন পাওয়া যায়নি।</div>`;
+      } else {
+        fullListEl.innerHTML = filtered.map(buildTxItemHtml).join("");
+      }
     }
 
     function escapeHtml(str) {
