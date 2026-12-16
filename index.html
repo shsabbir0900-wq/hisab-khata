@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="হিসাব খাতা" />
+  <title>হিসাব খাতা (Hisab Khata)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
+      --primary-soft: rgba(13, 148, 136, 0.15);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --income: #10b981;
+      --income-soft: rgba(16, 185, 129, 0.15);
+      --expense: #f43f5e;
+      --expense-soft: rgba(244, 63, 94, 0.15);
+      --warning: #f59e0b;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    /* Login Screen */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top right, #134e4a 0%, #0b1120 55%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+    }
+
+    .top-badge-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 14px;
+    }
+
+    .version-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .version-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .app-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(20, 184, 166, 0.35);
+    }
+
+    .login-title {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .login-title span {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .login-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .client-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .client-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .api-pill {
+      font-size: 11px;
+      color: #5eead4;
+      background: rgba(20, 184, 166, 0.15);
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .input-field {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: #14b8a6;
+    }
+
+    .helper-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .btn-google {
+      width: 100%;
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.35);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn-google:active {
+      transform: scale(0.98);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .btn-offline {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .warning-banner {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      font-size: 12px;
+      display: none;
+    }
+
+    /* Main App Layout */
+    .app-container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: none;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mini-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .user-status {
+      font-size: 12px;
+      color: #5eead4;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .chip-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .chip-btn.sheet-link {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    /* Sub-sheet Month Switcher */
+    .month-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .month-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .month-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .month-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .month-tab.add-month {
+      border-style: dashed;
+      color: #5eead4;
+    }
+
+    .main-content {
+      padding: 16px;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 12px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .stat-income .stat-value { color: var(--income); }
+    .stat-expense .stat-value { color: var(--expense); }
+    .stat-balance .stat-value { color: #38bdf8; }
+
+    /* Add Entry Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .type-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .type-btn.active-expense {
+      background: var(--expense-soft);
+      border-color: var(--expense);
+      color: #fda4af;
+    }
+
+    .type-btn.active-income {
+      background: var(--income-soft);
+      border-color: var(--income);
+      color: #6ee7b7;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Progress / Ratio Bar */
+    .ratio-bar-bg {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin: 10px 0 6px;
+    }
+
+    .ratio-income {
+      background: var(--income);
+      height: 100%;
+      transition: width 0.3s;
+    }
+
+    .ratio-expense {
+      background: var(--expense);
+      height: 100%;
+      transition: width 0.3s;
+    }
+
+    /* Transaction List */
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: #5eead4;
+    }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tx-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tx-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .tx-badge.income {
+      background: var(--income-soft);
+      color: var(--income);
+    }
+
+    .tx-badge.expense {
+      background: var(--expense-soft);
+      color: var(--expense);
+    }
+
+    .tx-info {
+      min-width: 0;
+    }
+
+    .tx-cat {
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .tx-amount {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .tx-amount.income { color: var(--income); }
+    .tx-amount.expense { color: var(--expense); }
+
+    .del-btn {
+      background: rgba(244, 63, 94, 0.12);
+      border: none;
+      color: #fda4af;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #14b8a6;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-modal {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 420px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="login-wrapper">
+    <div class="login-card">
+      <div class="top-badge-row">
+        <button class="version-btn" onclick="openUpdateModal()">
+          <span>↻</span> <span id="loginVersionLabel">v2.2.0 • আপডেট</span>
+        </button>
+      </div>
+
+      <div class="app-logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+          <circle cx="17" cy="14.5" r="1.2" fill="#ffffff"></circle>
+        </svg>
+      </div>
+
+      <h1 class="login-title">হিসাব খাতা <span>(Hisab Khata)</span></h1>
+      <p class="login-sub">আপনার Gmail দিয়ে লগইন করলে Google Drive-এ অটোমেটিক স্প্রেডশিট ও প্রতি মাসের আলাদা Sub-Sheet তৈরি হয়ে হিসাব সেভ হবে।</p>
+
+      <div class="client-box">
+        <div class="client-box-header">
+          <span>Google OAuth Client ID (একবার সেভ করলেই চলবে)</span>
+          <span class="api-pill">Drive &amp; Sheets API</span>
+        </div>
+        <input
+          type="text"
+          id="clientIdInput"
+          class="input-field"
+          placeholder="1234567890-abc...apps.googleusercontent.com"
+        />
+        <p class="helper-note">* শিটে কোনো কোড লিখতে হবে না। আপনার তৈরি OAuth Client ID এখানে পেস্ট করে নিচের বাটনে ক্লিক করুন।</p>
+      </div>
+
+      <button class="btn-google" onclick="startGoogleLogin()">
+        <svg width="20" height="20" viewBox="0 0 24 24">
+          <path fill="#ffffff" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/>
+        </svg>
+        <span>Google দিয়ে লগইন করুন</span>
+      </button>
+
+      <div id="fileProtocolWarn" class="warning-banner">
+        ⚠️ আপনি ফাইল ম্যানেজার (<code>file://</code>) থেকে অ্যাপটি খুলেছেন। Google লগইন চালু করতে ফাইলটি GitHub Pages বা Netlify-এ আপলোড করে ওয়েব লিংক থেকে ওপেন করুন। আপাতত নিচের অফলাইন মোড ব্যবহার করতে পারেন।
+      </div>
+
+      <div class="divider">অথবা</div>
+
+      <button class="btn-offline" onclick="enterOfflineMode()">
+        <span>📱</span>
+        <span>অফলাইন / ডেমো মোডে প্রবেশ করুন</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN APP SCREEN -->
+  <div id="mainApp" class="app-container">
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-info">
+          <div class="brand-mini-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2">
+              <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+              <line x1="2" y1="10" x2="22" y2="10"></line>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">হিসাব খাতা</div>
+            <div class="user-status" id="userStatusText">
+              <span class="status-dot"></span> <span>সংযুক্ত হচ্ছে...</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a id="openSheetLink" href="#" target="_blank" class="chip-btn sheet-link" style="display:none;">
+            📊 Google Sheet
+          </a>
+          <button class="chip-btn" onclick="syncNow()" id="syncBtn">🔄 সিঙ্ক</button>
+          <button class="chip-btn" onclick="openUpdateModal()">↻ v2.2.0</button>
+          <button class="chip-btn" onclick="logoutApp()">লগআউট</button>
+        </div>
+      </div>
+
+      <!-- Month Sub-Sheets Bar -->
+      <div class="month-bar" id="monthTabsBar"></div>
+    </header>
+
+    <main class="main-content">
+      <!-- Summary -->
+      <div class="summary-grid">
+        <div class="stat-card stat-income">
+          <div class="stat-label">মোট আয় (<span class="active-month-label"></span>)</div>
+          <div class="stat-value" id="totalIncomeEl">৳ ০</div>
+        </div>
+        <div class="stat-card stat-expense">
+          <div class="stat-label">মোট খরচ (<span class="active-month-label"></span>)</div>
+          <div class="stat-value" id="totalExpenseEl">৳ ০</div>
+        </div>
+        <div class="stat-card stat-balance">
+          <div class="stat-label">অবশিষ্ট সঞ্চয়</div>
+          <div class="stat-value" id="netBalanceEl">৳ ০</div>
+        </div>
+      </div>
+
+      <!-- Income vs Expense Ratio -->
+      <div class="card" style="padding: 12px 16px;">
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted);">
+          <span>আয় বনাম ব্যয় অনুপাত</span>
+          <span id="ratioText">০% ব্যয়</span>
+        </div>
+        <div class="ratio-bar-bg">
+          <div class="ratio-income" id="incomeBar" style="width: 50%"></div>
+          <div class="ratio-expense" id="expenseBar" style="width: 50%"></div>
+        </div>
+      </div>
+
+      <!-- Add New Entry Form -->
+      <div class="card">
+        <div class="card-title">
+          <span>নতুন হিসাব যোগ করুন</span>
+          <span style="font-size:12px; color:#5eead4; font-weight:500;" id="targetSheetHint">Sub-Sheet: Auto</span>
+        </div>
+
+        <div class="type-toggle">
+          <button type="button" id="btnTypeExpense" class="type-btn active-expense" onclick="setEntryType('Expense')">➖ খরচ (Expense)</button>
+          <button type="button" id="btnTypeIncome" class="type-btn" onclick="setEntryType('Income')">➕ আয় (Income)</button>
+        </div>
+
+        <form onsubmit="handleAddTransaction(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>তারিখ (মাস অনুযায়ী Sub-Sheet হবে)</label>
+              <input type="date" id="txDate" class="input-field" required />
+            </div>
+            <div class="form-group">
+              <label>পরিমাণ (টাকা)</label>
+              <input type="number" id="txAmount" class="input-field" placeholder="যেমন: 500" min="1" step="any" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>ক্যাটাগরি</label>
+              <select id="txCategory" class="input-field"></select>
+            </div>
+            <div class="form-group">
+              <label>বিবরণ (ঐচ্ছিক)</label>
+              <input type="text" id="txDesc" class="input-field" placeholder="যেমন: বাজার খরচ / বেতন" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" id="saveTxBtn">✅ হিসাব সেভ করুন</button>
+        </form>
+      </div>
+
+      <!-- Transaction History -->
+      <div class="card">
+        <div class="card-title">
+          <span>লেনদেনের তালিকা</span>
+          <div class="filter-pills">
+            <button class="filter-pill active" onclick="setFilter('ALL', this)">সব</button>
+            <button class="filter-pill" onclick="setFilter('Income', this)">আয়</button>
+            <button class="filter-pill" onclick="setFilter('Expense', this)">ব্যয়</button>
+          </div>
+        </div>
+        <div id="txListContainer" class="tx-list"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- UPDATE MODAL -->
+  <div id="updateModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:17px;">অ্যাপ আপডেট ও ভার্সন (v2.2.0)</h3>
+        <button class="close-modal" onclick="closeUpdateModal()">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+        অ্যাপটি GitHub Pages বা ওয়েব লিংকে হোস্ট করা থাকলে নতুন ভার্সন আপলোড করলেই অটো-আপডেট হয়ে যাবে।
+      </p>
+      <div style="background:var(--surface-2); padding:12px; border-radius:12px; margin-bottom:12px;">
+        <label style="display:flex; align-items:center; justify-content:space-between; font-size:13px; cursor:pointer;">
+          <span>স্বয়ংক্রিয় অটো-আপডেট চালু রাখুন</span>
+          <input type="checkbox" id="autoUpdateToggle" checked onchange="toggleAutoUpdate()" />
+        </label>
+      </div>
+      <button class="btn-google" style="padding:11px; font-size:14px; margin-bottom:10px;" onclick="checkRemoteUpdate(true)">
+        🔄 এখনই আপডেট চেক করুন
+      </button>
+      <div style="border-top:1px solid var(--border); padding-top:12px; margin-top:8px;">
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom:6px;">অথবা নতুন আপডেটেড HTML ফাইল দিয়ে ১-ক্লিকে আপগ্রেড করুন (আপনার Client ID অটো বসে যাবে):</div>
+        <input type="file" id="upgradeFileInput" accept=".html" class="input-field" onchange="upgradeFromFile(event)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD MONTH MODAL -->
+  <div id="monthModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:17px;">নতুন মাসের Sub-Sheet তৈরি করুন</h3>
+        <button class="close-modal" onclick="closeMonthModal()">✕</button>
+      </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>মাস ও বছর সিলেক্ট করুন</label>
+        <input type="month" id="newMonthPicker" class="input-field" />
+      </div>
+      <button class="btn-submit" onclick="createNewMonthTab()">➕ Sub-Sheet তৈরি করুন</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ==========================================
+    // CONFIGURATION & PWA SETUP
+    // ==========================================
+    const APP_VERSION = "2.2.0";
+    const DEFAULT_CLIENT_ID = ""; // চাইলে এখানে সরাসরি Client ID বসাতে পারেন
+    const SPREADSHEET_TITLE = "হিসাব খাতা (Hisab Khata)";
+    const SCOPES = "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/userinfo.email";
+
+    const EXPENSE_CATEGORIES = ["বাজার ও খাবার", "বাসা ভাড়া ও বিল", "যাতায়াত", "চিকিৎসা ও ওষুধ", "মোবাইল ও ইন্টারনেট", "কেনাকাটা", "পরিবার ও অন্যান্য"];
+    const INCOME_CATEGORIES = ["বেতন (Salary)", "ব্যবসা ও বিক্রি", "ফ্রিল্যান্সিং", "বোনাস / উপহার", "অন্যান্য আয়"];
+
+    let state = {
+      mode: "offline", // "google" | "offline"
+      clientId: localStorage.getItem("hk_client_id") || DEFAULT_CLIENT_ID,
+      accessToken: null,
+      userEmail: localStorage.getItem("hk_user_email") || "",
+      spreadsheetId: localStorage.getItem("hk_spreadsheet_id") || "",
+      sheets: [], // array of sheet titles e.g. ["December 2026"]
+      activeMonth: "",
+      entryType: "Expense",
+      filter: "ALL",
+      transactions: [] // { id, type, date, category, desc, amount, createdAt, rowIndex }
+    };
+
+    let tokenClient = null;
+
+    // Setup Dynamic PWA Manifest so Chrome offers "Install App" like Play Store
+    (function setupPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0d9488"/><rect x="110" y="150" width="292" height="212" rx="36" fill="none" stroke="#ffffff" stroke-width="28"/><line x1="110" y1="220" x2="402" y2="220" stroke="#ffffff" stroke-width="28"/><circle cx="330" cy="290" r="20" fill="#ffffff"/></svg>`;
+      const iconUrl = "data:image/svg+xml;base64," + btoa(iconSvg);
+
+      const appleIcon = document.createElement("link");
+      appleIcon.rel = "apple-touch-icon";
+      appleIcon.href = iconUrl;
+      document.head.appendChild(appleIcon);
+
+      const manifest = {
+        name: "হিসাব খাতা (Hisab Khata)",
+        short_name: "হিসাব খাতা",
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#0b1120",
+        theme_color: "#0f766e",
+        icons: [
+          { src: iconUrl, sizes: "192x192", type: "image/svg+xml" },
+          { src: iconUrl, sizes: "512x512", type: "image/svg+xml" }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = URL.createObjectURL(blob);
+      document.head.appendChild(manifestLink);
+    })();
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("clientIdInput").value = state.clientId;
+      document.getElementById("txDate").value = getTodayISO();
+      populateCategories();
+
+      if (window.location.protocol === "file:") {
+        document.getElementById("fileProtocolWarn").style.display = "block";
+      }
+
+      if (localStorage.getItem("hk_auto_update") !== "false") {
+        checkRemoteUpdate(false);
+      }
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - offset * 60000);
+      return local.toISOString().split("T")[0];
+    }
+
+    function formatMonthName(dateStr) {
+      // dateStr: "YYYY-MM-DD" or "YYYY-MM"
+      const parts = dateStr.split("-");
+      const year = parseInt(parts[0], 10);
+      const monthIdx = parseInt(parts[1], 10) - 1;
+      const names = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+      return `${names[monthIdx]} ${year}`;
+    }
+
+    function populateCategories() {
+      const sel = document.getElementById("txCategory");
+      const list = state.entryType === "Expense" ? EXPENSE_CATEGORIES : INCOME_CATEGORIES;
+      sel.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join("");
+    }
+
+    function setEntryType(type) {
+      state.entryType = type;
+      document.getElementById("btnTypeExpense").className = "type-btn" + (type === "Expense" ? " active-expense" : "");
+      document.getElementById("btnTypeIncome").className = "type-btn" + (type === "Income" ? " active-income" : "");
+      populateCategories();
+    }
+
+    // ==========================================
+    // GOOGLE OAUTH 2.0 LOGIN & DRIVE/SHEETS API
+    // ==========================================
+    function startGoogleLogin() {
+      const inputId = document.getElementById("clientIdInput").value.trim();
+      if (!inputId || !inputId.includes(".apps.googleusercontent.com")) {
+        showToast("⚠️ অনুগ্রহ করে সঠিক Google OAuth Client ID পেস্ট করুন!");
+        return;
+      }
+
+      if (window.location.protocol === "file:") {
+        showToast("⚠️ file:// থেকে Google লগইন হবে না। GitHub Pages লিংক থেকে খুলুন।");
+        return;
+      }
+
+      state.clientId = inputId;
+      localStorage.setItem("hk_client_id", inputId);
+
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        showToast("⚠️ Google লগইন লাইব্রেরি লোড হচ্ছে, ২ সেকেন্ড পর আবার চেষ্টা করুন।");
+        return;
+      }
+
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: state.clientId,
+        scope: SCOPES,
+        callback: async (tokenResponse) => {
+          if (tokenResponse.error) {
+            showToast("❌ লগইন ব্যর্থ হয়েছে: " + tokenResponse.error);
+            return;
+          }
+          state.accessToken = tokenResponse.access_token;
+          state.mode = "google";
+          openMainApp();
+          await initGoogleSpreadsheet();
+        }
+      });
+
+      tokenClient.requestAccessToken({ prompt: "consent" });
+    }
+
+    function enterOfflineMode() {
+      state.mode = "offline";
+      openMainApp();
+      const currentMonth = formatMonthName(getTodayISO());
+      const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
+      if (!savedData[currentMonth]) savedData[currentMonth] = [];
+      localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
+
+      state.sheets = Object.keys(savedData);
+      state.activeMonth = currentMonth;
+      document.getElementById("userStatusText").innerHTML = `<span class="status-dot" style="background:#f59e0b;"></span> <span>অফলাইন মোড (ফোন মেমোরি)</span>`;
+      document.getElementById("openSheetLink").style.display = "none";
+      renderMonthTabs();
+      loadActiveMonthTransactions();
+    }
+
+    function openMainApp() {
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("mainApp").style.display = "block";
+    }
+
+    function logoutApp() {
+      if (state.accessToken && window.google && google.accounts) {
+        google.accounts.oauth2.revoke(state.accessToken, () => {});
+      }
+      state.accessToken = null;
+      document.getElementById("mainApp").style.display = "none";
+      document.getElementById("loginScreen").style.display = "flex";
+      showToast("লগআউট সম্পন্ন হয়েছে।");
+    }
+
+    async function gFetch(url, options = {}) {
+      const headers = Object.assign({}, options.headers || {}, {
+        "Authorization": "Bearer " + state.accessToken,
+        "Content-Type": "application/json"
+      });
+      const res = await fetch(url, { ...options, headers });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`API Error (${res.status}): ${errText}`);
+      }
+      return res.json();
+    }
+
+    async function initGoogleSpreadsheet() {
+      try {
+        document.getElementById("userStatusText").innerHTML = `<span class="status-dot"></span> <span>Google Drive চেক করা হচ্ছে...</span>`;
+
+        // Fetch user email
+        const userInfo = await gFetch("https://www.googleapis.com/oauth2/v2/userinfo");
+        state.userEmail = userInfo.email || "Google Account";
+        localStorage.setItem("hk_user_email", state.userEmail);
+        document.getElementById("userStatusText").innerHTML = `<span class="status-dot"></span> <span>${state.userEmail}</span>`;
+
+        // Search existing spreadsheet in Drive
+        const query = encodeURIComponent(`name='${SPREADSHEET_TITLE}' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false`);
+        const searchRes = await gFetch(`https://www.googleapis.com/drive/v3/files?q=${query}&fields=files(id,name)`);
+
+        const currentMonth = formatMonthName(getTodayISO());
+
+        if (searchRes.files && searchRes.files.length > 0) {
+          state.spreadsheetId = searchRes.files[0].id;
+          showToast("✅ আগের 'হিসাব খাতা' শিট পাওয়া গেছে!");
+        } else {
+          // Create new spreadsheet with current month as first Sub-Sheet
+          showToast("📄 Google Drive-এ নতুন শিট তৈরি হচ্ছে...");
+          const createRes = await gFetch("https://sheets.googleapis.com/v4/spreadsheets", {
+            method: "POST",
+            body: JSON.stringify({
+              properties: { title: SPREADSHEET_TITLE },
+              sheets: [{ properties: { title: currentMonth } }]
+            })
+          });
+          state.spreadsheetId = createRes.spreadsheetId;
+          await writeHeaderRow(currentMonth);
+          showToast("🎉 নতুন Google Sheet তৈরি হয়েছে!");
+        }
+
+        localStorage.setItem("hk_spreadsheet_id", state.spreadsheetId);
+        const sheetLinkEl = document.getElementById("openSheetLink");
+        sheetLinkEl.href = `https://docs.google.com/spreadsheets/d/${state.spreadsheetId}/edit`;
+        sheetLinkEl.style.display = "inline-flex";
+
+        await refreshSpreadsheetMeta(currentMonth);
+      } catch (err) {
+        console.error(err);
+        showToast("❌ Google Sheet সংযোগে সমস্যা: " + err.message);
+      }
+    }
+
+    async function writeHeaderRow(sheetTitle) {
+      const range = encodeURIComponent(`'${sheetTitle}'!A1:G1`);
+      await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}/values/${range}?valueInputOption=USER_ENTERED`, {
+        method: "PUT",
+        body: JSON.stringify({
+          values: [["ID", "Type", "Date", "Category", "Description", "Amount", "Created_At"]]
+        })
+      });
+    }
+
+    async function refreshSpreadsheetMeta(preferredMonth) {
+      const meta = await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}?fields=sheets.properties`);
+      state.sheets = meta.sheets.map(s => s.properties.title);
+
+      if (preferredMonth && !state.sheets.includes(preferredMonth)) {
+        await addSubSheetToGoogle(preferredMonth);
+        state.sheets.push(preferredMonth);
+      }
+
+      if (!state.activeMonth || !state.sheets.includes(state.activeMonth)) {
+        state.activeMonth = preferredMonth && state.sheets.includes(preferredMonth)
+          ? preferredMonth
+          : state.sheets[state.sheets.length - 1];
+      }
+
+      renderMonthTabs();
+      await loadActiveMonthTransactions();
+    }
+
+    async function addSubSheetToGoogle(sheetTitle) {
+      await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}:batchUpdate`, {
+        method: "POST",
+        body: JSON.stringify({
+          requests: [{
+            addSheet: {
+              properties: { title: sheetTitle }
+            }
+          }]
+        })
+      });
+      await writeHeaderRow(sheetTitle);
+    }
+
+    function renderMonthTabs() {
+      const bar = document.getElementById("monthTabsBar");
+      let html = state.sheets.map(m => `
+        <button class="month-tab ${m === state.activeMonth ? 'active' : ''}" onclick="switchMonth('${m}')">
+          📅 ${m}
+        </button>
+      `).join("");
+      html += `<button class="month-tab add-month" onclick="openMonthModal()">+ নতুন মাস</button>`;
+      bar.innerHTML = html;
+
+      document.querySelectorAll(".active-month-label").forEach(el => el.textContent = state.activeMonth);
+      document.getElementById("targetSheetHint").textContent = `Sub-Sheet: ${state.activeMonth}`;
+    }
+
+    async function switchMonth(monthName) {
+      state.activeMonth = monthName;
+      renderMonthTabs();
+      await loadActiveMonthTransactions();
+    }
+
+    async function loadActiveMonthTransactions() {
+      if (state.mode === "offline") {
+        const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
+        state.transactions = savedData[state.activeMonth] || [];
+        renderDashboard();
+        return;
+      }
+
+      try {
+        const range = encodeURIComponent(`'${state.activeMonth}'!A2:G1000`);
+        const res = await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}/values/${range}`);
+        const rows = res.values || [];
+        state.transactions = rows.map((r, idx) => ({
+          id: r[0] || String(idx + 1),
+          type: r[1] || "Expense",
+          date: r[2] || "",
+          category: r[3] || "অন্যান্য",
+          desc: r[4] || "",
+          amount: parseFloat(r[5]) || 0,
+          createdAt: r[6] || "",
+          rowNumber: idx + 2
+        })).reverse();
+        renderDashboard();
+      } catch (err) {
+        console.error(err);
+        showToast("⚠️ ডেটা লোড করতে সমস্যা হয়েছে।");
+      }
+    }
+
+    async function handleAddTransaction(e) {
+      e.preventDefault();
+      const dateVal = document.getElementById("txDate").value;
+      const amountVal = parseFloat(document.getElementById("txAmount").value);
+      const categoryVal = document.getElementById("txCategory").value;
+      const descVal = document.getElementById("txDesc").value.trim();
+
+      if (!dateVal || isNaN(amountVal) || amountVal <= 0) return;
+
+      const targetMonth = formatMonthName(dateVal);
+      const newTx = {
+        id: "TX-" + Date.now(),
+        type: state.entryType,
+        date: dateVal,
+        category: categoryVal,
+        desc: descVal || categoryVal,
+        amount: amountVal,
+        createdAt: new Date().toLocaleString("bn-BD")
+      };
+
+      const btn = document.getElementById("saveTxBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ সেভ হচ্ছে...";
+
+      try {
+        if (state.mode === "offline") {
+          const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
+          if (!savedData[targetMonth]) savedData[targetMonth] = [];
+          savedData[targetMonth].unshift(newTx);
+          localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
+          state.sheets = Object.keys(savedData);
+          state.activeMonth = targetMonth;
+          renderMonthTabs();
+          loadActiveMonthTransactions();
+          showToast(`✅ '${targetMonth}' মাসে হিসাব সেভ হয়েছে!`);
+        } else {
+          // Ensure sub-sheet exists for targetMonth
+          if (!state.sheets.includes(targetMonth)) {
+            showToast(`📅 নতুন Sub-Sheet '${targetMonth}' তৈরি হচ্ছে...`);
+            await addSubSheetToGoogle(targetMonth);
+            state.sheets.push(targetMonth);
+          }
+
+          const range = encodeURIComponent(`'${targetMonth}'!A:G`);
+          await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}/values/${range}:append?valueInputOption=USER_ENTERED`, {
+            method: "POST",
+            body: JSON.stringify({
+              values: [[newTx.id, newTx.type, newTx.date, newTx.category, newTx.desc, newTx.amount, newTx.createdAt]]
+            })
+          });
+
+          state.activeMonth = targetMonth;
+          renderMonthTabs();
+          await loadActiveMonthTransactions();
+          showToast(`✅ Google Sheet-এর '${targetMonth}' ট্যাবে সেভ হয়েছে!`);
+        }
+
+        document.getElementById("txAmount").value = "";
+        document.getElementById("txDesc").value = "";
+      } catch (err) {
+        console.error(err);
+        showToast("❌ সেভ করতে ব্যর্থ: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ হিসাব সেভ করুন";
+      }
+    }
+
+    async function deleteTransaction(id, rowNumber) {
+      if (!confirm("আপনি কি এই হিসাবটি মুছে ফেলতে চান?")) return;
+
+      if (state.mode === "offline") {
+        const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
+        savedData[state.activeMonth] = (savedData[state.activeMonth] || []).filter(t => t.id !== id);
+        localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
+        loadActiveMonthTransactions();
+        showToast("🗑️ হিসাব মুছে ফেলা হয়েছে।");
+        return;
+      }
+
+      try {
+        // Get sheetId for activeMonth
+        const meta = await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}?fields=sheets.properties`);
+        const sheetObj = meta.sheets.find(s => s.properties.title === state.activeMonth);
+        if (!sheetObj) return;
+
+        await gFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}:batchUpdate`, {
+          method: "POST",
+          body: JSON.stringify({
+            requests: [{
+              deleteDimension: {
+                range: {
+                  sheetId: sheetObj.properties.sheetId,
+                  dimension: "ROWS",
+                  startIndex: rowNumber - 1,
+                  endIndex: rowNumber
+                }
+              }
+            }]
+          })
+        });
+
+        await loadActiveMonthTransactions();
+        showToast("🗑️ Google Sheet থেকে মুছে ফেলা হয়েছে।");
+      } catch (err) {
+        showToast("❌ ডিলিট করতে সমস্যা: " + err.message);
+      }
+    }
+
+    function setFilter(filterVal, btn) {
+      state.filter = filterVal;
+      document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      let totalIncome = 0;
+      let totalExpense = 0;
+
+      state.transactions.forEach(t => {
+        if (t.type === "Income") totalIncome += t.amount;
+        else totalExpense += t.amount;
+      });
+
+      const net = totalIncome - totalExpense;
+      document.getElementById("totalIncomeEl").textContent = "৳ " + totalIncome.toLocaleString("bn-BD");
+      document.getElementById("totalExpenseEl").textContent = "৳ " + totalExpense.toLocaleString("bn-BD");
+      document.getElementById("netBalanceEl").textContent = "৳ " + net.toLocaleString("bn-BD");
+
+      const totalFlow = totalIncome + totalExpense;
+      if (totalFlow > 0) {
+        const incPct = Math.round((totalIncome / totalFlow) * 100);
+        const expPct = 100 - incPct;
+        document.getElementById("incomeBar").style.width = incPct + "%";
+        document.getElementById("expenseBar").style.width = expPct + "%";
+        document.getElementById("ratioText").textContent = `আয় ${incPct}% • ব্যয় ${expPct}%`;
+      } else {
+        document.getElementById("incomeBar").style.width = "50%";
+        document.getElementById("expenseBar").style.width = "50%";
+        document.getElementById("ratioText").textContent = "কোনো লেনদেন নেই";
+      }
+
+      const listEl = document.getElementById("txListContainer");
+      const filtered = state.transactions.filter(t => state.filter === "ALL" || t.type === state.filter);
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">এই মাসে এখনো কোনো হিসাব যোগ করা হয়নি। উপরের ফর্ম থেকে যোগ করুন!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(t => {
+        const isInc = t.type === "Income";
+        return `
+          <div class="tx-item">
+            <div class="tx-left">
+              <div class="tx-badge ${isInc ? 'income' : 'expense'}">${isInc ? '+' : '-'}</div>
+              <div class="tx-info">
+                <div class="tx-cat">${t.category}</div>
+                <div class="tx-meta">${t.desc} • ${t.date}</div>
+              </div>
+            </div>
+            <div class="tx-right">
+              <div class="tx-amount ${isInc ? 'income' : 'expense'}">
+                ${isInc ? '+' : '-'}৳${t.amount.toLocaleString("bn-BD")}
+              </div>
+              <button class="del-btn" title="মুছুন" onclick="deleteTransaction('${t.id}', ${t.rowNumber || 0})">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function syncNow() {
+      if (state.mode === "offline") {
+        showToast("📱 অফলাইন ডেটা ফোনে সুরক্ষিত আছে।");
+        return;
+      }
+      showToast("🔄 Google Sheet সিঙ্ক হচ্ছে...");
+      await refreshSpreadsheetMeta(state.activeMonth);
+      showToast("✅ সিঙ্ক সম্পন্ন হয়েছে!");
+    }
+
+    // ==========================================
+    // MODALS & AUTO-UPDATE ENGINE
+    // ==========================================
+    function openMonthModal() {
+      const d = new Date();
+      document.getElementById("newMonthPicker").value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      document.getElementById("monthModal").classList.add("open");
+    }
+
+    function closeMonthModal() {
+      document.getElementById("monthModal").classList.remove("open");
+    }
+
+    async function createNewMonthTab() {
+      const val = document.getElementById("newMonthPicker").value;
+      if (!val) return;
+      const monthTitle = formatMonthName(val);
+      closeMonthModal();
+
+      if (state.sheets.includes(monthTitle)) {
+        switchMonth(monthTitle);
+        showToast(`📅 '${monthTitle}' আগে থেকেই আছে!`);
+        return;
+      }
+
+      if (state.mode === "offline") {
+        const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
+        savedData[monthTitle] = [];
+        localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
+        state.sheets.push(monthTitle);
+        switchMonth(monthTitle);
+        showToast(`✅ নতুন মাস '${monthTitle}' তৈরি হয়েছে!`);
+      } else {
+        try {
+          showToast(`⏳ Google Sheet-এ '${monthTitle}' তৈরি হচ্ছে...`);
+          await addSubSheetToGoogle(monthTitle);
+          state.sheets.push(monthTitle);
+          await switchMonth(monthTitle);
+          showToast(`✅ নতুন Sub-Sheet '${monthTitle}' তৈরি হয়েছে!`);
+        } catch (err) {
+          showToast("❌ তৈরি করতে সমস্যা: " + err.message);
+        }
+      }
+    }
+
+    function openUpdateModal() {
+      document.getElementById("autoUpdateToggle").checked = localStorage.getItem("hk_auto_update") !== "false";
+      document.getElementById("updateModal").classList.add("open");
+    }
+
+    function closeUpdateModal() {
+      document.getElementById("updateModal").classList.remove("open");
+    }
+
+    function toggleAutoUpdate() {
+      const checked = document.getElementById("autoUpdateToggle").checked;
+      localStorage.setItem("hk_auto_update", checked ? "true" : "false");
+      showToast(checked ? "✅ অটো-আপডেট চালু করা হয়েছে" : "⏸️ অটো-আপডেট বন্ধ করা হয়েছে");
+    }
+
+    async function checkRemoteUpdate(manual) {
+      if (window.location.protocol === "file:") {
+        if (manual) showToast("ℹ️ লোকাল ফাইলে অটো-চেক কাজ করে না। GitHub লিংক থেকে খুললে কাজ করবে।");
+        return;
+      }
+      try {
+        const res = await fetch(window.location.href.split("?")[0] + "?v=" + Date.now(), { cache: "no-store" });
+        const text = await res.text();
+        const match = text.match(/const APP_VERSION = "([^"]+)"/);
+        if (match && match[1] && match[1] !== APP_VERSION) {
+          showToast(`🚀 নতুন ভার্সন v${match[1]} পাওয়া গেছে! আপডেট হচ্ছে...`);
+          setTimeout(() => window.location.reload(true), 1200);
+        } else if (manual) {
+          showToast(`✅ আপনি সর্বশেষ ভার্সন (v${APP_VERSION}) ব্যবহার করছেন!`);
+        }
+      } catch (e) {
+        if (manual) showToast("⚠️ আপডেট চেক করা যায়নি।");
+      }
+    }
+
+    function upgradeFromFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        let code = evt.target.result;
+        if (state.clientId) {
+          code = code.replace(/const DEFAULT_CLIENT_ID = "[^"]*";/, `const DEFAULT_CLIENT_ID = "${state.clientId}";`);
+        }
+        const blob = new Blob([code], { type: "text/html" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "index.html";
+        a.click();
+        showToast("✅ আপনার Client ID সহ নতুন ফাইল ডাউনলোড হয়েছে!");
+      };
+      reader.readAsText(file);
+    }
+  </script>
+</body>
+</html>
