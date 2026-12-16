@@ -425,6 +425,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .type-toggle {
@@ -602,27 +603,39 @@
     .tx-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .tx-amount {
       font-size: 15px;
       font-weight: 700;
+      margin-right: 4px;
     }
 
     .tx-amount.income { color: var(--income); }
     .tx-amount.expense { color: var(--expense); }
 
-    .del-btn {
-      background: rgba(244, 63, 94, 0.12);
+    .action-icon-btn {
       border: none;
-      color: #fda4af;
       width: 30px;
       height: 30px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .edit-btn {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+    }
+
+    .del-btn {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
     }
 
     .empty-state {
@@ -659,7 +672,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
@@ -673,11 +686,12 @@
 
     .modal-box {
       width: 100%;
-      max-width: 420px;
+      max-width: 440px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
     }
 
     .modal-header {
@@ -714,7 +728,7 @@
     <div class="login-card">
       <div class="top-badge-row">
         <button class="version-btn" onclick="openUpdateModal()">
-          <span>↻</span> <span id="loginVersionLabel">v2.3.0 • আপডেট</span>
+          <span>↻</span> <span id="loginVersionLabel">v2.5.0 • আপডেট</span>
         </button>
       </div>
 
@@ -787,7 +801,7 @@
             📊 Google Sheet
           </a>
           <button class="chip-btn" onclick="syncNow()" id="syncBtn">🔄 সিঙ্ক</button>
-          <button class="chip-btn" onclick="openUpdateModal()">↻ v2.3.0</button>
+          <button class="chip-btn" onclick="openUpdateModal()">↻ v2.5.0</button>
           <button class="chip-btn" onclick="logoutApp()">লগআউট</button>
         </div>
       </div>
@@ -879,11 +893,53 @@
     </main>
   </div>
 
+  <!-- EDIT TRANSACTION MODAL -->
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:17px;">✏️ লেনদেন পরিবর্তন করুন</h3>
+        <button class="close-modal" onclick="closeEditModal()">✕</button>
+      </div>
+
+      <div class="type-toggle">
+        <button type="button" id="editBtnExpense" class="type-btn" onclick="setEditEntryType('Expense')">➖ খরচ (Expense)</button>
+        <button type="button" id="editBtnIncome" class="type-btn" onclick="setEditEntryType('Income')">➕ আয় (Income)</button>
+      </div>
+
+      <form onsubmit="handleUpdateTransaction(event)">
+        <input type="hidden" id="editTxId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>তারিখ</label>
+            <input type="date" id="editTxDate" class="input-field" required />
+          </div>
+          <div class="form-group">
+            <label>পরিমাণ (টাকা)</label>
+            <input type="number" id="editTxAmount" class="input-field" min="1" step="any" required />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>ক্যাটাগরি</label>
+            <select id="editTxCategory" class="input-field"></select>
+          </div>
+          <div class="form-group">
+            <label>বিবরণ</label>
+            <input type="text" id="editTxDesc" class="input-field" placeholder="বিবরণ লিখুন" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" id="updateTxBtn">💾 পরিবর্তন সেভ করুন (Google Sheet আপডেট হবে)</button>
+      </form>
+    </div>
+  </div>
+
   <!-- UPDATE MODAL -->
   <div id="updateModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 style="font-size:17px;">অ্যাপ আপডেট ও ভার্সন (v2.3.0)</h3>
+        <h3 style="font-size:17px;">অ্যাপ আপডেট ও ভার্সন (v2.5.0)</h3>
         <button class="close-modal" onclick="closeUpdateModal()">✕</button>
       </div>
       <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
@@ -926,7 +982,7 @@
     // ==========================================
     // CONFIGURATION & PWA SETUP
     // ==========================================
-    const APP_VERSION = "2.3.0";
+    const APP_VERSION = "2.5.0";
     const DEFAULT_CLIENT_ID = "1037473794760-f8pb0hae3ujp30gc4kasb1e10pn2cole.apps.googleusercontent.com";
     const SPREADSHEET_TITLE = "হিসাব খাতা (Hisab Khata)";
     const SCOPES = "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/userinfo.email";
@@ -935,26 +991,31 @@
     const EXPENSE_CATEGORIES = ["বাজার ও খাবার", "বাসা ভাড়া ও বিল", "যাতায়াত", "চিকিৎসা ও ওষুধ", "মোবাইল ও ইন্টারনেট", "কেনাকাটা", "পরিবার ও অন্যান্য"];
     const INCOME_CATEGORIES = ["বেতন (Salary)", "ব্যবসা ও বিক্রি", "ফ্রিল্যান্সিং", "বোনাস / উপহার", "অন্যান্য আয়"];
 
-    // নতুন Client ID নিশ্চিত করা
-    localStorage.setItem("hk_client_id", DEFAULT_CLIENT_ID);
+    let savedCid = localStorage.getItem("hk_client_id") || "";
+    if (!savedCid.startsWith("1037473794760-")) {
+      savedCid = DEFAULT_CLIENT_ID;
+      localStorage.setItem("hk_client_id", savedCid);
+    }
 
     let state = {
-      mode: "offline", // "google" | "offline"
-      clientId: DEFAULT_CLIENT_ID,
+      mode: "offline",
+      clientId: savedCid,
       accessToken: localStorage.getItem("hk_access_token") || null,
       tokenExpiry: Number(localStorage.getItem("hk_token_expiry") || 0),
       userEmail: localStorage.getItem("hk_user_email") || "",
       spreadsheetId: localStorage.getItem("hk_spreadsheet_id") || "",
-      sheetMeta: {}, // { "December 2026": sheetId }
+      sheetMeta: {},
       sheets: [],
       activeMonth: "",
       entryType: "Expense",
+      editEntryType: "Expense",
       filter: "ALL",
       transactions: []
     };
 
     let tokenClient = null;
     let silentRefreshInProgress = false;
+    let lastFocusSync = 0;
 
     // Setup Dynamic PWA Manifest
     (function setupPWA() {
@@ -985,7 +1046,7 @@
       document.head.appendChild(manifestLink);
     })();
 
-    // Initialize on load (রিফ্রেশ করলে অটো সেশন রিস্টোর হবে)
+    // Initialize on load
     window.addEventListener("DOMContentLoaded", async () => {
       document.getElementById("clientIdInput").value = state.clientId;
       document.getElementById("txDate").value = getTodayISO();
@@ -1001,16 +1062,24 @@
       const wasLoggedIn = localStorage.getItem("hk_logged_in") === "true";
       if (wasLoggedIn) {
         if (state.accessToken && Date.now() < state.tokenExpiry - 30000) {
-          // টোকেন এখনো বৈধ আছে — সরাসরি অ্যাপ ওপেন হবে, লগআউট হবে না
           state.mode = "google";
           openMainApp();
           await initGoogleSpreadsheet();
         } else {
-          // টোকেনের ১ ঘণ্টা মেয়াদ শেষ হলে ব্যাকগ্রাউন্ডে রিফ্রেশ চেষ্টা করবে
           state.mode = "google";
           openMainApp();
           document.getElementById("userStatusText").innerHTML = `<span class="status-dot" style="background:#f59e0b;"></span> <span>সেশন নবায়ন হচ্ছে...</span>`;
           waitForGoogleAndSilentRefresh();
+        }
+      }
+    });
+
+    // Auto-refresh when returning from Google Sheet tab
+    document.addEventListener("visibilitychange", async () => {
+      if (document.visibilityState === "visible" && state.mode === "google" && state.spreadsheetId && state.activeMonth) {
+        if (Date.now() - lastFocusSync > 12000 && Date.now() < state.tokenExpiry - 30000) {
+          lastFocusSync = Date.now();
+          await loadActiveMonthTransactions(true);
         }
       }
     });
@@ -1049,7 +1118,6 @@
 
     function showToast(msg) {
       if (!msg) return;
-      // কোনো HTML পেজ এরর টোস্টে দেখানো বন্ধ করা হলো
       if (typeof msg === "string" && (msg.includes("<!DOCTYPE") || msg.includes("<html"))) {
         msg = "⚠️ Google Sheet খুঁজে পাওয়া যায়নি। নতুন করে তৈরি করা হচ্ছে...";
       }
@@ -1077,15 +1145,36 @@
       return `${names[monthIdx]} ${year}`;
     }
 
+    function quoteSheetName(sheetName) {
+      return "'" + String(sheetName).replace(/'/g, "''") + "'";
+    }
+
+    function parseAmount(raw) {
+      if (typeof raw === "number") return isNaN(raw) ? 0 : raw;
+      const bnDigits = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
+      const cleaned = String(raw || "0")
+        .replace(/[০-৯]/g, d => bnDigits[d])
+        .replace(/[,৳\s]/g, "");
+      const num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : num;
+    }
+
+    function normalizeType(rawType) {
+      const t = String(rawType || "").trim().toLowerCase();
+      if (t === "income" || t === "আয়" || t === "আয়" || t.includes("inc")) return "Income";
+      return "Expense";
+    }
+
     function updateTargetSheetHint() {
       const dateVal = document.getElementById("txDate").value || getTodayISO();
       document.getElementById("targetSheetHint").textContent = "Sub-Sheet: " + formatMonthName(dateVal);
     }
 
-    function populateCategories() {
+    function populateCategories(selectedVal) {
       const sel = document.getElementById("txCategory");
       const list = state.entryType === "Expense" ? EXPENSE_CATEGORIES : INCOME_CATEGORIES;
       sel.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join("");
+      if (selectedVal) sel.value = selectedVal;
     }
 
     function setEntryType(type) {
@@ -1093,6 +1182,23 @@
       document.getElementById("btnTypeExpense").className = "type-btn" + (type === "Expense" ? " active-expense" : "");
       document.getElementById("btnTypeIncome").className = "type-btn" + (type === "Income" ? " active-income" : "");
       populateCategories();
+    }
+
+    function populateEditCategories(selectedVal) {
+      const sel = document.getElementById("editTxCategory");
+      const list = state.editEntryType === "Expense" ? [...EXPENSE_CATEGORIES] : [...INCOME_CATEGORIES];
+      if (selectedVal && !list.includes(selectedVal)) {
+        list.unshift(selectedVal);
+      }
+      sel.innerHTML = list.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (selectedVal) sel.value = selectedVal;
+    }
+
+    function setEditEntryType(type, selectedCat) {
+      state.editEntryType = type;
+      document.getElementById("editBtnExpense").className = "type-btn" + (type === "Expense" ? " active-expense" : "");
+      document.getElementById("editBtnIncome").className = "type-btn" + (type === "Income" ? " active-income" : "");
+      populateEditCategories(selectedCat);
     }
 
     // ==========================================
@@ -1150,7 +1256,6 @@
       }
 
       initTokenClientInstance(false);
-      // প্রথমবার লগইনে পারমিশন চাইবে, পরের বার আর বারবার সম্মতি চাইবে না
       const promptMode = localStorage.getItem("hk_has_consented") === "true" ? "" : "select_account";
       tokenClient.requestAccessToken({ prompt: promptMode });
     }
@@ -1191,7 +1296,7 @@
     }
 
     // ==========================================
-    // SAFE GOOGLE API HELPER (NO HTML ERROR DUMP)
+    // SAFE GOOGLE API HELPER (NO STALE CACHE)
     // ==========================================
     async function gapiFetch(url, options = {}) {
       const headers = Object.assign(
@@ -1202,14 +1307,13 @@
         options.headers || {}
       );
 
-      const res = await fetch(url, Object.assign({}, options, { headers }));
+      const res = await fetch(url, Object.assign({ cache: "no-store" }, options, { headers }));
       const rawText = await res.text();
 
       let data = null;
       try {
         data = rawText ? JSON.parse(rawText) : {};
       } catch (e) {
-        // যদি Google থেকে HTML পেজ আসে (যেমন 404 Page Not Found)
         const err = new Error("HTTP_" + res.status);
         err.status = res.status;
         throw err;
@@ -1225,6 +1329,145 @@
       return data;
     }
 
+    async function getSheetIdByName(monthTitle) {
+      if (state.sheetMeta[monthTitle] !== undefined) {
+        return state.sheetMeta[monthTitle];
+      }
+      try {
+        const meta = await gapiFetch(
+          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}?fields=sheets.properties`
+        );
+        (meta.sheets || []).forEach(s => {
+          state.sheetMeta[s.properties.title] = s.properties.sheetId;
+        });
+      } catch (e) {}
+      return state.sheetMeta[monthTitle];
+    }
+
+    // ==========================================
+    // GOOGLE SHEET STYLING & ALIGNMENT
+    // ==========================================
+    async function applySheetFormatting(sheetId) {
+      if (sheetId === undefined || sheetId === null) return;
+      try {
+        const colWidths = [175, 115, 105, 175, 220, 125, 195];
+        const requests = [
+          {
+            updateSheetProperties: {
+              properties: {
+                sheetId: sheetId,
+                gridProperties: { frozenRowCount: 1 }
+              },
+              fields: "gridProperties.frozenRowCount"
+            }
+          },
+          {
+            repeatCell: {
+              range: {
+                sheetId: sheetId,
+                startRowIndex: 0,
+                endRowIndex: 1,
+                startColumnIndex: 0,
+                endColumnIndex: 7
+              },
+              cell: {
+                userEnteredFormat: {
+                  backgroundColor: { red: 0.06, green: 0.46, blue: 0.43 },
+                  horizontalAlignment: "CENTER",
+                  verticalAlignment: "MIDDLE",
+                  textFormat: {
+                    foregroundColor: { red: 1, green: 1, blue: 1 },
+                    bold: true,
+                    fontSize: 11
+                  }
+                }
+              },
+              fields: "userEnteredFormat(backgroundColor,textFormat,horizontalAlignment,verticalAlignment)"
+            }
+          },
+          {
+            repeatCell: {
+              range: {
+                sheetId: sheetId,
+                startRowIndex: 1,
+                endRowIndex: 1000,
+                startColumnIndex: 0,
+                endColumnIndex: 7
+              },
+              cell: {
+                userEnteredFormat: {
+                  horizontalAlignment: "LEFT",
+                  verticalAlignment: "MIDDLE"
+                }
+              },
+              fields: "userEnteredFormat(horizontalAlignment,verticalAlignment)"
+            }
+          },
+          {
+            repeatCell: {
+              range: {
+                sheetId: sheetId,
+                startRowIndex: 1,
+                endRowIndex: 1000,
+                startColumnIndex: 1,
+                endColumnIndex: 3
+              },
+              cell: {
+                userEnteredFormat: {
+                  horizontalAlignment: "CENTER"
+                }
+              },
+              fields: "userEnteredFormat.horizontalAlignment"
+            }
+          },
+          {
+            repeatCell: {
+              range: {
+                sheetId: sheetId,
+                startRowIndex: 1,
+                endRowIndex: 1000,
+                startColumnIndex: 5,
+                endColumnIndex: 6
+              },
+              cell: {
+                userEnteredFormat: {
+                  horizontalAlignment: "RIGHT",
+                  numberFormat: {
+                    type: "NUMBER",
+                    pattern: "#,##0.00"
+                  }
+                }
+              },
+              fields: "userEnteredFormat(horizontalAlignment,numberFormat)"
+            }
+          }
+        ];
+
+        colWidths.forEach((px, idx) => {
+          requests.push({
+            updateDimensionProperties: {
+              range: {
+                sheetId: sheetId,
+                dimension: "COLUMNS",
+                startIndex: idx,
+                endIndex: idx + 1
+              },
+              properties: { pixelSize: px },
+              fields: "pixelSize"
+            }
+          });
+        });
+
+        await gapiFetch(
+          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}:batchUpdate`,
+          {
+            method: "POST",
+            body: JSON.stringify({ requests })
+          }
+        );
+      } catch (e) {}
+    }
+
     // ==========================================
     // GOOGLE DRIVE & SHEETS AUTO-SETUP
     // ==========================================
@@ -1236,9 +1479,7 @@
           localStorage.setItem("hk_user_email", info.email);
           localStorage.setItem("hk_has_consented", "true");
         }
-      } catch (e) {
-        // ইমেইল না পেলেও মূল কাজ চলবে
-      }
+      } catch (e) {}
     }
 
     async function initGoogleSpreadsheet() {
@@ -1248,21 +1489,18 @@
 
         let sheetData = null;
 
-        // ১. আগে সেভ করা Spreadsheet ID বৈধ কি না যাচাই করা
         if (state.spreadsheetId) {
           try {
             sheetData = await gapiFetch(
               `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}?fields=spreadsheetId,spreadsheetUrl,sheets.properties`
             );
           } catch (err) {
-            // পুরনো প্রজেক্টের শিট বা ডিলিট হয়ে গেলে 404/403 আসবে — তখন নতুন করে খুঁজবে
             state.spreadsheetId = "";
             localStorage.removeItem("hk_spreadsheet_id");
             sheetData = null;
           }
         }
 
-        // ২. Google Drive-এ "হিসাব খাতা (Hisab Khata)" ফাইলটি খোঁজা
         if (!sheetData) {
           const query = encodeURIComponent(`name='${SPREADSHEET_TITLE}' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false`);
           const driveRes = await gapiFetch(
@@ -1278,7 +1516,6 @@
           }
         }
 
-        // ৩. কোনো শিট না থাকলে অটোমেটিক নতুন Spreadsheet তৈরি করা
         if (!sheetData) {
           const initialMonth = formatMonthName(getTodayISO());
           sheetData = await gapiFetch("https://sheets.googleapis.com/v4/spreadsheets", {
@@ -1292,18 +1529,18 @@
           state.spreadsheetId = sheetData.spreadsheetId;
           localStorage.setItem("hk_spreadsheet_id", state.spreadsheetId);
 
-          // হেডার রো যোগ করা
+          const createdSheetId = sheetData.sheets && sheetData.sheets[0] && sheetData.sheets[0].properties.sheetId;
           await gapiFetch(
-            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(initialMonth + "!A1:G1")}?valueInputOption=USER_ENTERED`,
+            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(initialMonth) + "!A1:G1")}?valueInputOption=USER_ENTERED`,
             {
               method: "PUT",
               body: JSON.stringify({ values: [SHEET_HEADERS] })
             }
           );
+          await applySheetFormatting(createdSheetId);
           showToast("✅ Google Drive-এ নতুন হিসাব খাতা শিট তৈরি হয়েছে!");
         }
 
-        // শিট মেটাডাটা সেট করা
         state.sheetMeta = {};
         state.sheets = [];
         (sheetData.sheets || []).forEach(s => {
@@ -1370,16 +1607,19 @@
       state.sheets.push(monthTitle);
 
       await gapiFetch(
-        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(monthTitle + "!A1:G1")}?valueInputOption=USER_ENTERED`,
+        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(monthTitle) + "!A1:G1")}?valueInputOption=USER_ENTERED`,
         {
           method: "PUT",
           body: JSON.stringify({ values: [SHEET_HEADERS] })
         }
       );
+      if (addedProps) {
+        await applySheetFormatting(addedProps.sheetId);
+      }
     }
 
     // ==========================================
-    // MONTH TABS & TRANSACTIONS CRUD
+    // MONTH TABS & TRANSACTIONS CRUD (STRICT A:G)
     // ==========================================
     function renderMonthTabs() {
       const bar = document.getElementById("monthTabsBar");
@@ -1401,38 +1641,119 @@
       await loadActiveMonthTransactions();
     }
 
-    async function loadActiveMonthTransactions() {
+    async function loadActiveMonthTransactions(silent = false) {
       if (state.mode === "offline") {
         const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
-        state.transactions = savedData[state.activeMonth] || [];
+        state.transactions = (savedData[state.activeMonth] || []).filter(t => parseAmount(t.amount) > 0);
         renderDashboard();
         return;
       }
 
       try {
-        const range = encodeURIComponent(`${state.activeMonth}!A2:G`);
+        const range = encodeURIComponent(`${quoteSheetName(state.activeMonth)}!A1:Z`);
         const res = await gapiFetch(
           `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${range}`
         );
 
-        const rows = res.values || [];
-        state.transactions = rows.map((r, idx) => ({
-          id: r[0] || ("row_" + idx),
-          date: r[1] || getTodayISO(),
-          type: r[2] || "Expense",
-          category: r[3] || "অন্যান্য",
-          desc: r[4] || "",
-          amount: parseFloat(r[5] || "0") || 0,
-          createdAt: r[6] || "",
-          rowIndex: idx + 1 // 0-based sheet row index (row 0 is header)
+        const allRows = res.values || [];
+        let needsRepair = false;
+
+        if (allRows.length === 0) {
+          needsRepair = true;
+        } else {
+          const firstRow = allRows[0] || [];
+          if (String(firstRow[0] || "").trim() !== "ID") {
+            needsRepair = true;
+          }
+        }
+
+        const extracted = [];
+        allRows.forEach((r, rIdx) => {
+          if (!Array.isArray(r)) return;
+          if (rIdx === 0 && String(r[0] || "").trim() === "ID") return;
+
+          // Find where tx_ ID starts in the row
+          let startCol = r.findIndex(cell => String(cell || "").trim().startsWith("tx_"));
+          if (startCol === -1) {
+            // Check if it's a valid manual row (Date in YYYY-MM-DD format)
+            const dateCol = r.findIndex(cell => /^\d{4}-\d{2}-\d{2}$/.test(String(cell || "").trim()));
+            if (dateCol > 0) {
+              startCol = dateCol - 1;
+              needsRepair = true;
+            } else {
+              if (r.some(c => String(c || "").trim() !== "")) needsRepair = true;
+              return;
+            }
+          }
+
+          if (startCol > 0) {
+            needsRepair = true;
+          }
+
+          const amountVal = parseAmount(r[startCol + 5]);
+          if (amountVal <= 0) {
+            needsRepair = true;
+            return;
+          }
+
+          const txObj = {
+            id: String(r[startCol] || ("tx_" + Date.now() + "_" + rIdx)).trim(),
+            date: String(r[startCol + 1] || getTodayISO()).trim(),
+            type: normalizeType(r[startCol + 2]),
+            category: String(r[startCol + 3] || "অন্যান্য").trim(),
+            desc: String(r[startCol + 4] || "").trim(),
+            amount: amountVal,
+            createdAt: String(r[startCol + 6] || new Date().toISOString()).trim()
+          };
+
+          extracted.push(txObj);
+        });
+
+        // Auto-repair & neatly align Google Sheet if header was missing, shifted, or had blank/invalid rows
+        if (needsRepair) {
+          const cleanMatrix = [SHEET_HEADERS].concat(
+            extracted.map(t => [
+              t.id,
+              t.date,
+              t.type,
+              t.category,
+              t.desc || "-",
+              t.amount,
+              t.createdAt
+            ])
+          );
+
+          await gapiFetch(
+            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(state.activeMonth) + "!A1:Z1000")}:clear`,
+            { method: "POST", body: "{}" }
+          );
+
+          await gapiFetch(
+            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(state.activeMonth) + "!A1:G" + cleanMatrix.length)}?valueInputOption=USER_ENTERED`,
+            {
+              method: "PUT",
+              body: JSON.stringify({ values: cleanMatrix })
+            }
+          );
+
+          const sid = await getSheetIdByName(state.activeMonth);
+          await applySheetFormatting(sid);
+        }
+
+        state.transactions = extracted.map((t, idx) => ({
+          ...t,
+          desc: t.desc === "-" ? "" : t.desc,
+          rowIndex: idx + 1
         })).reverse();
 
         renderDashboard();
       } catch (err) {
-        if (err.status === 401) {
-          showReconnectBanner();
-        } else {
-          showToast("⚠️ ডেটা লোড করতে সমস্যা হয়েছে: " + err.message);
+        if (!silent) {
+          if (err.status === 401) {
+            showReconnectBanner();
+          } else {
+            showToast("⚠️ ডেটা লোড করতে সমস্যা হয়েছে: " + err.message);
+          }
         }
       }
     }
@@ -1440,7 +1761,7 @@
     async function handleAddTransaction(e) {
       e.preventDefault();
       const date = document.getElementById("txDate").value;
-      const amount = parseFloat(document.getElementById("txAmount").value);
+      const amount = parseAmount(document.getElementById("txAmount").value);
       const category = document.getElementById("txCategory").value;
       const desc = document.getElementById("txDesc").value.trim();
 
@@ -1473,11 +1794,31 @@
           savedData[targetMonth].unshift(tx);
           localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
         } else {
-          const rowValues = [[tx.id, tx.date, tx.type, tx.category, tx.desc, tx.amount, tx.createdAt]];
+          const colARes = await gapiFetch(
+            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(targetMonth) + "!A:A")}`
+          );
+          const colA = colARes.values || [];
+
+          if (colA.length === 0 || String((colA[0] || [])[0] || "").trim() !== "ID") {
+            await gapiFetch(
+              `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(targetMonth) + "!A1:G1")}?valueInputOption=USER_ENTERED`,
+              {
+                method: "PUT",
+                body: JSON.stringify({ values: [SHEET_HEADERS] })
+              }
+            );
+            const sid = await getSheetIdByName(targetMonth);
+            await applySheetFormatting(sid);
+          }
+
+          const nextRow = Math.max(colA.length + 1, 2);
+          const rowValues = [[tx.id, tx.date, tx.type, tx.category, tx.desc || "-", tx.amount, tx.createdAt]];
+          const exactRange = encodeURIComponent(`${quoteSheetName(targetMonth)}!A${nextRow}:G${nextRow}`);
+
           await gapiFetch(
-            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(targetMonth + "!A:G")}:append?valueInputOption=USER_ENTERED`,
+            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${exactRange}?valueInputOption=USER_ENTERED`,
             {
-              method: "POST",
+              method: "PUT",
               body: JSON.stringify({ values: rowValues })
             }
           );
@@ -1485,10 +1826,18 @@
 
         document.getElementById("txAmount").value = "";
         document.getElementById("txDesc").value = "";
-        state.activeMonth = targetMonth;
-        renderMonthTabs();
-        await loadActiveMonthTransactions();
-        showToast("✅ হিসাব সেভ হয়েছে (" + targetMonth + ")");
+
+        if (state.activeMonth === targetMonth) {
+          tx.rowIndex = state.transactions.length + 1;
+          state.transactions.unshift(tx);
+          renderDashboard();
+        } else {
+          state.activeMonth = targetMonth;
+          renderMonthTabs();
+          await loadActiveMonthTransactions();
+        }
+
+        showToast("✅ হিসাব সেভ হয়েছে এবং Google Sheet-এ যুক্ত হয়েছে!");
       } catch (err) {
         if (err.status === 401) {
           showReconnectBanner();
@@ -1501,7 +1850,160 @@
       }
     }
 
-    async function deleteTransaction(txId, rowIndex) {
+    // ==========================================
+    // EDIT / UPDATE TRANSACTION (SYNC TO SHEET)
+    // ==========================================
+    function openEditModal(txId) {
+      const tx = state.transactions.find(t => t.id === txId);
+      if (!tx) return;
+
+      document.getElementById("editTxId").value = tx.id;
+      document.getElementById("editTxDate").value = tx.date;
+      document.getElementById("editTxAmount").value = tx.amount;
+      document.getElementById("editTxDesc").value = tx.desc || "";
+      setEditEntryType(tx.type, tx.category);
+
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").classList.remove("open");
+    }
+
+    async function handleUpdateTransaction(e) {
+      e.preventDefault();
+      const txId = document.getElementById("editTxId").value;
+      const newDate = document.getElementById("editTxDate").value;
+      const newAmount = parseAmount(document.getElementById("editTxAmount").value);
+      const newCategory = document.getElementById("editTxCategory").value;
+      const newDesc = document.getElementById("editTxDesc").value.trim();
+      const newType = state.editEntryType;
+
+      if (!newDate || isNaN(newAmount) || newAmount <= 0) {
+        showToast("⚠️ সঠিক তারিখ ও পরিমাণ লিখুন।");
+        return;
+      }
+
+      const oldTx = state.transactions.find(t => t.id === txId);
+      if (!oldTx) {
+        closeEditModal();
+        return;
+      }
+
+      const oldMonth = state.activeMonth;
+      const targetMonth = formatMonthName(newDate);
+      const btn = document.getElementById("updateTxBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ আপডেট হচ্ছে...";
+
+      try {
+        if (state.mode === "offline") {
+          const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
+          if (oldMonth === targetMonth) {
+            savedData[oldMonth] = (savedData[oldMonth] || []).map(t =>
+              t.id === txId ? { ...t, date: newDate, type: newType, category: newCategory, desc: newDesc, amount: newAmount } : t
+            );
+          } else {
+            savedData[oldMonth] = (savedData[oldMonth] || []).filter(t => t.id !== txId);
+            if (!savedData[targetMonth]) savedData[targetMonth] = [];
+            savedData[targetMonth].unshift({ ...oldTx, date: newDate, type: newType, category: newCategory, desc: newDesc, amount: newAmount });
+          }
+          localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
+          state.sheets = Object.keys(savedData);
+          state.activeMonth = targetMonth;
+          closeEditModal();
+          renderMonthTabs();
+          await loadActiveMonthTransactions();
+          showToast("✅ হিসাব পরিবর্তন করা হয়েছে");
+          return;
+        }
+
+        // Google Sheet Mode
+        if (oldMonth === targetMonth) {
+          // Find exact row index by txId in Column A
+          const colARes = await gapiFetch(
+            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(oldMonth) + "!A:A")}`
+          );
+          const colA = colARes.values || [];
+          const foundIdx = colA.findIndex(r => r && r[0] === txId);
+
+          if (foundIdx > 0) {
+            const sheetRowNum = foundIdx + 1; // 1-based row number
+            const updatedRow = [[txId, newDate, newType, newCategory, newDesc || "-", newAmount, oldTx.createdAt || new Date().toISOString()]];
+            const exactRange = encodeURIComponent(`${quoteSheetName(oldMonth)}!A${sheetRowNum}:G${sheetRowNum}`);
+
+            await gapiFetch(
+              `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${exactRange}?valueInputOption=USER_ENTERED`,
+              {
+                method: "PUT",
+                body: JSON.stringify({ values: updatedRow })
+              }
+            );
+          }
+        } else {
+          // Month changed: move row to new month's sub-sheet
+          await ensureMonthSheetExists(targetMonth);
+
+          // 1. Add to targetMonth
+          const colAResNew = await gapiFetch(
+            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(targetMonth) + "!A:A")}`
+          );
+          const nextRow = Math.max((colAResNew.values || []).length + 1, 2);
+          const movedRow = [[txId, newDate, newType, newCategory, newDesc || "-", newAmount, oldTx.createdAt || new Date().toISOString()]];
+          await gapiFetch(
+            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(`${quoteSheetName(targetMonth)}!A${nextRow}:G${nextRow}`)}?valueInputOption=USER_ENTERED`,
+            {
+              method: "PUT",
+              body: JSON.stringify({ values: movedRow })
+            }
+          );
+
+          // 2. Delete from oldMonth
+          const oldSheetId = await getSheetIdByName(oldMonth);
+          const colAResOld = await gapiFetch(
+            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(oldMonth) + "!A:A")}`
+          );
+          const oldFoundIdx = (colAResOld.values || []).findIndex(r => r && r[0] === txId);
+          if (oldSheetId !== undefined && oldFoundIdx > 0) {
+            await gapiFetch(
+              `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}:batchUpdate`,
+              {
+                method: "POST",
+                body: JSON.stringify({
+                  requests: [{
+                    deleteDimension: {
+                      range: {
+                        sheetId: oldSheetId,
+                        dimension: "ROWS",
+                        startIndex: oldFoundIdx,
+                        endIndex: oldFoundIdx + 1
+                      }
+                    }
+                  }]
+                })
+              }
+            );
+          }
+          state.activeMonth = targetMonth;
+        }
+
+        closeEditModal();
+        renderMonthTabs();
+        await loadActiveMonthTransactions();
+        showToast("✅ পরিবর্তন সেভ হয়ে Google Sheet-ও আপডেট হয়েছে!");
+      } catch (err) {
+        if (err.status === 401) {
+          showReconnectBanner();
+        } else {
+          showToast("❌ আপডেট ব্যর্থ হয়েছে: " + err.message);
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 পরিবর্তন সেভ করুন (Google Sheet আপডেট হবে)";
+      }
+    }
+
+    async function deleteTransaction(txId, fallbackRowIndex) {
       if (!confirm("এই হিসাবটি মুছে ফেলতে চান?")) return;
 
       try {
@@ -1514,11 +2016,23 @@
           return;
         }
 
-        const sheetId = state.sheetMeta[state.activeMonth];
+        const sheetId = await getSheetIdByName(state.activeMonth);
         if (sheetId === undefined) {
           showToast("⚠️ শিট আইডি পাওয়া যায়নি, সিঙ্ক করে আবার চেষ্টা করুন।");
           return;
         }
+
+        let targetRowIndex = fallbackRowIndex;
+        try {
+          const colARes = await gapiFetch(
+            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(state.activeMonth) + "!A:A")}`
+          );
+          const colA = colARes.values || [];
+          const foundIdx = colA.findIndex(r => r && r[0] === txId);
+          if (foundIdx > 0) {
+            targetRowIndex = foundIdx;
+          }
+        } catch (e) {}
 
         await gapiFetch(
           `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}:batchUpdate`,
@@ -1530,8 +2044,8 @@
                   range: {
                     sheetId: sheetId,
                     dimension: "ROWS",
-                    startIndex: rowIndex,
-                    endIndex: rowIndex + 1
+                    startIndex: targetRowIndex,
+                    endIndex: targetRowIndex + 1
                   }
                 }
               }]
@@ -1539,7 +2053,8 @@
           }
         );
 
-        await loadActiveMonthTransactions();
+        state.transactions = state.transactions.filter(t => t.id !== txId);
+        renderDashboard();
         showToast("🗑️ Google Sheet থেকে মুছে ফেলা হয়েছে");
       } catch (err) {
         showToast("❌ মুছতে সমস্যা হয়েছে: " + err.message);
@@ -1623,7 +2138,8 @@
             </div>
             <div class="tx-right">
               <div class="tx-amount ${cls}">${sign}${formatBDT(t.amount)}</div>
-              <button class="del-btn" title="মুছুন" onclick="deleteTransaction('${t.id}', ${t.rowIndex || 0})">✕</button>
+              <button class="action-icon-btn edit-btn" title="পরিবর্তন করুন" onclick="openEditModal('${t.id}')">✏️</button>
+              <button class="action-icon-btn del-btn" title="মুছুন" onclick="deleteTransaction('${t.id}', ${t.rowIndex || 0})">✕</button>
             </div>
           </div>
         `;
