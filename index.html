@@ -473,6 +473,36 @@
       margin-bottom: 4px;
     }
 
+    .cat-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      gap: 6px;
+    }
+
+    .cat-label-row label {
+      margin-bottom: 0;
+    }
+
+    .mini-cat-btn {
+      background: var(--primary-soft);
+      border: 1px solid rgba(20, 184, 166, 0.45);
+      color: #5eead4;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mini-cat-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
     .btn-submit {
       width: 100%;
       margin-top: 6px;
@@ -657,7 +687,7 @@
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
-      z-index: 100;
+      z-index: 120;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
       transition: transform 0.25s ease;
       max-width: 90%;
@@ -672,7 +702,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -692,6 +722,8 @@
       border-radius: 20px;
       padding: 20px;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+      max-height: 88vh;
+      overflow-y: auto;
     }
 
     .modal-header {
@@ -711,6 +743,57 @@
       cursor: pointer;
     }
 
+    /* Custom Category Manager List */
+    .cat-add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cat-add-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cat-chip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .cat-manage-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .cat-reset-row {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
     @media (max-width: 420px) {
       .summary-grid {
         grid-template-columns: 1fr;
@@ -728,7 +811,7 @@
     <div class="login-card">
       <div class="top-badge-row">
         <button class="version-btn" onclick="openUpdateModal()">
-          <span>↻</span> <span id="loginVersionLabel">v2.5.0 • আপডেট</span>
+          <span>↻</span> <span id="loginVersionLabel">v2.6.0 • আপডেট</span>
         </button>
       </div>
 
@@ -801,7 +884,7 @@
             📊 Google Sheet
           </a>
           <button class="chip-btn" onclick="syncNow()" id="syncBtn">🔄 সিঙ্ক</button>
-          <button class="chip-btn" onclick="openUpdateModal()">↻ v2.5.0</button>
+          <button class="chip-btn" onclick="openUpdateModal()">↻ v2.6.0</button>
           <button class="chip-btn" onclick="logoutApp()">লগআউট</button>
         </div>
       </div>
@@ -865,8 +948,11 @@
 
           <div class="form-grid">
             <div class="form-group">
-              <label>ক্যাটাগরি</label>
-              <select id="txCategory" class="input-field"></select>
+              <div class="cat-label-row">
+                <label>ক্যাটাগরি</label>
+                <button type="button" class="mini-cat-btn" onclick="openCategoryModal(state.entryType, 'add')">+ নতুন তৈরি</button>
+              </div>
+              <select id="txCategory" class="input-field" onchange="handleCategorySelectChange(this, 'add')"></select>
             </div>
             <div class="form-group">
               <label>বিবরণ (ঐচ্ছিক)</label>
@@ -891,6 +977,39 @@
         <div id="txListContainer" class="tx-list"></div>
       </div>
     </main>
+  </div>
+
+  <!-- CUSTOM CATEGORY MANAGER MODAL -->
+  <div id="categoryModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:17px;">🏷️ নিজের ক্যাটাগরি তৈরি ও ম্যানেজ</h3>
+        <button class="close-modal" onclick="closeCategoryModal()">✕</button>
+      </div>
+
+      <div class="type-toggle">
+        <button type="button" id="catTabExpense" class="type-btn active-expense" onclick="switchCategoryModalType('Expense')">➖ খরচের ক্যাটাগরি</button>
+        <button type="button" id="catTabIncome" class="type-btn" onclick="switchCategoryModalType('Income')">➕ আয়ের ক্যাটাগরি</button>
+      </div>
+
+      <div class="cat-add-row">
+        <input
+          type="text"
+          id="newCustomCatInput"
+          class="input-field"
+          placeholder="নতুন ক্যাটাগরির নাম লিখুন..."
+          onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomCategory();}"
+        />
+        <button type="button" class="cat-add-btn" onclick="addCustomCategory()">➕ যোগ করুন</button>
+      </div>
+
+      <div id="customCatListContainer" class="cat-chip-list"></div>
+
+      <div class="cat-reset-row">
+        <span>যেকোনো ক্যাটাগরি যোগ বা ডিলিট করতে পারবেন</span>
+        <button type="button" class="chip-btn" onclick="resetDefaultCategories()">↺ ডিফল্ট রিসেট</button>
+      </div>
+    </div>
   </div>
 
   <!-- EDIT TRANSACTION MODAL -->
@@ -921,8 +1040,11 @@
 
         <div class="form-grid">
           <div class="form-group">
-            <label>ক্যাটাগরি</label>
-            <select id="editTxCategory" class="input-field"></select>
+            <div class="cat-label-row">
+              <label>ক্যাটাগরি</label>
+              <button type="button" class="mini-cat-btn" onclick="openCategoryModal(state.editEntryType, 'edit')">+ নতুন তৈরি</button>
+            </div>
+            <select id="editTxCategory" class="input-field" onchange="handleCategorySelectChange(this, 'edit')"></select>
           </div>
           <div class="form-group">
             <label>বিবরণ</label>
@@ -939,7 +1061,7 @@
   <div id="updateModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 style="font-size:17px;">অ্যাপ আপডেট ও ভার্সন (v2.5.0)</h3>
+        <h3 style="font-size:17px;">অ্যাপ আপডেট ও ভার্সন (v2.6.0)</h3>
         <button class="close-modal" onclick="closeUpdateModal()">✕</button>
       </div>
       <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
@@ -982,19 +1104,28 @@
     // ==========================================
     // CONFIGURATION & PWA SETUP
     // ==========================================
-    const APP_VERSION = "2.5.0";
+    const APP_VERSION = "2.6.0";
     const DEFAULT_CLIENT_ID = "1037473794760-f8pb0hae3ujp30gc4kasb1e10pn2cole.apps.googleusercontent.com";
     const SPREADSHEET_TITLE = "হিসাব খাতা (Hisab Khata)";
     const SCOPES = "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/userinfo.email";
     const SHEET_HEADERS = ["ID", "Date", "Type", "Category", "Description", "Amount", "CreatedAt"];
+    const CAT_SHEET_NAME = "_Categories";
 
-    const EXPENSE_CATEGORIES = ["বাজার ও খাবার", "বাসা ভাড়া ও বিল", "যাতায়াত", "চিকিৎসা ও ওষুধ", "মোবাইল ও ইন্টারনেট", "কেনাকাটা", "পরিবার ও অন্যান্য"];
-    const INCOME_CATEGORIES = ["বেতন (Salary)", "ব্যবসা ও বিক্রি", "ফ্রিল্যান্সিং", "বোনাস / উপহার", "অন্যান্য আয়"];
+    const DEFAULT_EXPENSE_CATEGORIES = ["বাজার ও খাবার", "বাসা ভাড়া ও বিল", "যাতায়াত", "চিকিৎসা ও ওষুধ", "মোবাইল ও ইন্টারনেট", "কেনাকাটা", "পরিবার ও অন্যান্য"];
+    const DEFAULT_INCOME_CATEGORIES = ["বেতন (Salary)", "ব্যবসা ও বিক্রি", "ফ্রিল্যান্সিং", "বোনাস / উপহার", "অন্যান্য আয়"];
 
     let savedCid = localStorage.getItem("hk_client_id") || "";
     if (!savedCid.startsWith("1037473794760-")) {
       savedCid = DEFAULT_CLIENT_ID;
       localStorage.setItem("hk_client_id", savedCid);
+    }
+
+    function loadSavedCategories(key, defaults) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || "null");
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (e) {}
+      return [...defaults];
     }
 
     let state = {
@@ -1009,6 +1140,10 @@
       activeMonth: "",
       entryType: "Expense",
       editEntryType: "Expense",
+      catModalType: "Expense",
+      catModalSource: "add",
+      expenseCategories: loadSavedCategories("hk_expense_categories", DEFAULT_EXPENSE_CATEGORIES),
+      incomeCategories: loadSavedCategories("hk_income_categories", DEFAULT_INCOME_CATEGORIES),
       filter: "ALL",
       transactions: []
     };
@@ -1170,11 +1305,25 @@
       document.getElementById("targetSheetHint").textContent = "Sub-Sheet: " + formatMonthName(dateVal);
     }
 
+    // ==========================================
+    // CUSTOM CATEGORY MANAGEMENT & DROPDOWNS
+    // ==========================================
+    function saveCategoriesLocally() {
+      localStorage.setItem("hk_expense_categories", JSON.stringify(state.expenseCategories));
+      localStorage.setItem("hk_income_categories", JSON.stringify(state.incomeCategories));
+    }
+
     function populateCategories(selectedVal) {
       const sel = document.getElementById("txCategory");
-      const list = state.entryType === "Expense" ? EXPENSE_CATEGORIES : INCOME_CATEGORIES;
-      sel.innerHTML = list.map(c => `<option value="${c}">${c}</option>`).join("");
-      if (selectedVal) sel.value = selectedVal;
+      const currentVal = selectedVal || sel.value;
+      const list = state.entryType === "Expense" ? [...state.expenseCategories] : [...state.incomeCategories];
+      if (currentVal && currentVal !== "__ADD_NEW__" && !list.includes(currentVal)) {
+        list.unshift(currentVal);
+      }
+      let optionsHtml = list.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      optionsHtml += `<option value="__ADD_NEW__">➕ নতুন ক্যাটাগরি তৈরি করুন...</option>`;
+      sel.innerHTML = optionsHtml;
+      if (currentVal && currentVal !== "__ADD_NEW__") sel.value = currentVal;
     }
 
     function setEntryType(type) {
@@ -1186,12 +1335,14 @@
 
     function populateEditCategories(selectedVal) {
       const sel = document.getElementById("editTxCategory");
-      const list = state.editEntryType === "Expense" ? [...EXPENSE_CATEGORIES] : [...INCOME_CATEGORIES];
-      if (selectedVal && !list.includes(selectedVal)) {
+      const list = state.editEntryType === "Expense" ? [...state.expenseCategories] : [...state.incomeCategories];
+      if (selectedVal && selectedVal !== "__ADD_NEW__" && !list.includes(selectedVal)) {
         list.unshift(selectedVal);
       }
-      sel.innerHTML = list.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-      if (selectedVal) sel.value = selectedVal;
+      let optionsHtml = list.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      optionsHtml += `<option value="__ADD_NEW__">➕ নতুন ক্যাটাগরি তৈরি করুন...</option>`;
+      sel.innerHTML = optionsHtml;
+      if (selectedVal && selectedVal !== "__ADD_NEW__") sel.value = selectedVal;
     }
 
     function setEditEntryType(type, selectedCat) {
@@ -1199,6 +1350,185 @@
       document.getElementById("editBtnExpense").className = "type-btn" + (type === "Expense" ? " active-expense" : "");
       document.getElementById("editBtnIncome").className = "type-btn" + (type === "Income" ? " active-income" : "");
       populateEditCategories(selectedCat);
+    }
+
+    function handleCategorySelectChange(selectEl, source) {
+      if (selectEl.value === "__ADD_NEW__") {
+        const type = source === "edit" ? state.editEntryType : state.entryType;
+        if (source === "edit") populateEditCategories();
+        else populateCategories();
+        openCategoryModal(type, source);
+      }
+    }
+
+    function openCategoryModal(type, source = "add") {
+      state.catModalType = type || "Expense";
+      state.catModalSource = source;
+      document.getElementById("newCustomCatInput").value = "";
+      switchCategoryModalType(state.catModalType);
+      document.getElementById("categoryModal").classList.add("open");
+      setTimeout(() => document.getElementById("newCustomCatInput").focus(), 100);
+    }
+
+    function closeCategoryModal() {
+      document.getElementById("categoryModal").classList.remove("open");
+    }
+
+    function switchCategoryModalType(type) {
+      state.catModalType = type;
+      document.getElementById("catTabExpense").className = "type-btn" + (type === "Expense" ? " active-expense" : "");
+      document.getElementById("catTabIncome").className = "type-btn" + (type === "Income" ? " active-income" : "");
+      renderCategoryManagerList();
+    }
+
+    function renderCategoryManagerList() {
+      const container = document.getElementById("customCatListContainer");
+      const list = state.catModalType === "Expense" ? state.expenseCategories : state.incomeCategories;
+
+      container.innerHTML = list.map((cat, idx) => `
+        <div class="cat-manage-item">
+          <span>${escapeHtml(cat)}</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="chip-btn" style="padding:3px 8px; font-size:11px;" onclick="selectCategoryFromModal(${idx})">সিলেক্ট</button>
+            <button type="button" class="action-icon-btn del-btn" style="width:26px; height:26px;" title="মুছুন" onclick="deleteCustomCategory(${idx})">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function selectCategoryFromModal(idx) {
+      const list = state.catModalType === "Expense" ? state.expenseCategories : state.incomeCategories;
+      const chosen = list[idx];
+      if (!chosen) return;
+
+      if (state.catModalSource === "edit") {
+        setEditEntryType(state.catModalType, chosen);
+      } else {
+        setEntryType(state.catModalType);
+        populateCategories(chosen);
+      }
+      closeCategoryModal();
+    }
+
+    async function addCustomCategory() {
+      const input = document.getElementById("newCustomCatInput");
+      const rawName = input.value.trim();
+      if (!rawName) {
+        showToast("⚠️ ক্যাটাগরির নাম লিখুন।");
+        return;
+      }
+
+      const list = state.catModalType === "Expense" ? state.expenseCategories : state.incomeCategories;
+      if (list.some(c => c.toLowerCase() === rawName.toLowerCase())) {
+        showToast("ℹ️ এই ক্যাটাগরিটি আগে থেকেই আছে!");
+        return;
+      }
+
+      list.unshift(rawName);
+      saveCategoriesLocally();
+      input.value = "";
+      renderCategoryManagerList();
+
+      if (state.catModalSource === "edit") {
+        setEditEntryType(state.catModalType, rawName);
+      } else {
+        setEntryType(state.catModalType);
+        populateCategories(rawName);
+      }
+
+      showToast("✅ নতুন ক্যাটাগরি যোগ হয়েছে: " + rawName);
+      await syncCategoriesToSheet();
+    }
+
+    async function deleteCustomCategory(idx) {
+      const list = state.catModalType === "Expense" ? state.expenseCategories : state.incomeCategories;
+      if (list.length <= 1) {
+        showToast("⚠️ অন্তত ১টি ক্যাটাগরি রাখতে হবে।");
+        return;
+      }
+
+      const removed = list.splice(idx, 1)[0];
+      saveCategoriesLocally();
+      renderCategoryManagerList();
+      populateCategories();
+      if (document.getElementById("editModal").classList.contains("open")) {
+        populateEditCategories();
+      }
+      showToast("🗑️ ক্যাটাগরি মুছে ফেলা হয়েছে: " + removed);
+      await syncCategoriesToSheet();
+    }
+
+    async function resetDefaultCategories() {
+      if (!confirm("সব ক্যাটাগরি আগের ডিফল্ট অবস্থায় ফিরিয়ে আনতে চান?")) return;
+      state.expenseCategories = [...DEFAULT_EXPENSE_CATEGORIES];
+      state.incomeCategories = [...DEFAULT_INCOME_CATEGORIES];
+      saveCategoriesLocally();
+      renderCategoryManagerList();
+      populateCategories();
+      if (document.getElementById("editModal").classList.contains("open")) {
+        populateEditCategories();
+      }
+      showToast("↺ ডিফল্ট ক্যাটাগরি ফিরিয়ে আনা হয়েছে");
+      await syncCategoriesToSheet();
+    }
+
+    async function syncCategoriesToSheet() {
+      if (state.mode !== "google" || !state.spreadsheetId) return;
+      try {
+        if (state.sheetMeta[CAT_SHEET_NAME] === undefined) {
+          const batchRes = await gapiFetch(
+            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}:batchUpdate`,
+            {
+              method: "POST",
+              body: JSON.stringify({
+                requests: [{ addSheet: { properties: { title: CAT_SHEET_NAME, hidden: true } } }]
+              })
+            }
+          );
+          const addedProps = batchRes.replies && batchRes.replies[0] && batchRes.replies[0].addSheet && batchRes.replies[0].addSheet.properties;
+          if (addedProps) state.sheetMeta[CAT_SHEET_NAME] = addedProps.sheetId;
+        }
+
+        const rows = [["Type", "Category"]];
+        state.expenseCategories.forEach(c => rows.push(["Expense", c]));
+        state.incomeCategories.forEach(c => rows.push(["Income", c]));
+
+        await gapiFetch(
+          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(CAT_SHEET_NAME) + "!A1:B500")}:clear`,
+          { method: "POST", body: "{}" }
+        );
+
+        await gapiFetch(
+          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(CAT_SHEET_NAME) + "!A1:B" + rows.length)}?valueInputOption=USER_ENTERED`,
+          {
+            method: "PUT",
+            body: JSON.stringify({ values: rows })
+          }
+        );
+      } catch (e) {}
+    }
+
+    async function loadCategoriesFromSheet() {
+      if (state.mode !== "google" || !state.spreadsheetId || state.sheetMeta[CAT_SHEET_NAME] === undefined) return;
+      try {
+        const res = await gapiFetch(
+          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(CAT_SHEET_NAME) + "!A2:B500")}`
+        );
+        const rows = res.values || [];
+        if (rows.length > 0) {
+          const exp = [];
+          const inc = [];
+          rows.forEach(r => {
+            if (!r || !r[1]) return;
+            if (r[0] === "Income") inc.push(String(r[1]).trim());
+            else exp.push(String(r[1]).trim());
+          });
+          if (exp.length > 0) state.expenseCategories = exp;
+          if (inc.length > 0) state.incomeCategories = inc;
+          saveCategoriesLocally();
+          populateCategories();
+        }
+      } catch (e) {}
     }
 
     // ==========================================
@@ -1546,8 +1876,12 @@
         (sheetData.sheets || []).forEach(s => {
           const title = s.properties.title;
           state.sheetMeta[title] = s.properties.sheetId;
-          state.sheets.push(title);
+          if (!title.startsWith("_")) {
+            state.sheets.push(title);
+          }
         });
+
+        await loadCategoriesFromSheet();
 
         const currentMonth = formatMonthName(getTodayISO());
         if (!state.sheets.includes(currentMonth)) {
@@ -1672,10 +2006,8 @@
           if (!Array.isArray(r)) return;
           if (rIdx === 0 && String(r[0] || "").trim() === "ID") return;
 
-          // Find where tx_ ID starts in the row
           let startCol = r.findIndex(cell => String(cell || "").trim().startsWith("tx_"));
           if (startCol === -1) {
-            // Check if it's a valid manual row (Date in YYYY-MM-DD format)
             const dateCol = r.findIndex(cell => /^\d{4}-\d{2}-\d{2}$/.test(String(cell || "").trim()));
             if (dateCol > 0) {
               startCol = dateCol - 1;
@@ -1709,7 +2041,6 @@
           extracted.push(txObj);
         });
 
-        // Auto-repair & neatly align Google Sheet if header was missing, shifted, or had blank/invalid rows
         if (needsRepair) {
           const cleanMatrix = [SHEET_HEADERS].concat(
             extracted.map(t => [
@@ -1765,8 +2096,8 @@
       const category = document.getElementById("txCategory").value;
       const desc = document.getElementById("txDesc").value.trim();
 
-      if (!date || isNaN(amount) || amount <= 0) {
-        showToast("⚠️ সঠিক তারিখ ও পরিমাণ লিখুন।");
+      if (!date || isNaN(amount) || amount <= 0 || !category || category === "__ADD_NEW__") {
+        showToast("⚠️ সঠিক তারিখ, ক্যাটাগরি ও পরিমাণ লিখুন।");
         return;
       }
 
@@ -1879,8 +2210,8 @@
       const newDesc = document.getElementById("editTxDesc").value.trim();
       const newType = state.editEntryType;
 
-      if (!newDate || isNaN(newAmount) || newAmount <= 0) {
-        showToast("⚠️ সঠিক তারিখ ও পরিমাণ লিখুন।");
+      if (!newDate || isNaN(newAmount) || newAmount <= 0 || !newCategory || newCategory === "__ADD_NEW__") {
+        showToast("⚠️ সঠিক তারিখ, ক্যাটাগরি ও পরিমাণ লিখুন।");
         return;
       }
 
@@ -1918,9 +2249,7 @@
           return;
         }
 
-        // Google Sheet Mode
         if (oldMonth === targetMonth) {
-          // Find exact row index by txId in Column A
           const colARes = await gapiFetch(
             `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(oldMonth) + "!A:A")}`
           );
@@ -1928,7 +2257,7 @@
           const foundIdx = colA.findIndex(r => r && r[0] === txId);
 
           if (foundIdx > 0) {
-            const sheetRowNum = foundIdx + 1; // 1-based row number
+            const sheetRowNum = foundIdx + 1;
             const updatedRow = [[txId, newDate, newType, newCategory, newDesc || "-", newAmount, oldTx.createdAt || new Date().toISOString()]];
             const exactRange = encodeURIComponent(`${quoteSheetName(oldMonth)}!A${sheetRowNum}:G${sheetRowNum}`);
 
@@ -1941,10 +2270,8 @@
             );
           }
         } else {
-          // Month changed: move row to new month's sub-sheet
           await ensureMonthSheetExists(targetMonth);
 
-          // 1. Add to targetMonth
           const colAResNew = await gapiFetch(
             `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(targetMonth) + "!A:A")}`
           );
@@ -1958,7 +2285,6 @@
             }
           );
 
-          // 2. Delete from oldMonth
           const oldSheetId = await getSheetIdByName(oldMonth);
           const colAResOld = await gapiFetch(
             `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(oldMonth) + "!A:A")}`
