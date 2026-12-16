@@ -28,6 +28,9 @@
       --expense: #f43f5e;
       --expense-soft: rgba(244, 63, 94, 0.15);
       --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.15);
       --radius: 16px;
     }
 
@@ -243,7 +246,7 @@
 
     /* Main App Layout */
     .app-container {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       display: none;
     }
@@ -252,7 +255,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(11, 17, 32, 0.92);
+      background: rgba(11, 17, 32, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -383,7 +386,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .stat-card {
@@ -409,7 +412,76 @@
     .stat-expense .stat-value { color: var(--expense); }
     .stat-balance .stat-value { color: #38bdf8; }
 
-    /* Add Entry Card */
+    /* Carry-Forward Persistent Loan Overview Strip */
+    .loan-summary-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .loan-stat-card {
+      background: linear-gradient(145deg, #161f33, #111827);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .loan-stat-card.receivable {
+      border-color: rgba(168, 85, 247, 0.38);
+    }
+
+    .loan-stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .loan-stat-label {
+      font-size: 12px;
+      color: #fcd34d;
+      font-weight: 600;
+    }
+
+    .loan-stat-card.receivable .loan-stat-label {
+      color: #d8b4fe;
+    }
+
+    .carry-badge {
+      font-size: 10px;
+      background: rgba(245, 158, 11, 0.16);
+      color: #fde68a;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .loan-stat-card.receivable .carry-badge {
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+    }
+
+    .loan-stat-value {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+
+    .loan-stat-card.receivable .loan-stat-value {
+      color: #c084fc;
+    }
+
+    .loan-stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Card */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -426,6 +498,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .type-toggle {
@@ -457,6 +530,18 @@
       background: var(--income-soft);
       border-color: var(--income);
       color: #6ee7b7;
+    }
+
+    .type-btn.active-loan-taken {
+      background: var(--warning-soft);
+      border-color: var(--warning);
+      color: #fcd34d;
+    }
+
+    .type-btn.active-loan-given {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: #e9d5ff;
     }
 
     .form-grid {
@@ -520,6 +605,144 @@
     .btn-submit:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+
+    /* Loan List Cards inside Dashboard */
+    .loan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .loan-item {
+      background: var(--surface-2);
+      border: 1px solid rgba(71, 85, 105, 0.75);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .loan-item.paid-item {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+
+    .loan-item-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .loan-title-wrap {
+      min-width: 0;
+    }
+
+    .loan-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .loan-dir-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+
+    .loan-dir-pill.taken {
+      background: var(--warning-soft);
+      color: #fcd34d;
+    }
+
+    .loan-dir-pill.given {
+      background: var(--purple-soft);
+      color: #e9d5ff;
+    }
+
+    .loan-dir-pill.done {
+      background: var(--income-soft);
+      color: #6ee7b7;
+    }
+
+    .loan-sub-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .loan-amounts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .loan-amt-col span {
+      display: block;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    .loan-amt-col strong {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .loan-progress-bg {
+      height: 7px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .loan-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .loan-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .loan-emi-hint {
+      font-size: 11px;
+      color: #5eead4;
+    }
+
+    .loan-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .pay-emi-btn {
+      background: linear-gradient(135deg, #0d9488, #0f766e);
+      color: #fff;
+      border: none;
+      padding: 5px 11px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     /* Progress / Ratio Bar */
@@ -670,9 +893,9 @@
 
     .empty-state {
       text-align: center;
-      padding: 28px 16px;
+      padding: 22px 14px;
       color: var(--text-muted);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     /* Toast */
@@ -687,7 +910,7 @@
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
-      z-index: 120;
+      z-index: 130;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
       transition: transform 0.25s ease;
       max-width: 90%;
@@ -707,7 +930,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 90;
+      z-index: 95;
     }
 
     .modal-backdrop.open {
@@ -716,13 +939,13 @@
 
     .modal-box {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 20px;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
     }
 
@@ -740,6 +963,26 @@
       width: 30px;
       height: 30px;
       border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
       cursor: pointer;
     }
 
@@ -794,8 +1037,11 @@
       color: var(--text-muted);
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 460px) {
       .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .loan-summary-strip {
         grid-template-columns: 1fr;
       }
       .form-grid {
@@ -811,7 +1057,7 @@
     <div class="login-card">
       <div class="top-badge-row">
         <button class="version-btn" onclick="openUpdateModal()">
-          <span>↻</span> <span id="loginVersionLabel">v2.6.0 • আপডেট</span>
+          <span>↻</span> <span id="loginVersionLabel">v3.0.0 • আপডেট</span>
         </button>
       </div>
 
@@ -824,7 +1070,7 @@
       </div>
 
       <h1 class="login-title">হিসাব খাতা <span>(Hisab Khata)</span></h1>
-      <p class="login-sub">আপনার Gmail দিয়ে লগইন করলে Google Drive-এ অটোমেটিক স্প্রেডশিট ও প্রতি মাসের আলাদা Sub-Sheet তৈরি হয়ে হিসাব সেভ হবে।</p>
+      <p class="login-sub">আপনার Gmail দিয়ে লগইন করলে Google Drive-এ প্রতি মাসের আয়-ব্যয় এবং দীর্ঘমেয়াদি অপরিশোধিত লোন ও দেনা-পাওনা অটো-সিঙ্ক হয়ে সেভ থাকবে।</p>
 
       <div class="client-box">
         <div class="client-box-header">
@@ -884,7 +1130,7 @@
             📊 Google Sheet
           </a>
           <button class="chip-btn" onclick="syncNow()" id="syncBtn">🔄 সিঙ্ক</button>
-          <button class="chip-btn" onclick="openUpdateModal()">↻ v2.6.0</button>
+          <button class="chip-btn" onclick="openUpdateModal()">↻ v3.0.0</button>
           <button class="chip-btn" onclick="logoutApp()">লগআউট</button>
         </div>
       </div>
@@ -894,7 +1140,7 @@
     </header>
 
     <main class="main-content">
-      <!-- Summary -->
+      <!-- Monthly Summary -->
       <div class="summary-grid">
         <div class="stat-card stat-income">
           <div class="stat-label">মোট আয় (<span class="active-month-label"></span>)</div>
@@ -910,10 +1156,44 @@
         </div>
       </div>
 
+      <!-- Carry-Forward Unpaid Loan & Dena-Paona Summary (Always Visible Across All Months) -->
+      <div class="loan-summary-strip">
+        <div class="loan-stat-card">
+          <div class="loan-stat-top">
+            <span class="loan-stat-label">🏦 অপরিশোধিত লোন (দেনা)</span>
+            <span class="carry-badge">সব মাস চলমান</span>
+          </div>
+          <div class="loan-stat-value" id="totalUnpaidLoanTakenEl">৳ ০</div>
+          <div class="loan-stat-sub" id="unpaidLoanTakenCountEl">০টি চলমান লোন বাকি আছে</div>
+        </div>
+
+        <div class="loan-stat-card receivable">
+          <div class="loan-stat-top">
+            <span class="loan-stat-label">🤝 অপরিশোধিত পাওনা (পাবো)</span>
+            <span class="carry-badge">সব মাস চলমান</span>
+          </div>
+          <div class="loan-stat-value" id="totalUnpaidLoanGivenEl">৳ ০</div>
+          <div class="loan-stat-sub" id="unpaidLoanGivenCountEl">০টি বকেয়া পাওনা আছে</div>
+        </div>
+      </div>
+
+      <!-- Active Carry-Forward Loans & Installment Tracker Section -->
+      <div class="card" style="border-color: rgba(245, 158, 11, 0.35);">
+        <div class="card-title">
+          <span>💳 চলমান লোন ও কিস্তি (অপরিশোধিত ব্যালেন্স)</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="filter-pill active" id="loanFilterActiveBtn" onclick="setLoanFilter('ACTIVE', this)">বাকি (Active)</button>
+            <button type="button" class="filter-pill" id="loanFilterAllBtn" onclick="setLoanFilter('ALL', this)">সব</button>
+            <button type="button" class="mini-cat-btn" style="padding:5px 10px; font-size:12px;" onclick="openLoanModal()">+ নতুন লোন</button>
+          </div>
+        </div>
+        <div id="loanListContainer" class="loan-list"></div>
+      </div>
+
       <!-- Income vs Expense Ratio -->
       <div class="card" style="padding: 12px 16px;">
         <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted);">
-          <span>আয় বনাম ব্যয় অনুপাত</span>
+          <span>আয় বনাম ব্যয় অনুপাত (<span class="active-month-label"></span>)</span>
           <span id="ratioText">০% ব্যয়</span>
         </div>
         <div class="ratio-bar-bg">
@@ -967,7 +1247,7 @@
       <!-- Transaction History -->
       <div class="card">
         <div class="card-title">
-          <span>লেনদেনের তালিকা</span>
+          <span>লেনদেনের তালিকা (<span class="active-month-label"></span>)</span>
           <div class="filter-pills">
             <button class="filter-pill active" onclick="setFilter('ALL', this)">সব</button>
             <button class="filter-pill" onclick="setFilter('Income', this)">আয়</button>
@@ -977,6 +1257,104 @@
         <div id="txListContainer" class="tx-list"></div>
       </div>
     </main>
+  </div>
+
+  <!-- ADD / EDIT LOAN MODAL -->
+  <div id="loanModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:17px;" id="loanModalTitle">💳 নতুন লোন / দেনা-পাওনা যোগ করুন</h3>
+        <button class="close-modal" onclick="closeLoanModal()">✕</button>
+      </div>
+
+      <div class="type-toggle">
+        <button type="button" id="loanDirTakenBtn" class="type-btn active-loan-taken" onclick="setLoanDirection('Taken')">🏦 লোন নিয়েছি (দেনা)</button>
+        <button type="button" id="loanDirGivenBtn" class="type-btn" onclick="setLoanDirection('Given')">🤝 ধার দিয়েছি (পাবো)</button>
+      </div>
+
+      <form onsubmit="handleSaveLoan(event)">
+        <input type="hidden" id="editLoanId" />
+        <div class="form-group" style="margin-bottom:10px;">
+          <label id="loanNameLabel">লোনের নাম / ব্যাংক বা ব্যক্তির নাম</label>
+          <input type="text" id="loanTitleInput" class="input-field" placeholder="যেমন: UCB Bank Loan / বাইক কিস্তি / করিম ভাই" required />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>মোট লোনের পরিমাণ (টাকা)</label>
+            <input type="number" id="loanTotalInput" class="input-field" placeholder="যেমন: 50000" min="1" step="any" required />
+          </div>
+          <div class="form-group">
+            <label>ইতিমধ্যে পরিশোধিত (যদি থাকে)</label>
+            <input type="number" id="loanPaidInput" class="input-field" placeholder="0" min="0" step="any" value="0" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>মাসিক কিস্তি (ঐচ্ছিক)</label>
+            <input type="number" id="loanEmiInput" class="input-field" placeholder="যেমন: 5000" min="0" step="any" />
+          </div>
+          <div class="form-group">
+            <label>শুরুর তারিখ</label>
+            <input type="date" id="loanStartDateInput" class="input-field" required />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:8px;">
+          <label>নোট / শেষ তারিখ (ঐচ্ছিক)</label>
+          <input type="text" id="loanNoteInput" class="input-field" placeholder="যেমন: ১২ মাসের কিস্তি, প্রতি মাসের ১০ তারিখ" />
+        </div>
+
+        <label class="checkbox-row" id="loanSyncTxCheckboxRow">
+          <input type="checkbox" id="loanAddInitialTxCheck" />
+          <span id="loanInitialTxLabel">মূল টাকা এই মাসের আয়/ব্যয় শিটেও যোগ করুন</span>
+        </label>
+
+        <button type="submit" class="btn-submit" id="saveLoanBtn">✅ লোন সেভ করুন (Google Sheet-এ যাবে)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PAY LOAN INSTALLMENT MODAL -->
+  <div id="payLoanModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 style="font-size:17px;" id="payLoanModalTitle">💳 লোন কিস্তি পরিশোধ / আদায়</h3>
+        <button class="close-modal" onclick="closePayLoanModal()">✕</button>
+      </div>
+
+      <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; font-size:13px;">
+        <div style="font-weight:700; font-size:15px; margin-bottom:4px;" id="payLoanNameDisplay"></div>
+        <div style="color:var(--text-muted);" id="payLoanBalanceDisplay"></div>
+      </div>
+
+      <form onsubmit="handlePayLoanInstallment(event)">
+        <input type="hidden" id="payLoanIdInput" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label>তারিখ</label>
+            <input type="date" id="payLoanDateInput" class="input-field" required />
+          </div>
+          <div class="form-group">
+            <label>পরিশোধের পরিমাণ (টাকা)</label>
+            <input type="number" id="payLoanAmountInput" class="input-field" min="1" step="any" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>মন্তব্য (ঐচ্ছিক)</label>
+          <input type="text" id="payLoanNoteInput" class="input-field" placeholder="যেমন: ৩য় কিস্তি পরিশোধ" />
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="payLoanRecordTxCheck" checked />
+          <span id="payLoanRecordTxLabel">এই মাসের খরচ হিসেবেও হিসাব খাতায় যোগ করুন</span>
+        </label>
+
+        <button type="submit" class="btn-submit" id="confirmPayLoanBtn">✅ কিস্তি আপডেট করুন</button>
+      </form>
+    </div>
   </div>
 
   <!-- CUSTOM CATEGORY MANAGER MODAL -->
@@ -1061,7 +1439,7 @@
   <div id="updateModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 style="font-size:17px;">অ্যাপ আপডেট ও ভার্সন (v2.6.0)</h3>
+        <h3 style="font-size:17px;">অ্যাপ আপডেট ও ভার্সন (v3.0.0)</h3>
         <button class="close-modal" onclick="closeUpdateModal()">✕</button>
       </div>
       <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
@@ -1104,15 +1482,17 @@
     // ==========================================
     // CONFIGURATION & PWA SETUP
     // ==========================================
-    const APP_VERSION = "2.6.0";
+    const APP_VERSION = "3.0.0";
     const DEFAULT_CLIENT_ID = "1037473794760-f8pb0hae3ujp30gc4kasb1e10pn2cole.apps.googleusercontent.com";
     const SPREADSHEET_TITLE = "হিসাব খাতা (Hisab Khata)";
     const SCOPES = "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/userinfo.email";
     const SHEET_HEADERS = ["ID", "Date", "Type", "Category", "Description", "Amount", "CreatedAt"];
+    const LOAN_SHEET_NAME = "Loans_DenaPaona";
+    const LOAN_HEADERS = ["LoanID", "Direction", "Title", "TotalAmount", "PaidAmount", "RemainingAmount", "MonthlyInstallment", "StartDate", "Note", "Status", "UpdatedAt"];
     const CAT_SHEET_NAME = "_Categories";
 
-    const DEFAULT_EXPENSE_CATEGORIES = ["বাজার ও খাবার", "বাসা ভাড়া ও বিল", "যাতায়াত", "চিকিৎসা ও ওষুধ", "মোবাইল ও ইন্টারনেট", "কেনাকাটা", "পরিবার ও অন্যান্য"];
-    const DEFAULT_INCOME_CATEGORIES = ["বেতন (Salary)", "ব্যবসা ও বিক্রি", "ফ্রিল্যান্সিং", "বোনাস / উপহার", "অন্যান্য আয়"];
+    const DEFAULT_EXPENSE_CATEGORIES = ["বাজার ও খাবার", "বাসা ভাড়া ও বিল", "যাতায়াত", "লোন কিস্তি / পরিশোধ", "চিকিৎসা ও ওষুধ", "মোবাইল ও ইন্টারনেট", "কেনাকাটা", "পরিবার ও অন্যান্য"];
+    const DEFAULT_INCOME_CATEGORIES = ["বেতন (Salary)", "ব্যবসা ও বিক্রি", "ধার আদায় / লোন", "ফ্রিল্যান্সিং", "বোনাস / উপহার", "অন্যান্য আয়"];
 
     let savedCid = localStorage.getItem("hk_client_id") || "";
     if (!savedCid.startsWith("1037473794760-")) {
@@ -1128,6 +1508,14 @@
       return [...defaults];
     }
 
+    function loadSavedLoans() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem("hk_offline_loans") || "[]");
+        if (Array.isArray(parsed)) return parsed;
+      } catch (e) {}
+      return [];
+    }
+
     let state = {
       mode: "offline",
       clientId: savedCid,
@@ -1140,6 +1528,9 @@
       activeMonth: "",
       entryType: "Expense",
       editEntryType: "Expense",
+      loanDirection: "Taken",
+      loanFilter: "ACTIVE",
+      loans: loadSavedLoans(),
       catModalType: "Expense",
       catModalSource: "add",
       expenseCategories: loadSavedCategories("hk_expense_categories", DEFAULT_EXPENSE_CATEGORIES),
@@ -1214,6 +1605,7 @@
       if (document.visibilityState === "visible" && state.mode === "google" && state.spreadsheetId && state.activeMonth) {
         if (Date.now() - lastFocusSync > 12000 && Date.now() < state.tokenExpiry - 30000) {
           lastFocusSync = Date.now();
+          await loadLoansFromSheet();
           await loadActiveMonthTransactions(true);
         }
       }
@@ -1303,6 +1695,564 @@
     function updateTargetSheetHint() {
       const dateVal = document.getElementById("txDate").value || getTodayISO();
       document.getElementById("targetSheetHint").textContent = "Sub-Sheet: " + formatMonthName(dateVal);
+    }
+
+    // ==========================================
+    // CARRY-FORWARD LOAN & DENA-PAONA SYSTEM
+    // ==========================================
+    function saveLoansLocally() {
+      localStorage.setItem("hk_offline_loans", JSON.stringify(state.loans));
+    }
+
+    function setLoanFilter(filterType, btnEl) {
+      state.loanFilter = filterType;
+      document.getElementById("loanFilterActiveBtn").classList.toggle("active", filterType === "ACTIVE");
+      document.getElementById("loanFilterAllBtn").classList.toggle("active", filterType === "ALL");
+      renderLoansSection();
+    }
+
+    function setLoanDirection(dir) {
+      state.loanDirection = dir;
+      document.getElementById("loanDirTakenBtn").className = "type-btn" + (dir === "Taken" ? " active-loan-taken" : "");
+      document.getElementById("loanDirGivenBtn").className = "type-btn" + (dir === "Given" ? " active-loan-given" : "");
+      document.getElementById("loanInitialTxLabel").textContent =
+        dir === "Taken"
+          ? "লোনের টাকা এই মাসের আয় (Income) হিসেবেও যোগ করুন"
+          : "ধার দেওয়া টাকা এই মাসের খরচ (Expense) হিসেবেও যোগ করুন";
+    }
+
+    function openLoanModal(loanId = null) {
+      const isEdit = Boolean(loanId);
+      document.getElementById("editLoanId").value = loanId || "";
+      document.getElementById("loanModalTitle").textContent = isEdit
+        ? "✏️ লোন / দেনা-পাওনা তথ্য পরিবর্তন"
+        : "💳 নতুন লোন / দেনা-পাওনা যোগ করুন";
+      document.getElementById("loanSyncTxCheckboxRow").style.display = isEdit ? "none" : "flex";
+      document.getElementById("loanAddInitialTxCheck").checked = false;
+
+      if (isEdit) {
+        const loan = state.loans.find(l => l.id === loanId);
+        if (!loan) return;
+        setLoanDirection(loan.direction);
+        document.getElementById("loanTitleInput").value = loan.title;
+        document.getElementById("loanTotalInput").value = loan.totalAmount;
+        document.getElementById("loanPaidInput").value = loan.paidAmount;
+        document.getElementById("loanEmiInput").value = loan.monthlyInstallment || "";
+        document.getElementById("loanStartDateInput").value = loan.startDate || getTodayISO();
+        document.getElementById("loanNoteInput").value = loan.note || "";
+      } else {
+        setLoanDirection("Taken");
+        document.getElementById("loanTitleInput").value = "";
+        document.getElementById("loanTotalInput").value = "";
+        document.getElementById("loanPaidInput").value = "0";
+        document.getElementById("loanEmiInput").value = "";
+        document.getElementById("loanStartDateInput").value = getTodayISO();
+        document.getElementById("loanNoteInput").value = "";
+      }
+
+      document.getElementById("loanModal").classList.add("open");
+    }
+
+    function closeLoanModal() {
+      document.getElementById("loanModal").classList.remove("open");
+    }
+
+    async function ensureLoanSheetExists() {
+      if (state.mode !== "google" || !state.spreadsheetId) return;
+      if (state.sheetMeta[LOAN_SHEET_NAME] !== undefined) return;
+
+      const batchRes = await gapiFetch(
+        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}:batchUpdate`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            requests: [{ addSheet: { properties: { title: LOAN_SHEET_NAME } } }]
+          })
+        }
+      );
+
+      const addedProps = batchRes.replies && batchRes.replies[0] && batchRes.replies[0].addSheet && batchRes.replies[0].addSheet.properties;
+      if (addedProps) {
+        state.sheetMeta[LOAN_SHEET_NAME] = addedProps.sheetId;
+      }
+
+      await gapiFetch(
+        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(LOAN_SHEET_NAME) + "!A1:K1")}?valueInputOption=USER_ENTERED`,
+        {
+          method: "PUT",
+          body: JSON.stringify({ values: [LOAN_HEADERS] })
+        }
+      );
+
+      if (addedProps) {
+        await applyLoanSheetFormatting(addedProps.sheetId);
+      }
+    }
+
+    async function applyLoanSheetFormatting(sheetId) {
+      if (sheetId === undefined || sheetId === null) return;
+      try {
+        const colWidths = [165, 105, 195, 125, 125, 135, 130, 115, 210, 100, 185];
+        const requests = [
+          {
+            updateSheetProperties: {
+              properties: { sheetId: sheetId, gridProperties: { frozenRowCount: 1 } },
+              fields: "gridProperties.frozenRowCount"
+            }
+          },
+          {
+            repeatCell: {
+              range: { sheetId: sheetId, startRowIndex: 0, endRowIndex: 1, startColumnIndex: 0, endColumnIndex: 11 },
+              cell: {
+                userEnteredFormat: {
+                  backgroundColor: { red: 0.71, green: 0.33, blue: 0.04 },
+                  horizontalAlignment: "CENTER",
+                  verticalAlignment: "MIDDLE",
+                  textFormat: { foregroundColor: { red: 1, green: 1, blue: 1 }, bold: true, fontSize: 11 }
+                }
+              },
+              fields: "userEnteredFormat(backgroundColor,textFormat,horizontalAlignment,verticalAlignment)"
+            }
+          },
+          {
+            repeatCell: {
+              range: { sheetId: sheetId, startRowIndex: 1, endRowIndex: 500, startColumnIndex: 3, endColumnIndex: 7 },
+              cell: {
+                userEnteredFormat: {
+                  horizontalAlignment: "RIGHT",
+                  numberFormat: { type: "NUMBER", pattern: "#,##0.00" }
+                }
+              },
+              fields: "userEnteredFormat(horizontalAlignment,numberFormat)"
+            }
+          }
+        ];
+
+        colWidths.forEach((px, idx) => {
+          requests.push({
+            updateDimensionProperties: {
+              range: { sheetId: sheetId, dimension: "COLUMNS", startIndex: idx, endIndex: idx + 1 },
+              properties: { pixelSize: px },
+              fields: "pixelSize"
+            }
+          });
+        });
+
+        await gapiFetch(
+          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}:batchUpdate`,
+          { method: "POST", body: JSON.stringify({ requests }) }
+        );
+      } catch (e) {}
+    }
+
+    async function syncAllLoansToSheet() {
+      saveLoansLocally();
+      if (state.mode !== "google" || !state.spreadsheetId) return;
+
+      await ensureLoanSheetExists();
+
+      const matrix = [LOAN_HEADERS].concat(
+        state.loans.map(l => [
+          l.id,
+          l.direction,
+          l.title,
+          l.totalAmount,
+          l.paidAmount,
+          Math.max(0, l.totalAmount - l.paidAmount),
+          l.monthlyInstallment || 0,
+          l.startDate || getTodayISO(),
+          l.note || "-",
+          (l.totalAmount - l.paidAmount) <= 0 ? "Paid" : "Active",
+          l.updatedAt || new Date().toISOString()
+        ])
+      );
+
+      await gapiFetch(
+        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(LOAN_SHEET_NAME) + "!A1:K500")}:clear`,
+        { method: "POST", body: "{}" }
+      );
+
+      await gapiFetch(
+        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(LOAN_SHEET_NAME) + "!A1:K" + matrix.length)}?valueInputOption=USER_ENTERED`,
+        {
+          method: "PUT",
+          body: JSON.stringify({ values: matrix })
+        }
+      );
+    }
+
+    async function loadLoansFromSheet() {
+      if (state.mode !== "google" || !state.spreadsheetId) {
+        state.loans = loadSavedLoans();
+        renderLoansSection();
+        return;
+      }
+
+      try {
+        if (state.sheetMeta[LOAN_SHEET_NAME] === undefined) {
+          await ensureLoanSheetExists();
+          if (state.loans.length > 0) {
+            await syncAllLoansToSheet();
+          }
+          renderLoansSection();
+          return;
+        }
+
+        const res = await gapiFetch(
+          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(LOAN_SHEET_NAME) + "!A2:K500")}`
+        );
+        const rows = res.values || [];
+        const loaded = [];
+
+        rows.forEach((r, idx) => {
+          if (!r || !r[2]) return;
+          const total = parseAmount(r[3]);
+          const paid = parseAmount(r[4]);
+          if (total <= 0) return;
+          const rem = Math.max(0, total - paid);
+          loaded.push({
+            id: String(r[0] || ("loan_" + Date.now() + "_" + idx)).trim(),
+            direction: String(r[1] || "Taken").trim() === "Given" ? "Given" : "Taken",
+            title: String(r[2]).trim(),
+            totalAmount: total,
+            paidAmount: paid,
+            remainingAmount: rem,
+            monthlyInstallment: parseAmount(r[6]),
+            startDate: String(r[7] || getTodayISO()).trim(),
+            note: String(r[8] || "").trim() === "-" ? "" : String(r[8] || "").trim(),
+            status: rem <= 0 ? "Paid" : "Active",
+            updatedAt: String(r[10] || new Date().toISOString()).trim()
+          });
+        });
+
+        state.loans = loaded;
+        saveLoansLocally();
+        renderLoansSection();
+      } catch (e) {
+        renderLoansSection();
+      }
+    }
+
+    async function handleSaveLoan(e) {
+      e.preventDefault();
+      const editId = document.getElementById("editLoanId").value;
+      const title = document.getElementById("loanTitleInput").value.trim();
+      const totalAmount = parseAmount(document.getElementById("loanTotalInput").value);
+      const paidAmount = Math.min(totalAmount, Math.max(0, parseAmount(document.getElementById("loanPaidInput").value)));
+      const monthlyInstallment = Math.max(0, parseAmount(document.getElementById("loanEmiInput").value));
+      const startDate = document.getElementById("loanStartDateInput").value || getTodayISO();
+      const note = document.getElementById("loanNoteInput").value.trim();
+      const addInitialTx = !editId && document.getElementById("loanAddInitialTxCheck").checked;
+
+      if (!title || totalAmount <= 0) {
+        showToast("⚠️ লোনের নাম ও সঠিক টাকার পরিমাণ দিন।");
+        return;
+      }
+
+      const btn = document.getElementById("saveLoanBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ সেভ হচ্ছে...";
+
+      try {
+        const remainingAmount = Math.max(0, totalAmount - paidAmount);
+        const status = remainingAmount <= 0 ? "Paid" : "Active";
+
+        if (editId) {
+          state.loans = state.loans.map(l =>
+            l.id === editId
+              ? {
+                  ...l,
+                  direction: state.loanDirection,
+                  title,
+                  totalAmount,
+                  paidAmount,
+                  remainingAmount,
+                  monthlyInstallment,
+                  startDate,
+                  note,
+                  status,
+                  updatedAt: new Date().toISOString()
+                }
+              : l
+          );
+        } else {
+          state.loans.unshift({
+            id: "loan_" + Date.now(),
+            direction: state.loanDirection,
+            title,
+            totalAmount,
+            paidAmount,
+            remainingAmount,
+            monthlyInstallment,
+            startDate,
+            note,
+            status,
+            updatedAt: new Date().toISOString()
+          });
+        }
+
+        await syncAllLoansToSheet();
+
+        if (addInitialTx) {
+          const txType = state.loanDirection === "Taken" ? "Income" : "Expense";
+          const txCat = state.loanDirection === "Taken" ? "ধার আদায় / লোন" : "লোন কিস্তি / পরিশোধ";
+          const txDesc = (state.loanDirection === "Taken" ? "লোন গ্রহণ: " : "ধার প্রদান: ") + title;
+          await recordLinkedTransaction(startDate, txType, txCat, txDesc, totalAmount);
+        }
+
+        closeLoanModal();
+        renderLoansSection();
+        showToast(editId ? "✅ লোনের তথ্য আপডেট হয়েছে!" : "✅ নতুন লোন সেভ হয়েছে — পরবর্তী মাসেও অপরিশোধিত ব্যালেন্স দেখাবে!");
+      } catch (err) {
+        showToast("❌ সেভ করতে সমস্যা হয়েছে: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ লোন সেভ করুন (Google Sheet-এ যাবে)";
+      }
+    }
+
+    function openPayLoanModal(loanId) {
+      const loan = state.loans.find(l => l.id === loanId);
+      if (!loan) return;
+
+      const rem = Math.max(0, loan.totalAmount - loan.paidAmount);
+      document.getElementById("payLoanIdInput").value = loan.id;
+      document.getElementById("payLoanModalTitle").textContent =
+        loan.direction === "Taken" ? "💳 লোন কিস্তি পরিশোধ করুন" : "💰 পাওনা / ধার আদায় করুন";
+      document.getElementById("payLoanNameDisplay").textContent = loan.title;
+      document.getElementById("payLoanBalanceDisplay").textContent =
+        `মোট: ${formatBDT(loan.totalAmount)} • পরিশোধিত: ${formatBDT(loan.paidAmount)} • অপরিশোধিত বাকি: ${formatBDT(rem)}`;
+
+      document.getElementById("payLoanDateInput").value = getTodayISO();
+      const suggested = loan.monthlyInstallment > 0 ? Math.min(loan.monthlyInstallment, rem) : rem;
+      document.getElementById("payLoanAmountInput").value = suggested;
+      document.getElementById("payLoanNoteInput").value = "";
+      document.getElementById("payLoanRecordTxCheck").checked = true;
+      document.getElementById("payLoanRecordTxLabel").textContent =
+        loan.direction === "Taken"
+          ? "এই মাসের খরচ (Expense) হিসেবেও হিসাব খাতায় যোগ করুন"
+          : "এই মাসের আয় (Income) হিসেবেও হিসাব খাতায় যোগ করুন";
+
+      document.getElementById("payLoanModal").classList.add("open");
+    }
+
+    function closePayLoanModal() {
+      document.getElementById("payLoanModal").classList.remove("open");
+    }
+
+    async function handlePayLoanInstallment(e) {
+      e.preventDefault();
+      const loanId = document.getElementById("payLoanIdInput").value;
+      const payDate = document.getElementById("payLoanDateInput").value || getTodayISO();
+      const payAmt = parseAmount(document.getElementById("payLoanAmountInput").value);
+      const payNote = document.getElementById("payLoanNoteInput").value.trim();
+      const recordTx = document.getElementById("payLoanRecordTxCheck").checked;
+
+      const loan = state.loans.find(l => l.id === loanId);
+      if (!loan || payAmt <= 0) {
+        showToast("⚠️ সঠিক টাকার পরিমাণ দিন।");
+        return;
+      }
+
+      const btn = document.getElementById("confirmPayLoanBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ আপডেট হচ্ছে...";
+
+      try {
+        const newPaid = Math.min(loan.totalAmount, loan.paidAmount + payAmt);
+        const newRem = Math.max(0, loan.totalAmount - newPaid);
+
+        state.loans = state.loans.map(l =>
+          l.id === loanId
+            ? {
+                ...l,
+                paidAmount: newPaid,
+                remainingAmount: newRem,
+                status: newRem <= 0 ? "Paid" : "Active",
+                updatedAt: new Date().toISOString()
+              }
+            : l
+        );
+
+        await syncAllLoansToSheet();
+
+        if (recordTx) {
+          const txType = loan.direction === "Taken" ? "Expense" : "Income";
+          const txCat = loan.direction === "Taken" ? "লোন কিস্তি / পরিশোধ" : "ধার আদায় / লোন";
+          const descBase = (loan.direction === "Taken" ? "লোন কিস্তি: " : "ধার আদায়: ") + loan.title;
+          const fullDesc = payNote ? `${descBase} (${payNote})` : descBase;
+          await recordLinkedTransaction(payDate, txType, txCat, fullDesc, payAmt);
+        }
+
+        closePayLoanModal();
+        renderLoansSection();
+        showToast(
+          newRem <= 0
+            ? "🎉 অভিনন্দন! এই লোনটি সম্পূর্ণ পরিশোধ হয়েছে!"
+            : `✅ কিস্তি আপডেট হয়েছে! এখনো বাকি: ${formatBDT(newRem)}`
+        );
+      } catch (err) {
+        showToast("❌ কিস্তি আপডেট ব্যর্থ: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "✅ কিস্তি আপডেট করুন";
+      }
+    }
+
+    async function deleteLoan(loanId) {
+      if (!confirm("এই লোনের হিসাবটি তালিকা থেকে মুছে ফেলতে চান?")) return;
+      try {
+        state.loans = state.loans.filter(l => l.id !== loanId);
+        await syncAllLoansToSheet();
+        renderLoansSection();
+        showToast("🗑️ লোন মুছে ফেলা হয়েছে");
+      } catch (err) {
+        showToast("❌ মুছতে সমস্যা হয়েছে: " + err.message);
+      }
+    }
+
+    async function recordLinkedTransaction(date, type, category, desc, amount) {
+      const targetMonth = formatMonthName(date);
+      const tx = {
+        id: "tx_" + Date.now(),
+        date,
+        type,
+        category,
+        desc,
+        amount,
+        createdAt: new Date().toISOString()
+      };
+
+      await ensureMonthSheetExists(targetMonth);
+
+      if (state.mode === "offline") {
+        const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
+        if (!savedData[targetMonth]) savedData[targetMonth] = [];
+        savedData[targetMonth].unshift(tx);
+        localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
+      } else {
+        const colARes = await gapiFetch(
+          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(targetMonth) + "!A:A")}`
+        );
+        const colA = colARes.values || [];
+        const nextRow = Math.max(colA.length + 1, 2);
+        const rowValues = [[tx.id, tx.date, tx.type, tx.category, tx.desc || "-", tx.amount, tx.createdAt]];
+        const exactRange = encodeURIComponent(`${quoteSheetName(targetMonth)}!A${nextRow}:G${nextRow}`);
+
+        await gapiFetch(
+          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${exactRange}?valueInputOption=USER_ENTERED`,
+          {
+            method: "PUT",
+            body: JSON.stringify({ values: rowValues })
+          }
+        );
+      }
+
+      if (state.activeMonth === targetMonth) {
+        tx.rowIndex = state.transactions.length + 1;
+        state.transactions.unshift(tx);
+        renderDashboard();
+      } else {
+        renderMonthTabs();
+      }
+    }
+
+    function renderLoansSection() {
+      let totalTakenUnpaid = 0;
+      let takenCount = 0;
+      let totalGivenUnpaid = 0;
+      let givenCount = 0;
+
+      state.loans.forEach(l => {
+        const rem = Math.max(0, l.totalAmount - l.paidAmount);
+        if (rem > 0) {
+          if (l.direction === "Taken") {
+            totalTakenUnpaid += rem;
+            takenCount++;
+          } else {
+            totalGivenUnpaid += rem;
+            givenCount++;
+          }
+        }
+      });
+
+      document.getElementById("totalUnpaidLoanTakenEl").textContent = formatBDT(totalTakenUnpaid);
+      document.getElementById("unpaidLoanTakenCountEl").textContent =
+        takenCount > 0 ? `${takenCount.toLocaleString("bn-BD")}টি চলমান লোন বাকি আছে` : "কোনো অপরিশোধিত লোন নেই";
+
+      document.getElementById("totalUnpaidLoanGivenEl").textContent = formatBDT(totalGivenUnpaid);
+      document.getElementById("unpaidLoanGivenCountEl").textContent =
+        givenCount > 0 ? `${givenCount.toLocaleString("bn-BD")}টি বকেয়া পাওনা আছে` : "কোনো বকেয়া পাওনা নেই";
+
+      const container = document.getElementById("loanListContainer");
+      const list = state.loans.filter(l => {
+        const rem = Math.max(0, l.totalAmount - l.paidAmount);
+        if (state.loanFilter === "ACTIVE") return rem > 0;
+        return true;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">কোনো অপরিশোধিত লোন বা দেনা-পাওনা নেই। নতুন লোন যোগ করতে উপরে <b>+ নতুন লোন</b> বাটনে চাপুন।</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(l => {
+        const rem = Math.max(0, l.totalAmount - l.paidAmount);
+        const isPaid = rem <= 0;
+        const pct = l.totalAmount > 0 ? Math.min(100, Math.round((l.paidAmount / l.totalAmount) * 100)) : 0;
+        const dirText = isPaid
+          ? "✓ পরিশোধিত"
+          : (l.direction === "Taken" ? "আমার লোন (দেনা)" : "আমি পাবো (পাওনা)");
+        const dirCls = isPaid ? "done" : (l.direction === "Taken" ? "taken" : "given");
+
+        let emiText = `শুরু: ${l.startDate}`;
+        if (!isPaid && l.monthlyInstallment > 0) {
+          const leftInstallments = Math.ceil(rem / l.monthlyInstallment);
+          emiText = `মাসিক কিস্তি: ${formatBDT(l.monthlyInstallment)} • আর ~${leftInstallments.toLocaleString("bn-BD")} কিস্তি বাকি`;
+        }
+
+        return `
+          <div class="loan-item${isPaid ? " paid-item" : ""}">
+            <div class="loan-item-header">
+              <div class="loan-title-wrap">
+                <div class="loan-name">
+                  <span>${escapeHtml(l.title)}</span>
+                  <span class="loan-dir-pill ${dirCls}">${dirText}</span>
+                </div>
+                <div class="loan-sub-meta">${l.note ? escapeHtml(l.note) + " • " : ""}${pct.toLocaleString("bn-BD")}% সম্পন্ন</div>
+              </div>
+              <div class="loan-btns">
+                ${!isPaid ? `<button type="button" class="pay-emi-btn" onclick="openPayLoanModal('${l.id}')">${l.direction === "Taken" ? "💳 কিস্তি দিন" : "💰 আদায়"}</button>` : ""}
+                <button type="button" class="action-icon-btn edit-btn" title="এডিট" onclick="openLoanModal('${l.id}')">✏️</button>
+                <button type="button" class="action-icon-btn del-btn" title="মুছুন" onclick="deleteLoan('${l.id}')">✕</button>
+              </div>
+            </div>
+
+            <div class="loan-amounts-grid">
+              <div class="loan-amt-col">
+                <span>মোট লোন</span>
+                <strong>${formatBDT(l.totalAmount)}</strong>
+              </div>
+              <div class="loan-amt-col">
+                <span>পরিশোধিত</span>
+                <strong style="color:var(--income);">${formatBDT(l.paidAmount)}</strong>
+              </div>
+              <div class="loan-amt-col">
+                <span>অপরিশোধিত বাকি</span>
+                <strong style="color:${isPaid ? 'var(--income)' : '#fbbf24'};">${formatBDT(rem)}</strong>
+              </div>
+            </div>
+
+            <div class="loan-progress-bg">
+              <div class="loan-progress-fill" style="width:${pct}%"></div>
+            </div>
+
+            <div class="loan-footer-row">
+              <span class="loan-emi-hint">${emiText}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     // ==========================================
@@ -1600,9 +2550,11 @@
 
       state.sheets = Object.keys(savedData);
       state.activeMonth = currentMonth;
+      state.loans = loadSavedLoans();
       document.getElementById("userStatusText").innerHTML = `<span class="status-dot" style="background:#f59e0b;"></span> <span>অফলাইন মোড (ফোন মেমোরি)</span>`;
       document.getElementById("openSheetLink").style.display = "none";
       renderMonthTabs();
+      renderLoansSection();
       loadActiveMonthTransactions();
     }
 
@@ -1876,12 +2828,13 @@
         (sheetData.sheets || []).forEach(s => {
           const title = s.properties.title;
           state.sheetMeta[title] = s.properties.sheetId;
-          if (!title.startsWith("_")) {
+          if (!title.startsWith("_") && title !== LOAN_SHEET_NAME) {
             state.sheets.push(title);
           }
         });
 
         await loadCategoriesFromSheet();
+        await loadLoansFromSheet();
 
         const currentMonth = formatMonthName(getTodayISO());
         if (!state.sheets.includes(currentMonth)) {
@@ -1972,6 +2925,7 @@
     async function switchMonth(monthTitle) {
       state.activeMonth = monthTitle;
       renderMonthTabs();
+      renderLoansSection();
       await loadActiveMonthTransactions();
     }
 
@@ -2396,7 +3350,7 @@
       btn.textContent = "⏳ সিঙ্ক হচ্ছে...";
       await initGoogleSpreadsheet();
       btn.textContent = "🔄 সিঙ্ক";
-      showToast("✅ Google Sheet সিঙ্ক সম্পন্ন হয়েছে");
+      showToast("✅ Google Sheet ও লোন ব্যালেন্স সিঙ্ক সম্পন্ন হয়েছে");
     }
 
     // ==========================================
@@ -2404,8 +3358,12 @@
     // ==========================================
     function setFilter(filterType, btnEl) {
       state.filter = filterType;
-      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
+      document.querySelectorAll("#txListContainer").forEach(() => {});
+      const parent = btnEl && btnEl.parentElement;
+      if (parent) {
+        parent.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
       renderDashboard();
     }
 
@@ -2505,6 +3463,7 @@
         await ensureMonthSheetExists(monthTitle);
         state.activeMonth = monthTitle;
         renderMonthTabs();
+        renderLoansSection();
         await loadActiveMonthTransactions();
         showToast("✅ নতুন Sub-Sheet তৈরি হয়েছে: " + monthTitle);
       } catch (err) {
