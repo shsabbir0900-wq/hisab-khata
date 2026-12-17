@@ -10,6 +10,9 @@
   <title>হিসাব খাতা (Hisab Khata)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://sheets.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://www.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://accounts.google.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
@@ -51,7 +54,7 @@
       color: var(--text);
       min-height: 100vh;
       line-height: 1.5;
-      padding-bottom: 96px;
+      padding-bottom: 94px;
       overflow-x: hidden;
     }
 
@@ -63,20 +66,19 @@
       justify-content: center;
       padding: 20px;
       background:
-        radial-gradient(circle at 85% 10%, rgba(20, 184, 166, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 15% 90%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(20, 184, 166, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 15% 90%, rgba(14, 165, 233, 0.12) 0%, transparent 45%),
         var(--bg);
     }
 
     .login-card {
       width: 100%;
       max-width: 420px;
-      background: rgba(17, 24, 39, 0.9);
+      background: #111827;
       border: 1px solid var(--border-strong);
-      border-radius: 28px;
+      border-radius: 26px;
       padding: 28px 22px;
-      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.65);
     }
 
     .top-badge-row {
@@ -100,20 +102,20 @@
     }
 
     .app-logo {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       margin: 0 auto 14px;
       border-radius: 20px;
       background: linear-gradient(135deg, #14b8a6, #0d9488);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 14px 30px rgba(20, 184, 166, 0.32);
+      box-shadow: 0 12px 26px rgba(20, 184, 166, 0.3);
     }
 
     .login-title {
       text-align: center;
-      font-size: 27px;
+      font-size: 26px;
       font-weight: 700;
       margin-bottom: 4px;
       letter-spacing: -0.3px;
@@ -163,17 +165,16 @@
       background: #0b101b;
       border: 1px solid var(--border-strong);
       color: var(--text);
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: var(--radius-sm);
       font-size: 14px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.15s;
     }
 
     .input-field:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
     }
 
     .helper-note {
@@ -188,17 +189,16 @@
       color: #fff;
       border: none;
       border-radius: 16px;
-      padding: 14px 18px;
+      padding: 13px 18px;
       font-family: inherit;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      box-shadow: 0 10px 25px rgba(20, 184, 166, 0.3);
-      transition: transform 0.15s;
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.28);
     }
 
     .btn-google:active {
@@ -261,9 +261,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(9, 13, 22, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: #0a0f1a;
       border-bottom: 1px solid var(--border);
       padding: 12px 16px 10px;
     }
@@ -273,7 +271,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .brand-info {
@@ -284,19 +282,18 @@
     }
 
     .brand-mini-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
       background: linear-gradient(135deg, #14b8a6, #0f766e);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(20, 184, 166, 0.25);
     }
 
     .brand-title {
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 700;
       line-height: 1.15;
     }
@@ -340,9 +337,8 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       text-decoration: none;
-      transition: background 0.15s;
     }
 
     .icon-pill-btn:active {
@@ -353,6 +349,18 @@
       background: rgba(16, 185, 129, 0.14);
       border-color: rgba(16, 185, 129, 0.35);
       color: #6ee7b7;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spin-icon {
+      display: inline-block;
+    }
+
+    .is-syncing .spin-icon {
+      animation: spin 0.9s linear infinite;
     }
 
     /* Month Selector Strip */
@@ -373,21 +381,19 @@
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .month-tab.active {
       background: #f8fafc;
       border-color: #f8fafc;
       color: #090d16;
-      box-shadow: 0 4px 12px rgba(248, 250, 252, 0.15);
     }
 
     .month-tab.add-month {
@@ -397,94 +403,83 @@
     }
 
     .main-content {
-      padding: 16px;
+      padding: 14px 16px;
     }
 
     /* ==================== TAB VIEWS ==================== */
     .tab-view {
       display: none;
-      animation: fadeIn 0.2s ease;
     }
 
     .tab-view.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     /* ==================== HERO WALLET CARD ==================== */
     .hero-wallet {
-      background: linear-gradient(135deg, #0f766e 0%, #065f46 52%, #064e3b 100%);
-      border: 1px solid rgba(94, 234, 212, 0.25);
-      border-radius: 26px;
-      padding: 20px;
-      margin-bottom: 16px;
+      background: linear-gradient(135deg, #0f766e 0%, #065f46 55%, #064e3b 100%);
+      border: 1px solid rgba(94, 234, 212, 0.24);
+      border-radius: 24px;
+      padding: 18px 18px 16px;
+      margin-bottom: 14px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 20px 40px -15px rgba(15, 118, 110, 0.45);
-    }
-
-    .hero-wallet::before {
-      content: "";
-      position: absolute;
-      top: -40px;
-      right: -30px;
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 70%);
-      pointer-events: none;
+      box-shadow: 0 14px 30px -14px rgba(15, 118, 110, 0.45);
     }
 
     .hero-top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      gap: 8px;
+      margin-bottom: 4px;
     }
 
     .hero-label {
       font-size: 13px;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.85);
       font-weight: 500;
     }
 
     .hero-month-badge {
-      background: rgba(0, 0, 0, 0.24);
+      background: rgba(0, 0, 0, 0.25);
       color: #ccfbf1;
       font-size: 11.5px;
       font-weight: 600;
-      padding: 3px 10px;
+      padding: 2px 10px;
       border-radius: 999px;
-      backdrop-filter: blur(6px);
     }
 
     .hero-balance {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 700;
       color: #ffffff;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.4px;
       line-height: 1.2;
-      margin-bottom: 14px;
+    }
+
+    .hero-compare-row {
+      font-size: 11.5px;
+      color: #ccfbf1;
+      margin: 4px 0 12px;
+      min-height: 17px;
+      opacity: 0.92;
     }
 
     .hero-ratio-wrap {
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-ratio-meta {
       display: flex;
       justify-content: space-between;
       font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.82);
       margin-bottom: 5px;
     }
 
     .ratio-bar-bg {
-      height: 7px;
+      height: 6px;
       background: rgba(0, 0, 0, 0.28);
       border-radius: 999px;
       overflow: hidden;
@@ -494,35 +489,38 @@
     .ratio-income {
       background: #6ee7b7;
       height: 100%;
-      transition: width 0.35s ease;
     }
 
     .ratio-expense {
       background: #fda4af;
       height: 100%;
-      transition: width 0.35s ease;
     }
 
     .hero-split-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 9px;
     }
 
     .hero-mini-box {
       background: rgba(0, 0, 0, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
-      padding: 11px 13px;
+      border-radius: 14px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      cursor: pointer;
+    }
+
+    .hero-mini-box:active {
+      transform: scale(0.98);
     }
 
     .hero-mini-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -542,82 +540,23 @@
     }
 
     .hero-mini-label {
-      font-size: 11.5px;
-      color: rgba(255, 255, 255, 0.75);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
     }
 
     .hero-mini-val {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       color: #ffffff;
-    }
-
-    /* ==================== QUICK ACTION STRIP ==================== */
-    .quick-actions-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .qa-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      font-family: inherit;
-      color: var(--text);
-      transition: transform 0.15s, border-color 0.2s;
-    }
-
-    .qa-btn:active {
-      transform: scale(0.96);
-    }
-
-    .qa-icon-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .qa-btn.exp .qa-icon-circle {
-      background: var(--expense-soft);
-      color: var(--expense);
-    }
-
-    .qa-btn.inc .qa-icon-circle {
-      background: var(--income-soft);
-      color: var(--income);
-    }
-
-    .qa-btn.loan .qa-icon-circle {
-      background: var(--warning-soft);
-      color: var(--warning);
-    }
-
-    .qa-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-secondary);
     }
 
     /* ==================== ROUND CHART (DONUT) CARD ==================== */
     .chart-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 16px;
-      margin-bottom: 18px;
+      border-radius: 22px;
+      padding: 15px;
+      margin-bottom: 16px;
     }
 
     .chart-card-head {
@@ -625,7 +564,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
@@ -647,7 +586,6 @@
       padding: 4px 11px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s;
     }
 
     .chart-mode-btn.active {
@@ -663,8 +601,8 @@
 
     .donut-svg-wrap {
       position: relative;
-      width: 158px;
-      height: 158px;
+      width: 154px;
+      height: 154px;
       flex-shrink: 0;
       margin: 0 auto;
     }
@@ -680,7 +618,7 @@
       fill: none;
       stroke-width: 19;
       cursor: pointer;
-      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+      transition: opacity 0.15s;
     }
 
     .donut-segment.active-slice {
@@ -688,7 +626,7 @@
     }
 
     .donut-segment.dimmed-slice {
-      opacity: 0.35;
+      opacity: 0.3;
     }
 
     .donut-center {
@@ -708,14 +646,14 @@
       font-size: 11px;
       color: var(--text-muted);
       line-height: 1.2;
-      max-width: 92px;
+      max-width: 90px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .donut-center-val {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
       line-height: 1.25;
@@ -747,12 +685,11 @@
       background: rgba(255, 255, 255, 0.025);
       border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
     }
 
     .legend-row.active {
-      background: rgba(20, 184, 166, 0.12);
-      border-color: rgba(20, 184, 166, 0.35);
+      background: rgba(20, 184, 166, 0.14);
+      border-color: rgba(20, 184, 166, 0.38);
     }
 
     .legend-left {
@@ -794,8 +731,15 @@
     .legend-pct {
       font-size: 11px;
       color: var(--text-muted);
-      min-width: 32px;
+      min-width: 30px;
       text-align: right;
+    }
+
+    .chart-hint-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      text-align: center;
     }
 
     @media (max-width: 440px) {
@@ -804,12 +748,12 @@
         align-items: stretch;
       }
       .donut-svg-wrap {
-        width: 164px;
-        height: 164px;
+        width: 158px;
+        height: 158px;
       }
     }
 
-    /* ==================== SECTION HEADERS & CARDS ==================== */
+    /* ==================== SECTION HEADERS & FILTER CHIP ==================== */
     .section-head {
       display: flex;
       align-items: center;
@@ -819,7 +763,7 @@
     }
 
     .section-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       color: var(--text);
       display: flex;
@@ -837,12 +781,55 @@
       cursor: pointer;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      margin-bottom: 16px;
+    .active-drill-chip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(20, 184, 166, 0.14);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+      color: #5eead4;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .active-drill-chip.show {
+      display: flex;
+    }
+
+    .drill-clear-btn {
+      background: rgba(0, 0, 0, 0.28);
+      border: none;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ==================== DATE GROUPING ==================== */
+    .date-group {
+      margin-bottom: 12px;
+    }
+
+    .date-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .date-group-total {
+      color: var(--text-secondary);
+      font-size: 11.5px;
     }
 
     /* ==================== CARRY-FORWARD LOAN OVERVIEW ==================== */
@@ -850,16 +837,15 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .loan-pill-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 14px;
+      border-radius: 18px;
+      padding: 13px;
       cursor: pointer;
-      transition: border-color 0.2s;
     }
 
     .loan-pill-card.debt {
@@ -874,7 +860,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
@@ -889,7 +875,7 @@
     }
 
     .loan-pill-amount {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--warning);
       line-height: 1.2;
@@ -1001,7 +987,6 @@
       height: 100%;
       background: linear-gradient(90deg, #f59e0b, #10b981);
       border-radius: 999px;
-      transition: width 0.3s ease;
     }
 
     .loan-footer-row {
@@ -1084,7 +1069,7 @@
     .tx-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .tx-item {
@@ -1094,26 +1079,25 @@
       gap: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 14px;
-      transition: background 0.15s;
+      border-radius: 16px;
+      padding: 11px 13px;
     }
 
     .tx-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
     }
 
     .tx-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 17px;
       flex-shrink: 0;
     }
 
@@ -1132,7 +1116,7 @@
     }
 
     .tx-cat {
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--text);
       white-space: nowrap;
@@ -1141,7 +1125,7 @@
     }
 
     .tx-meta {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -1151,14 +1135,14 @@
     .tx-right {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .tx-amount {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
-      margin-right: 4px;
+      margin-right: 3px;
     }
 
     .tx-amount.income { color: var(--income); }
@@ -1188,10 +1172,10 @@
 
     .empty-state {
       text-align: center;
-      padding: 26px 16px;
+      padding: 24px 16px;
       background: var(--surface);
       border: 1px dashed var(--border-strong);
-      border-radius: 18px;
+      border-radius: 16px;
       color: var(--text-muted);
       font-size: 13px;
     }
@@ -1203,9 +1187,7 @@
       left: 0;
       right: 0;
       z-index: 40;
-      background: rgba(13, 19, 32, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: #0d1320;
       border-top: 1px solid var(--border);
       padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
     }
@@ -1232,7 +1214,6 @@
       gap: 3px;
       padding: 4px 0;
       cursor: pointer;
-      transition: color 0.15s;
     }
 
     .nav-item.active {
@@ -1258,8 +1239,7 @@
       justify-content: center;
       cursor: pointer;
       margin: -18px 8px 0;
-      box-shadow: 0 10px 24px rgba(20, 184, 166, 0.45);
-      transition: transform 0.15s;
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.42);
     }
 
     .fab-add-btn:active {
@@ -1288,7 +1268,6 @@
       font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
     .type-btn.active-expense {
@@ -1362,7 +1341,6 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.25);
     }
 
     .btn-submit:disabled {
@@ -1373,8 +1351,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 12, 0.8);
-      backdrop-filter: blur(6px);
+      background: rgba(3, 6, 12, 0.85);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1400,10 +1377,8 @@
       border: 1px solid var(--border-strong);
       border-radius: 24px 24px 0 0;
       padding: 20px 20px calc(22px + env(safe-area-inset-bottom));
-      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
       max-height: 92vh;
       overflow-y: auto;
-      animation: slideUp 0.22s ease;
     }
 
     @media (min-width: 520px) {
@@ -1411,11 +1386,6 @@
         border-radius: 24px;
         padding-bottom: 22px;
       }
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(30px); opacity: 0.7; }
-      to { transform: translateY(0); opacity: 1; }
     }
 
     .modal-header {
@@ -1516,8 +1486,8 @@
       border-radius: 999px;
       font-size: 13px;
       z-index: 130;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-      transition: transform 0.25s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease;
       max-width: 90%;
       text-align: center;
     }
@@ -1528,7 +1498,7 @@
 
     @media (max-width: 420px) {
       .hero-balance {
-        font-size: 29px;
+        font-size: 28px;
       }
       .form-grid {
         grid-template-columns: 1fr;
@@ -1543,7 +1513,7 @@
     <div class="login-card">
       <div class="top-badge-row">
         <button class="version-btn" onclick="openUpdateModal()">
-          <span>↻</span> <span id="loginVersionLabel">v3.2.0 • আপডেট</span>
+          <span>↻</span> <span id="loginVersionLabel">v4.0.0 • সুপার-ফাস্ট</span>
         </button>
       </div>
 
@@ -1556,7 +1526,7 @@
       </div>
 
       <h1 class="login-title">হিসাব খাতা <span>(Hisab Khata)</span></h1>
-      <p class="login-sub">আপনার Gmail দিয়ে লগইন করলে Google Drive-এ প্রতি মাসের আয়-ব্যয় এবং দীর্ঘমেয়াদি লোন ও দেনা-পাওনা অটো-সিঙ্ক হয়ে সেভ থাকবে।</p>
+      <p class="login-sub">আপনার Gmail দিয়ে লগইন করলে Google Drive-এ প্রতি মাসের আয়-ব্যয় এবং দীর্ঘমেয়াদি লোন ও দেনা-পাওনা দ্রুত সিঙ্ক হয়ে সেভ থাকবে।</p>
 
       <div class="client-box">
         <div class="client-box-header">
@@ -1606,7 +1576,7 @@
           <div style="min-width:0;">
             <div class="brand-title">হিসাব খাতা</div>
             <div class="user-status" id="userStatusText">
-              <span class="status-dot"></span> <span>সংযুক্ত হচ্ছে...</span>
+              <span class="status-dot"></span> <span>প্রস্তুত</span>
             </div>
           </div>
         </div>
@@ -1615,7 +1585,7 @@
           <a id="openSheetLink" href="#" target="_blank" class="icon-pill-btn sheet-link" style="display:none;">
             📊 Sheet
           </a>
-          <button class="icon-pill-btn" onclick="syncNow()" id="syncBtn">🔄 সিঙ্ক</button>
+          <button class="icon-pill-btn" onclick="syncNow()" id="syncBtn"><span class="spin-icon">🔄</span> সিঙ্ক</button>
           <button class="icon-pill-btn" onclick="logoutApp()">লগআউট</button>
         </div>
       </div>
@@ -1635,6 +1605,7 @@
             <span class="hero-month-badge active-month-label"></span>
           </div>
           <div class="hero-balance" id="netBalanceEl">৳ ০</div>
+          <div class="hero-compare-row" id="heroCompareText"></div>
 
           <div class="hero-ratio-wrap">
             <div class="hero-ratio-meta">
@@ -1648,49 +1619,34 @@
           </div>
 
           <div class="hero-split-grid">
-            <div class="hero-mini-box">
+            <div class="hero-mini-box" onclick="openAddTxModal('Income')" title="নতুন আয় যোগ করুন">
               <div class="hero-mini-icon inc">↓</div>
               <div>
-                <div class="hero-mini-label">মোট আয়</div>
+                <div class="hero-mini-label">মোট আয় (+ লিখুন)</div>
                 <div class="hero-mini-val" id="totalIncomeEl">৳ ০</div>
               </div>
             </div>
-            <div class="hero-mini-box">
+            <div class="hero-mini-box" onclick="openAddTxModal('Expense')" title="নতুন খরচ যোগ করুন">
               <div class="hero-mini-icon exp">↑</div>
               <div>
-                <div class="hero-mini-label">মোট খরচ</div>
+                <div class="hero-mini-label">মোট খরচ (- লিখুন)</div>
                 <div class="hero-mini-val" id="totalExpenseEl">৳ ০</div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Quick Actions -->
-        <div class="quick-actions-grid">
-          <button type="button" class="qa-btn exp" onclick="openAddTxModal('Expense')">
-            <div class="qa-icon-circle">➖</div>
-            <span class="qa-label">খরচ লিখুন</span>
-          </button>
-          <button type="button" class="qa-btn inc" onclick="openAddTxModal('Income')">
-            <div class="qa-icon-circle">➕</div>
-            <span class="qa-label">আয় লিখুন</span>
-          </button>
-          <button type="button" class="qa-btn loan" onclick="openLoanModal()">
-            <div class="qa-icon-circle">💳</div>
-            <span class="qa-label">নতুন লোন</span>
-          </button>
-        </div>
-
         <!-- Interactive Round Chart (Donut Chart) -->
         <div class="chart-card">
           <div class="chart-card-head">
-            <span class="section-title">🍩 খরচের ও আয়ের চার্ট</span>
+            <span class="section-title">🍩 খরচের ও আয়ের চার্ট</span>
             <div class="chart-mode-pills">
               <button type="button" class="chart-mode-btn active" id="chartModeExpenseBtn" onclick="setChartMode('EXPENSE')">খরচের খাত</button>
               <button type="button" class="chart-mode-btn" id="chartModeOverviewBtn" onclick="setChartMode('OVERVIEW')">আয় ও সঞ্চয়</button>
             </div>
           </div>
           <div id="roundChartContainer"></div>
+          <div class="chart-hint-note">যেকোনো খাতে ট্যাপ করলে নিচের তালিকা সরাসরি ফিল্টার হবে</div>
         </div>
 
         <!-- Carry-Forward Unpaid Loan & Dena-Paona Snapshot -->
@@ -1719,12 +1675,16 @@
           </div>
         </div>
 
-        <!-- Recent Transactions on Home -->
+        <!-- Recent Transactions on Home (Grouped by Date) -->
         <div class="section-head">
           <span class="section-title">সাম্প্রতিক লেনদেন (<span class="active-month-label"></span>)</span>
           <button type="button" class="link-action" onclick="switchBottomTab('transactions')">সব লেনদেন →</button>
         </div>
-        <div id="homeTxListContainer" class="tx-list"></div>
+        <div class="active-drill-chip" id="homeTxFilterChip">
+          <span id="homeTxFilterLabel">ফিল্টার</span>
+          <button type="button" class="drill-clear-btn" onclick="clearChartFilter()">✕ সব দেখুন</button>
+        </div>
+        <div id="homeTxListContainer"></div>
       </section>
 
       <!-- TAB 2: ALL TRANSACTIONS -->
@@ -1737,7 +1697,7 @@
         <div class="search-filter-bar">
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
-            <input type="text" id="txSearchInput" class="input-field" placeholder="ক্যাটাগরি, বিবরণ বা টাকা লিখে খুঁজুন..." oninput="renderDashboard()" />
+            <input type="text" id="txSearchInput" class="input-field" placeholder="ক্যাটাগরি, বিবরণ বা টাকা লিখে খুঁজুন..." oninput="renderFilteredTxList()" />
           </div>
           <div class="filter-pills">
             <button class="filter-pill active" onclick="setFilter('ALL', this)">সব লেনদেন</button>
@@ -1746,7 +1706,7 @@
           </div>
         </div>
 
-        <div id="txListContainer" class="tx-list"></div>
+        <div id="txListContainer"></div>
       </section>
 
       <!-- TAB 3: LOANS & DENA-PAONA -->
@@ -2020,7 +1980,7 @@
           </div>
         </div>
 
-        <button type="submit" class="btn-submit" id="updateTxBtn">💾 পরিবর্তন সেভ করুন (Google Sheet আপডেট হবে)</button>
+        <button type="submit" class="btn-submit" id="updateTxBtn">💾 পরিবর্তন সেভ করুন</button>
       </form>
     </div>
   </div>
@@ -2029,7 +1989,7 @@
   <div id="updateModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 style="font-size:17px;">অ্যাপ আপডেট ও ভার্সন (v3.2.0)</h3>
+        <h3 style="font-size:17px;">অ্যাপ আপডেট ও ভার্সন (v4.0.0)</h3>
         <button class="close-modal" onclick="closeUpdateModal()">✕</button>
       </div>
       <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">
@@ -2070,9 +2030,9 @@
 
   <script>
     // ==========================================
-    // CONFIGURATION & PWA SETUP
+    // CONFIGURATION & CACHE SETUP (v4.0.0 FAST)
     // ==========================================
-    const APP_VERSION = "3.2.0";
+    const APP_VERSION = "4.0.0";
     const DEFAULT_CLIENT_ID = "1037473794760-f8pb0hae3ujp30gc4kasb1e10pn2cole.apps.googleusercontent.com";
     const SPREADSHEET_TITLE = "হিসাব খাতা (Hisab Khata)";
     const SCOPES = "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/userinfo.email";
@@ -2080,10 +2040,13 @@
     const LOAN_SHEET_NAME = "Loans_DenaPaona";
     const LOAN_HEADERS = ["LoanID", "Direction", "Title", "TotalAmount", "PaidAmount", "RemainingAmount", "MonthlyInstallment", "StartDate", "Note", "Status", "UpdatedAt"];
     const CAT_SHEET_NAME = "_Categories";
+    const CACHE_KEY = "hk_data_cache_v4";
 
     const DEFAULT_EXPENSE_CATEGORIES = ["বাজার ও খাবার", "বাসা ভাড়া ও বিল", "যাতায়াত", "লোন কিস্তি / পরিশোধ", "চিকিৎসা ও ওষুধ", "মোবাইল ও ইন্টারনেট", "কেনাকাটা", "পরিবার ও অন্যান্য"];
     const DEFAULT_INCOME_CATEGORIES = ["বেতন (Salary)", "ব্যবসা ও বিক্রি", "ধার আদায় / লোন", "ফ্রিল্যান্সিং", "বোনাস / উপহার", "অন্যান্য আয়"];
     const DONUT_COLORS = ["#fb7185", "#14b8a6", "#fbbf24", "#38bdf8", "#c084fc", "#f97316", "#64748b"];
+    const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const BN_MONTH_NAMES = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
 
     let savedCid = localStorage.getItem("hk_client_id") || "";
     if (!savedCid.startsWith("1037473794760-")) {
@@ -2091,37 +2054,44 @@
       localStorage.setItem("hk_client_id", savedCid);
     }
 
-    function loadSavedCategories(key, defaults) {
+    function readJsonLS(key, fallback) {
       try {
-        const parsed = JSON.parse(localStorage.getItem(key) || "null");
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-      } catch (e) {}
-      return [...defaults];
+        const val = JSON.parse(localStorage.getItem(key) || "null");
+        return val !== null && val !== undefined ? val : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function loadSavedCategories(key, defaults) {
+      const parsed = readJsonLS(key, null);
+      return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...defaults];
     }
 
     function loadSavedLoans() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem("hk_offline_loans") || "[]");
-        if (Array.isArray(parsed)) return parsed;
-      } catch (e) {}
-      return [];
+      const parsed = readJsonLS("hk_offline_loans", []);
+      return Array.isArray(parsed) ? parsed : [];
     }
+
+    const initialCache = readJsonLS(CACHE_KEY, {}) || {};
 
     let state = {
       mode: "offline",
       clientId: savedCid,
       accessToken: localStorage.getItem("hk_access_token") || null,
       tokenExpiry: Number(localStorage.getItem("hk_token_expiry") || 0),
-      userEmail: localStorage.getItem("hk_user_email") || "",
-      spreadsheetId: localStorage.getItem("hk_spreadsheet_id") || "",
-      sheetMeta: {},
-      sheets: [],
-      activeMonth: "",
+      userEmail: localStorage.getItem("hk_user_email") || initialCache.userEmail || "",
+      spreadsheetId: localStorage.getItem("hk_spreadsheet_id") || initialCache.spreadsheetId || "",
+      spreadsheetUrl: initialCache.spreadsheetUrl || "",
+      sheetMeta: (initialCache.sheetMeta && typeof initialCache.sheetMeta === "object") ? initialCache.sheetMeta : {},
+      sheets: Array.isArray(initialCache.sheets) ? initialCache.sheets : [],
+      monthCache: (initialCache.monthCache && typeof initialCache.monthCache === "object") ? initialCache.monthCache : {},
+      activeMonth: initialCache.activeMonth || "",
       entryType: "Expense",
       editEntryType: "Expense",
       loanDirection: "Taken",
       loanFilter: "ACTIVE",
-      loans: loadSavedLoans(),
+      loans: Array.isArray(initialCache.loans) ? initialCache.loans : loadSavedLoans(),
       catModalType: "Expense",
       catModalSource: "add",
       expenseCategories: loadSavedCategories("hk_expense_categories", DEFAULT_EXPENSE_CATEGORIES),
@@ -2129,14 +2099,34 @@
       filter: "ALL",
       chartMode: "EXPENSE",
       selectedChartIdx: null,
-      transactions: []
+      chartSegments: [],
+      transactions: [],
+      lastSyncedAt: Number(initialCache.lastSyncedAt || 0)
     };
 
     let tokenClient = null;
     let silentRefreshInProgress = false;
+    let activeSyncPromise = null;
     let lastFocusSync = 0;
 
-    // Setup Dynamic PWA Manifest
+    function persistCache() {
+      if (state.mode !== "google") return;
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({
+          spreadsheetId: state.spreadsheetId,
+          spreadsheetUrl: state.spreadsheetUrl,
+          userEmail: state.userEmail,
+          sheets: state.sheets,
+          sheetMeta: state.sheetMeta,
+          activeMonth: state.activeMonth,
+          monthCache: state.monthCache,
+          loans: state.loans,
+          lastSyncedAt: state.lastSyncedAt
+        }));
+      } catch (e) {}
+    }
+
+    // Dynamic PWA Manifest
     (function setupPWA() {
       const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0d9488"/><rect x="110" y="150" width="292" height="212" rx="36" fill="none" stroke="#ffffff" stroke-width="28"/><line x1="110" y1="220" x2="402" y2="220" stroke="#ffffff" stroke-width="28"/><circle cx="330" cy="290" r="20" fill="#ffffff"/></svg>`;
       const iconUrl = "data:image/svg+xml;base64," + btoa(iconSvg);
@@ -2165,13 +2155,36 @@
       document.head.appendChild(manifestLink);
     })();
 
-    // Initialize on load
-    window.addEventListener("DOMContentLoaded", async () => {
+    // ==========================================
+    // INSTANT CACHE-FIRST STARTUP
+    // ==========================================
+    function hydrateFromCache() {
+      const currentMonth = formatMonthName(getTodayISO());
+      if (!state.activeMonth || (state.sheets.length > 0 && !state.sheets.includes(state.activeMonth))) {
+        state.activeMonth = state.sheets.includes(currentMonth) ? currentMonth : (state.sheets[0] || currentMonth);
+      }
+      if (!state.sheets.includes(state.activeMonth)) {
+        state.sheets.push(state.activeMonth);
+      }
+      state.transactions = Array.isArray(state.monthCache[state.activeMonth]) ? state.monthCache[state.activeMonth] : [];
+
+      if (state.spreadsheetId) {
+        const sheetUrl = state.spreadsheetUrl || `https://docs.google.com/spreadsheets/d/${state.spreadsheetId}/edit`;
+        const openBtn = document.getElementById("openSheetLink");
+        openBtn.href = sheetUrl;
+        openBtn.style.display = "inline-flex";
+      }
+
+      renderMonthTabs();
+      renderLoansSection();
+      renderDashboard();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
       document.getElementById("clientIdInput").value = state.clientId;
       document.getElementById("txDate").value = getTodayISO();
       updateTargetSheetHint();
       populateCategories();
-
       document.getElementById("txDate").addEventListener("change", updateTargetSheetHint);
 
       if (window.location.protocol === "file:") {
@@ -2180,29 +2193,55 @@
 
       const wasLoggedIn = localStorage.getItem("hk_logged_in") === "true";
       if (wasLoggedIn) {
+        state.mode = "google";
+        openMainApp();
+        // ০ সেকেন্ডেই ক্যাশ থেকে ডেটা দেখানো হবে
+        hydrateFromCache();
+
         if (state.accessToken && Date.now() < state.tokenExpiry - 30000) {
-          state.mode = "google";
-          openMainApp();
-          await initGoogleSpreadsheet();
+          setSyncStatus("syncing", "আপডেট হচ্ছে...");
+          fastSyncGoogle(true);
         } else {
-          state.mode = "google";
-          openMainApp();
-          document.getElementById("userStatusText").innerHTML = `<span class="status-dot" style="background:#f59e0b;"></span> <span>সেশন নবায়ন হচ্ছে...</span>`;
+          setSyncStatus("waiting", "সেশন রিফ্রেশ হচ্ছে...");
           waitForGoogleAndSilentRefresh();
         }
       }
     });
 
-    // Auto-refresh when returning from Google Sheet tab
-    document.addEventListener("visibilitychange", async () => {
+    // Background refresh when returning to the app tab
+    document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible" && state.mode === "google" && state.spreadsheetId && state.activeMonth) {
-        if (Date.now() - lastFocusSync > 12000 && Date.now() < state.tokenExpiry - 30000) {
+        if (Date.now() - lastFocusSync > 15000 && Date.now() < state.tokenExpiry - 30000) {
           lastFocusSync = Date.now();
-          await loadLoansFromSheet();
-          await loadActiveMonthTransactions(true);
+          fastSyncGoogle(true);
         }
       }
     });
+
+    function setSyncStatus(kind, label) {
+      const statusEl = document.getElementById("userStatusText");
+      const syncBtn = document.getElementById("syncBtn");
+      if (kind === "syncing") {
+        syncBtn.classList.add("is-syncing");
+        statusEl.innerHTML = `<span class="status-dot" style="background:#5eead4;"></span> <span>${escapeHtml(label)}</span>`;
+      } else if (kind === "waiting") {
+        syncBtn.classList.remove("is-syncing");
+        statusEl.innerHTML = `<span class="status-dot" style="background:#fbbf24;"></span> <span>${escapeHtml(label)}</span>`;
+      } else if (kind === "error") {
+        syncBtn.classList.remove("is-syncing");
+        statusEl.innerHTML = `<span class="status-dot" style="background:#fb7185;"></span> <span>${escapeHtml(label)}</span>`;
+      } else {
+        syncBtn.classList.remove("is-syncing");
+        const emailLabel = state.userEmail || label || "Google Connected";
+        statusEl.innerHTML = `<span class="status-dot"></span> <span>${escapeHtml(emailLabel)}</span>`;
+      }
+    }
+
+    function showReconnectBanner() {
+      document.getElementById("syncBtn").classList.remove("is-syncing");
+      document.getElementById("userStatusText").innerHTML =
+        `<span class="status-dot" style="background:#fb7185;"></span> <span>সেশন শেষ • <a href="#" onclick="reconnectNow(event)" style="color:#5eead4; text-decoration:underline;">কানেক্ট করুন</a></span>`;
+    }
 
     function switchBottomTab(tabName) {
       document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
@@ -2218,7 +2257,7 @@
         document.getElementById("tabHome").classList.add("active");
         document.getElementById("navHome").classList.add("active");
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0 });
     }
 
     function openAddTxModal(type) {
@@ -2228,7 +2267,7 @@
       }
       updateTargetSheetHint();
       document.getElementById("addTxModal").classList.add("open");
-      setTimeout(() => document.getElementById("txAmount").focus(), 120);
+      setTimeout(() => document.getElementById("txAmount").focus(), 80);
     }
 
     function closeAddTxModal() {
@@ -2249,20 +2288,19 @@
             silentRefreshInProgress = false;
             showReconnectBanner();
           }
-        } else if (attempts > 25) {
+        } else if (attempts > 30) {
           clearInterval(timer);
           showReconnectBanner();
         }
-      }, 250);
-    }
-
-    function showReconnectBanner() {
-      document.getElementById("userStatusText").innerHTML =
-        `<span class="status-dot" style="background:#fb7185;"></span> <span>সেশন শেষ • <a href="#" onclick="reconnectNow(event)" style="color:#5eead4; text-decoration:underline;">পুনরায় কানেক্ট</a></span>`;
+      }, 200);
     }
 
     function reconnectNow(e) {
       if (e) e.preventDefault();
+      if (!window.google || !google.accounts || !google.accounts.oauth2) {
+        showToast("⚠️ Google লগইন লোড হচ্ছে, একটু পর আবার চেষ্টা করুন।");
+        return;
+      }
       initTokenClientInstance(false);
       tokenClient.requestAccessToken({ prompt: "" });
     }
@@ -2270,30 +2308,62 @@
     function showToast(msg) {
       if (!msg) return;
       if (typeof msg === "string" && (msg.includes("<!DOCTYPE") || msg.includes("<html"))) {
-        msg = "⚠️ Google Sheet খুঁজে পাওয়া যায়নি। নতুন করে তৈরি করা হচ্ছে...";
+        msg = "⚠️ Google Sheet খুঁজে পাওয়া যায়নি। পুনরায় সিঙ্ক করা হচ্ছে...";
       }
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 3200);
+      setTimeout(() => el.classList.remove("show"), 3000);
     }
 
     function getTodayISO() {
       const d = new Date();
       const offset = d.getTimezoneOffset();
-      const local = new Date(d.getTime() - offset * 60000);
-      return local.toISOString().split("T")[0];
+      return new Date(d.getTime() - offset * 60000).toISOString().split("T")[0];
     }
 
     function formatMonthName(dateStr) {
-      const parts = dateStr.split("-");
+      const parts = String(dateStr || getTodayISO()).split("-");
       const year = parseInt(parts[0], 10);
       const monthIdx = parseInt(parts[1], 10) - 1;
-      const names = [
-        "January", "February", "March", "April", "May", "June",
-        "July", "August", "September", "October", "November", "December"
-      ];
-      return `${names[monthIdx]} ${year}`;
+      if (isNaN(year) || isNaN(monthIdx) || monthIdx < 0 || monthIdx > 11) {
+        return formatMonthName(getTodayISO());
+      }
+      return `${MONTH_NAMES[monthIdx]} ${year}`;
+    }
+
+    function getPrevMonthName(monthTitle) {
+      const parts = String(monthTitle || "").trim().split(" ");
+      if (parts.length !== 2) return null;
+      const mIdx = MONTH_NAMES.indexOf(parts[0]);
+      const yr = parseInt(parts[1], 10);
+      if (mIdx === -1 || isNaN(yr)) return null;
+      if (mIdx === 0) return `${MONTH_NAMES[11]} ${yr - 1}`;
+      return `${MONTH_NAMES[mIdx - 1]} ${yr}`;
+    }
+
+    function formatGroupDateLabel(dateStr) {
+      const today = getTodayISO();
+      if (dateStr === today) {
+        const parts = dateStr.split("-");
+        const d = parseInt(parts[2], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        return `আজ • ${d.toLocaleString("bn-BD")} ${BN_MONTH_NAMES[m] || ""}`;
+      }
+      const dtToday = new Date(today + "T00:00:00");
+      const dtYest = new Date(dtToday.getTime() - 86400000);
+      const yestStr = dtYest.toISOString().split("T")[0];
+      const parts = String(dateStr || "").split("-");
+      if (parts.length === 3) {
+        const d = parseInt(parts[2], 10);
+        const m = parseInt(parts[1], 10) - 1;
+        const y = parseInt(parts[0], 10);
+        if (dateStr === yestStr) {
+          return `গতকাল • ${d.toLocaleString("bn-BD")} ${BN_MONTH_NAMES[m] || ""}`;
+        }
+        return `${d.toLocaleString("bn-BD")} ${BN_MONTH_NAMES[m] || ""} ${y.toLocaleString("bn-BD").replace(/,/g, "")}`;
+      }
+      return dateStr || "অজানা তারিখ";
     }
 
     function quoteSheetName(sheetName) {
@@ -2337,8 +2407,76 @@
       document.getElementById("targetSheetHint").textContent = "Sub-Sheet: " + formatMonthName(dateVal);
     }
 
+    function parseTransactionsFromRows(allRows) {
+      const extracted = [];
+      (allRows || []).forEach((r, rIdx) => {
+        if (!Array.isArray(r) || r.length === 0) return;
+        const firstCell = String(r[0] || "").trim();
+        if (rIdx === 0 && (firstCell === "ID" || firstCell.toLowerCase() === "id")) return;
+
+        let startCol = r.findIndex(cell => String(cell || "").trim().startsWith("tx_"));
+        if (startCol === -1) {
+          const dateCol = r.findIndex(cell => /^\d{4}-\d{2}-\d{2}$/.test(String(cell || "").trim()));
+          if (dateCol > 0) startCol = dateCol - 1;
+          else return;
+        }
+
+        const amountVal = parseAmount(r[startCol + 5]);
+        if (amountVal <= 0) return;
+
+        const descRaw = String(r[startCol + 4] || "").trim();
+        extracted.push({
+          id: String(r[startCol] || ("tx_" + Date.now() + "_" + rIdx)).trim(),
+          date: String(r[startCol + 1] || getTodayISO()).trim(),
+          type: normalizeType(r[startCol + 2]),
+          category: String(r[startCol + 3] || "অন্যান্য").trim(),
+          desc: descRaw === "-" ? "" : descRaw,
+          amount: amountVal,
+          createdAt: String(r[startCol + 6] || "").trim(),
+          rowIndex: rIdx
+        });
+      });
+      return extracted.reverse();
+    }
+
+    function parseLoansFromRows(rows) {
+      const loaded = [];
+      (rows || []).forEach((r, idx) => {
+        if (!r || !r[2]) return;
+        const total = parseAmount(r[3]);
+        const paid = parseAmount(r[4]);
+        if (total <= 0) return;
+        const rem = Math.max(0, total - paid);
+        loaded.push({
+          id: String(r[0] || ("loan_" + Date.now() + "_" + idx)).trim(),
+          direction: String(r[1] || "Taken").trim() === "Given" ? "Given" : "Taken",
+          title: String(r[2]).trim(),
+          totalAmount: total,
+          paidAmount: paid,
+          remainingAmount: rem,
+          monthlyInstallment: parseAmount(r[6]),
+          startDate: String(r[7] || getTodayISO()).trim(),
+          note: String(r[8] || "").trim() === "-" ? "" : String(r[8] || "").trim(),
+          status: rem <= 0 ? "Paid" : "Active",
+          updatedAt: String(r[10] || "").trim()
+        });
+      });
+      return loaded;
+    }
+
+    function parseCategoriesFromRows(rows) {
+      const exp = [];
+      const inc = [];
+      (rows || []).forEach(r => {
+        if (!r || !r[1]) return;
+        if (r[0] === "Income") inc.push(String(r[1]).trim());
+        else exp.push(String(r[1]).trim());
+      });
+      return { exp, inc };
+    }
+
     // ==========================================
-    // INTERACTIVE ROUND CHART (DONUT / RING)
+    // INTERACTIVE ROUND CHART + DRILL-DOWN FILTER
     // ==========================================
     function setChartMode(mode) {
       state.chartMode = mode;
@@ -2346,11 +2484,23 @@
       document.getElementById("chartModeExpenseBtn").classList.toggle("active", mode === "EXPENSE");
       document.getElementById("chartModeOverviewBtn").classList.toggle("active", mode === "OVERVIEW");
       renderRoundChart();
+      renderHomeTxList();
     }
 
     function toggleChartSlice(idx) {
-      state.selectedChartIdx = state.selectedChartIdx === idx ? null : idx;
+      if (idx === null || state.selectedChartIdx === idx) {
+        state.selectedChartIdx = null;
+      } else {
+        state.selectedChartIdx = idx;
+      }
       renderRoundChart();
+      renderHomeTxList();
+    }
+
+    function clearChartFilter() {
+      state.selectedChartIdx = null;
+      renderRoundChart();
+      renderHomeTxList();
     }
 
     function renderRoundChart() {
@@ -2389,14 +2539,20 @@
         defaultCenterTotal = totalExpense;
 
         const sorted = Object.entries(catTotals)
-          .map(([label, value]) => ({ label, value }))
+          .map(([label, value]) => ({ label, value, filterType: "CAT", cats: [label] }))
           .filter(item => item.value > 0)
           .sort((a, b) => b.value - a.value);
 
         if (sorted.length > 6) {
           const topFive = sorted.slice(0, 5);
-          const restSum = sorted.slice(5).reduce((acc, cur) => acc + cur.value, 0);
-          topFive.push({ label: "অন্যান্য খাত", value: restSum });
+          const restItems = sorted.slice(5);
+          const restSum = restItems.reduce((acc, cur) => acc + cur.value, 0);
+          topFive.push({
+            label: "অন্যান্য খাত",
+            value: restSum,
+            filterType: "CAT",
+            cats: restItems.map(i => i.label)
+          });
           segments = topFive.map((item, i) => ({
             ...item,
             color: DONUT_COLORS[i % DONUT_COLORS.length]
@@ -2412,17 +2568,18 @@
         defaultCenterLabel = totalIncome > 0 ? "মোট আয়" : "মোট লেনদেন";
         defaultCenterTotal = totalIncome > 0 ? totalIncome : totalExpense;
 
-        const rawOverview = [
-          { label: "সাধারণ খরচ", value: generalExpense, color: "#fb7185" },
-          { label: "লোন ও কিস্তি", value: loanExpense, color: "#fbbf24" },
-          { label: "অবশিষ্ট সঞ্চয়", value: savings, color: "#10b981" }
-        ];
-        segments = rawOverview.filter(item => item.value > 0);
+        segments = [
+          { label: "সাধারণ খরচ", value: generalExpense, color: "#fb7185", filterType: "GENERAL_EXP" },
+          { label: "লোন ও কিস্তি", value: loanExpense, color: "#fbbf24", filterType: "LOAN_EXP" },
+          { label: "অবশিষ্ট সঞ্চয়", value: savings, color: "#10b981", filterType: "INCOME" }
+        ].filter(item => item.value > 0);
       }
 
+      state.chartSegments = segments;
       const grandTotal = segments.reduce((sum, s) => sum + s.value, 0);
 
       if (grandTotal <= 0) {
+        state.selectedChartIdx = null;
         container.innerHTML = `
           <div class="donut-layout">
             <div class="donut-svg-wrap">
@@ -2465,14 +2622,7 @@
         const isDimmed = state.selectedChartIdx !== null && !isSelected;
         const cls = `donut-segment${isSelected ? " active-slice" : ""}${isDimmed ? " dimmed-slice" : ""}`;
 
-        return `<circle
-          class="${cls}"
-          cx="80" cy="80" r="${radius}"
-          stroke="${seg.color}"
-          stroke-dasharray="${dashArray}"
-          stroke-dashoffset="${dashOffset}"
-          onclick="toggleChartSlice(${idx})"
-        ></circle>`;
+        return `<circle class="${cls}" cx="80" cy="80" r="${radius}" stroke="${seg.color}" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" onclick="toggleChartSlice(${idx})"></circle>`;
       }).join("");
 
       let centerLabel = defaultCenterLabel;
@@ -2517,9 +2667,7 @@
               ${centerPct ? `<span class="donut-center-pct">${centerPct}</span>` : ""}
             </div>
           </div>
-          <div class="donut-legend">
-            ${legendHtml}
-          </div>
+          <div class="donut-legend">${legendHtml}</div>
         </div>
       `;
     }
@@ -2528,7 +2676,8 @@
     // CARRY-FORWARD LOAN & DENA-PAONA SYSTEM
     // ==========================================
     function saveLoansLocally() {
-      localStorage.setItem("hk_offline_loans", JSON.stringify(state.loans));
+      try { localStorage.setItem("hk_offline_loans", JSON.stringify(state.loans)); } catch (e) {}
+      persistCache();
     }
 
     function setLoanFilter(filterType) {
@@ -2599,9 +2748,7 @@
       );
 
       const addedProps = batchRes.replies && batchRes.replies[0] && batchRes.replies[0].addSheet && batchRes.replies[0].addSheet.properties;
-      if (addedProps) {
-        state.sheetMeta[LOAN_SHEET_NAME] = addedProps.sheetId;
-      }
+      if (addedProps) state.sheetMeta[LOAN_SHEET_NAME] = addedProps.sheetId;
 
       await gapiFetch(
         `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(LOAN_SHEET_NAME) + "!A1:K1")}?valueInputOption=USER_ENTERED`,
@@ -2610,10 +2757,8 @@
           body: JSON.stringify({ values: [LOAN_HEADERS] })
         }
       );
-
-      if (addedProps) {
-        await applyLoanSheetFormatting(addedProps.sheetId);
-      }
+      if (addedProps) applyLoanSheetFormatting(addedProps.sheetId);
+      persistCache();
     }
 
     async function applyLoanSheetFormatting(sheetId) {
@@ -2623,13 +2768,13 @@
         const requests = [
           {
             updateSheetProperties: {
-              properties: { sheetId: sheetId, gridProperties: { frozenRowCount: 1 } },
+              properties: { sheetId, gridProperties: { frozenRowCount: 1 } },
               fields: "gridProperties.frozenRowCount"
             }
           },
           {
             repeatCell: {
-              range: { sheetId: sheetId, startRowIndex: 0, endRowIndex: 1, startColumnIndex: 0, endColumnIndex: 11 },
+              range: { sheetId, startRowIndex: 0, endRowIndex: 1, startColumnIndex: 0, endColumnIndex: 11 },
               cell: {
                 userEnteredFormat: {
                   backgroundColor: { red: 0.71, green: 0.33, blue: 0.04 },
@@ -2643,7 +2788,7 @@
           },
           {
             repeatCell: {
-              range: { sheetId: sheetId, startRowIndex: 1, endRowIndex: 500, startColumnIndex: 3, endColumnIndex: 7 },
+              range: { sheetId, startRowIndex: 1, endRowIndex: 500, startColumnIndex: 3, endColumnIndex: 7 },
               cell: {
                 userEnteredFormat: {
                   horizontalAlignment: "RIGHT",
@@ -2654,17 +2799,15 @@
             }
           }
         ];
-
         colWidths.forEach((px, idx) => {
           requests.push({
             updateDimensionProperties: {
-              range: { sheetId: sheetId, dimension: "COLUMNS", startIndex: idx, endIndex: idx + 1 },
+              range: { sheetId, dimension: "COLUMNS", startIndex: idx, endIndex: idx + 1 },
               properties: { pixelSize: px },
               fields: "pixelSize"
             }
           });
         });
-
         await gapiFetch(
           `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}:batchUpdate`,
           { method: "POST", body: JSON.stringify({ requests }) }
@@ -2680,16 +2823,10 @@
 
       const matrix = [LOAN_HEADERS].concat(
         state.loans.map(l => [
-          l.id,
-          l.direction,
-          l.title,
-          l.totalAmount,
-          l.paidAmount,
+          l.id, l.direction, l.title, l.totalAmount, l.paidAmount,
           Math.max(0, l.totalAmount - l.paidAmount),
-          l.monthlyInstallment || 0,
-          l.startDate || getTodayISO(),
-          l.note || "-",
-          (l.totalAmount - l.paidAmount) <= 0 ? "Paid" : "Active",
+          l.monthlyInstallment || 0, l.startDate || getTodayISO(),
+          l.note || "-", (l.totalAmount - l.paidAmount) <= 0 ? "Paid" : "Active",
           l.updatedAt || new Date().toISOString()
         ])
       );
@@ -2698,70 +2835,20 @@
         `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(LOAN_SHEET_NAME) + "!A1:K500")}:clear`,
         { method: "POST", body: "{}" }
       );
-
       await gapiFetch(
         `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(LOAN_SHEET_NAME) + "!A1:K" + matrix.length)}?valueInputOption=USER_ENTERED`,
-        {
-          method: "PUT",
-          body: JSON.stringify({ values: matrix })
-        }
+        { method: "PUT", body: JSON.stringify({ values: matrix }) }
       );
-    }
-
-    async function loadLoansFromSheet() {
-      if (state.mode !== "google" || !state.spreadsheetId) {
-        state.loans = loadSavedLoans();
-        renderLoansSection();
-        return;
-      }
-
-      try {
-        if (state.sheetMeta[LOAN_SHEET_NAME] === undefined) {
-          await ensureLoanSheetExists();
-          if (state.loans.length > 0) {
-            await syncAllLoansToSheet();
-          }
-          renderLoansSection();
-          return;
-        }
-
-        const res = await gapiFetch(
-          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(LOAN_SHEET_NAME) + "!A2:K500")}`
-        );
-        const rows = res.values || [];
-        const loaded = [];
-
-        rows.forEach((r, idx) => {
-          if (!r || !r[2]) return;
-          const total = parseAmount(r[3]);
-          const paid = parseAmount(r[4]);
-          if (total <= 0) return;
-          const rem = Math.max(0, total - paid);
-          loaded.push({
-            id: String(r[0] || ("loan_" + Date.now() + "_" + idx)).trim(),
-            direction: String(r[1] || "Taken").trim() === "Given" ? "Given" : "Taken",
-            title: String(r[2]).trim(),
-            totalAmount: total,
-            paidAmount: paid,
-            remainingAmount: rem,
-            monthlyInstallment: parseAmount(r[6]),
-            startDate: String(r[7] || getTodayISO()).trim(),
-            note: String(r[8] || "").trim() === "-" ? "" : String(r[8] || "").trim(),
-            status: rem <= 0 ? "Paid" : "Active",
-            updatedAt: String(r[10] || new Date().toISOString()).trim()
-          });
-        });
-
-        state.loans = loaded;
-        saveLoansLocally();
-        renderLoansSection();
-      } catch (e) {
-        renderLoansSection();
-      }
     }
 
     async function handleSaveLoan(e) {
       e.preventDefault();
+      if (state.mode === "google" && Date.now() >= state.tokenExpiry - 15000) {
+        showToast("⚠️ সেশন শেষ, পুনরায় কানেক্ট করে সেভ করুন।");
+        reconnectNow();
+        return;
+      }
+
       const editId = document.getElementById("editLoanId").value;
       const title = document.getElementById("loanTitleInput").value.trim();
       const totalAmount = parseAmount(document.getElementById("loanTotalInput").value);
@@ -2776,65 +2863,41 @@
         return;
       }
 
-      const btn = document.getElementById("saveLoanBtn");
-      btn.disabled = true;
-      btn.textContent = "⏳ সেভ হচ্ছে...";
+      const prevLoans = [...state.loans];
+      const remainingAmount = Math.max(0, totalAmount - paidAmount);
+      const status = remainingAmount <= 0 ? "Paid" : "Active";
+
+      if (editId) {
+        state.loans = state.loans.map(l =>
+          l.id === editId
+            ? { ...l, direction: state.loanDirection, title, totalAmount, paidAmount, remainingAmount, monthlyInstallment, startDate, note, status, updatedAt: new Date().toISOString() }
+            : l
+        );
+      } else {
+        state.loans.unshift({
+          id: "loan_" + Date.now(), direction: state.loanDirection, title, totalAmount, paidAmount,
+          remainingAmount, monthlyInstallment, startDate, note, status, updatedAt: new Date().toISOString()
+        });
+      }
+
+      saveLoansLocally();
+      closeLoanModal();
+      renderLoansSection();
+      showToast(editId ? "✅ লোনের তথ্য আপডেট হচ্ছে..." : "✅ নতুন লোন যোগ হয়েছে!");
 
       try {
-        const remainingAmount = Math.max(0, totalAmount - paidAmount);
-        const status = remainingAmount <= 0 ? "Paid" : "Active";
-
-        if (editId) {
-          state.loans = state.loans.map(l =>
-            l.id === editId
-              ? {
-                  ...l,
-                  direction: state.loanDirection,
-                  title,
-                  totalAmount,
-                  paidAmount,
-                  remainingAmount,
-                  monthlyInstallment,
-                  startDate,
-                  note,
-                  status,
-                  updatedAt: new Date().toISOString()
-                }
-              : l
-          );
-        } else {
-          state.loans.unshift({
-            id: "loan_" + Date.now(),
-            direction: state.loanDirection,
-            title,
-            totalAmount,
-            paidAmount,
-            remainingAmount,
-            monthlyInstallment,
-            startDate,
-            note,
-            status,
-            updatedAt: new Date().toISOString()
-          });
-        }
-
         await syncAllLoansToSheet();
-
         if (addInitialTx) {
           const txType = state.loanDirection === "Taken" ? "Income" : "Expense";
           const txCat = state.loanDirection === "Taken" ? "ধার আদায় / লোন" : "লোন কিস্তি / পরিশোধ";
           const txDesc = (state.loanDirection === "Taken" ? "লোন গ্রহণ: " : "ধার প্রদান: ") + title;
           await recordLinkedTransaction(startDate, txType, txCat, txDesc, totalAmount);
         }
-
-        closeLoanModal();
-        renderLoansSection();
-        showToast(editId ? "✅ লোনের তথ্য আপডেট হয়েছে!" : "✅ নতুন লোন সেভ হয়েছে!");
       } catch (err) {
-        showToast("❌ সেভ করতে সমস্যা হয়েছে: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "✅ লোন সেভ করুন (Google Sheet-এ যাবে)";
+        state.loans = prevLoans;
+        saveLoansLocally();
+        renderLoansSection();
+        showToast("❌ সেভ ব্যর্থ হয়েছে: " + err.message);
       }
     }
 
@@ -2869,6 +2932,12 @@
 
     async function handlePayLoanInstallment(e) {
       e.preventDefault();
+      if (state.mode === "google" && Date.now() >= state.tokenExpiry - 15000) {
+        showToast("⚠️ সেশন শেষ, পুনরায় কানেক্ট করে চেষ্টা করুন।");
+        reconnectNow();
+        return;
+      }
+
       const loanId = document.getElementById("payLoanIdInput").value;
       const payDate = document.getElementById("payLoanDateInput").value || getTodayISO();
       const payAmt = parseAmount(document.getElementById("payLoanAmountInput").value);
@@ -2881,102 +2950,102 @@
         return;
       }
 
-      const btn = document.getElementById("confirmPayLoanBtn");
-      btn.disabled = true;
-      btn.textContent = "⏳ আপডেট হচ্ছে...";
+      const prevLoans = [...state.loans];
+      const newPaid = Math.min(loan.totalAmount, loan.paidAmount + payAmt);
+      const newRem = Math.max(0, loan.totalAmount - newPaid);
+
+      state.loans = state.loans.map(l =>
+        l.id === loanId
+          ? { ...l, paidAmount: newPaid, remainingAmount: newRem, status: newRem <= 0 ? "Paid" : "Active", updatedAt: new Date().toISOString() }
+          : l
+      );
+
+      saveLoansLocally();
+      closePayLoanModal();
+      renderLoansSection();
+      showToast(newRem <= 0 ? "🎉 অভিনন্দন! এই লোনটি পরিশোধ হয়েছে!" : `✅ কিস্তি আপডেট হয়েছে! বাকি: ${formatBDT(newRem)}`);
 
       try {
-        const newPaid = Math.min(loan.totalAmount, loan.paidAmount + payAmt);
-        const newRem = Math.max(0, loan.totalAmount - newPaid);
-
-        state.loans = state.loans.map(l =>
-          l.id === loanId
-            ? {
-                ...l,
-                paidAmount: newPaid,
-                remainingAmount: newRem,
-                status: newRem <= 0 ? "Paid" : "Active",
-                updatedAt: new Date().toISOString()
-              }
-            : l
-        );
-
         await syncAllLoansToSheet();
-
         if (recordTx) {
           const txType = loan.direction === "Taken" ? "Expense" : "Income";
           const txCat = loan.direction === "Taken" ? "লোন কিস্তি / পরিশোধ" : "ধার আদায় / লোন";
           const descBase = (loan.direction === "Taken" ? "লোন কিস্তি: " : "ধার আদায়: ") + loan.title;
-          const fullDesc = payNote ? `${descBase} (${payNote})` : descBase;
-          await recordLinkedTransaction(payDate, txType, txCat, fullDesc, payAmt);
+          await recordLinkedTransaction(payDate, txType, txCat, payNote ? `${descBase} (${payNote})` : descBase, payAmt);
         }
-
-        closePayLoanModal();
-        renderLoansSection();
-        showToast(
-          newRem <= 0
-            ? "🎉 অভিনন্দন! এই লোনটি সম্পূর্ণ পরিশোধ হয়েছে!"
-            : `✅ কিস্তি আপডেট হয়েছে! এখনো বাকি: ${formatBDT(newRem)}`
-        );
       } catch (err) {
+        state.loans = prevLoans;
+        saveLoansLocally();
+        renderLoansSection();
         showToast("❌ কিস্তি আপডেট ব্যর্থ: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "✅ কিস্তি আপডেট করুন";
       }
     }
 
     async function deleteLoan(loanId) {
       if (!confirm("এই লোনের হিসাবটি তালিকা থেকে মুছে ফেলতে চান?")) return;
+      const prevLoans = [...state.loans];
+      state.loans = state.loans.filter(l => l.id !== loanId);
+      saveLoansLocally();
+      renderLoansSection();
       try {
-        state.loans = state.loans.filter(l => l.id !== loanId);
         await syncAllLoansToSheet();
-        renderLoansSection();
         showToast("🗑️ লোন মুছে ফেলা হয়েছে");
       } catch (err) {
+        state.loans = prevLoans;
+        saveLoansLocally();
+        renderLoansSection();
         showToast("❌ মুছতে সমস্যা হয়েছে: " + err.message);
       }
+    }
+
+    async function appendTxToGoogleSheet(targetMonth, tx) {
+      await ensureMonthSheetExists(targetMonth);
+      const appendRange = encodeURIComponent(`${quoteSheetName(targetMonth)}!A1:G1`);
+      const rowValues = [[tx.id, tx.date, tx.type, tx.category, tx.desc || "-", tx.amount, tx.createdAt]];
+      await gapiFetch(
+        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${appendRange}:append?valueInputOption=USER_ENTERED&insertDataOption=INSERT_ROWS`,
+        {
+          method: "POST",
+          body: JSON.stringify({ values: rowValues })
+        }
+      );
     }
 
     async function recordLinkedTransaction(date, type, category, desc, amount) {
       const targetMonth = formatMonthName(date);
       const tx = {
-        id: "tx_" + Date.now(),
-        date,
-        type,
-        category,
-        desc,
-        amount,
+        id: "tx_" + Date.now(), date, type, category, desc, amount,
         createdAt: new Date().toISOString()
       };
 
-      await ensureMonthSheetExists(targetMonth);
-
       if (state.mode === "offline") {
-        const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
+        const savedData = readJsonLS("hk_offline_data", {});
         if (!savedData[targetMonth]) savedData[targetMonth] = [];
         savedData[targetMonth].unshift(tx);
         localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
+        if (!state.sheets.includes(targetMonth)) state.sheets.push(targetMonth);
       } else {
-        const colARes = await gapiFetch(
-          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(targetMonth) + "!A:A")}`
-        );
-        const colA = colARes.values || [];
-        const nextRow = Math.max(colA.length + 1, 2);
-        const rowValues = [[tx.id, tx.date, tx.type, tx.category, tx.desc || "-", tx.amount, tx.createdAt]];
-        const exactRange = encodeURIComponent(`${quoteSheetName(targetMonth)}!A${nextRow}:G${nextRow}`);
-
-        await gapiFetch(
-          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${exactRange}?valueInputOption=USER_ENTERED`,
-          {
-            method: "PUT",
-            body: JSON.stringify({ values: rowValues })
+        if (!state.monthCache[targetMonth]) state.monthCache[targetMonth] = [];
+        state.monthCache[targetMonth].unshift(tx);
+        if (state.activeMonth === targetMonth) {
+          state.transactions = state.monthCache[targetMonth];
+          renderDashboard();
+        }
+        persistCache();
+        try {
+          await appendTxToGoogleSheet(targetMonth, tx);
+        } catch (e) {
+          state.monthCache[targetMonth] = state.monthCache[targetMonth].filter(t => t.id !== tx.id);
+          if (state.activeMonth === targetMonth) {
+            state.transactions = state.monthCache[targetMonth];
+            renderDashboard();
           }
-        );
+          persistCache();
+          throw e;
+        }
       }
 
-      if (state.activeMonth === targetMonth) {
-        tx.rowIndex = state.transactions.length + 1;
+      if (state.mode === "offline" && state.activeMonth === targetMonth) {
         state.transactions.unshift(tx);
         renderDashboard();
       } else {
@@ -2985,21 +3054,14 @@
     }
 
     function renderLoansSection() {
-      let totalTakenUnpaid = 0;
-      let takenCount = 0;
-      let totalGivenUnpaid = 0;
-      let givenCount = 0;
+      let totalTakenUnpaid = 0, takenCount = 0;
+      let totalGivenUnpaid = 0, givenCount = 0;
 
       state.loans.forEach(l => {
         const rem = Math.max(0, l.totalAmount - l.paidAmount);
         if (rem > 0) {
-          if (l.direction === "Taken") {
-            totalTakenUnpaid += rem;
-            takenCount++;
-          } else {
-            totalGivenUnpaid += rem;
-            givenCount++;
-          }
+          if (l.direction === "Taken") { totalTakenUnpaid += rem; takenCount++; }
+          else { totalGivenUnpaid += rem; givenCount++; }
         }
       });
 
@@ -3014,8 +3076,7 @@
       const container = document.getElementById("loanListContainer");
       const list = state.loans.filter(l => {
         const rem = Math.max(0, l.totalAmount - l.paidAmount);
-        if (state.loanFilter === "ACTIVE") return rem > 0;
-        return true;
+        return state.loanFilter === "ACTIVE" ? rem > 0 : true;
       });
 
       if (list.length === 0) {
@@ -3027,17 +3088,16 @@
         const rem = Math.max(0, l.totalAmount - l.paidAmount);
         const isPaid = rem <= 0;
         const pct = l.totalAmount > 0 ? Math.min(100, Math.round((l.paidAmount / l.totalAmount) * 100)) : 0;
-        const dirText = isPaid
-          ? "✓ পরিশোধিত"
-          : (l.direction === "Taken" ? "আমার লোন (দেনা)" : "আমি পাবো (পাওনা)");
+        const dirText = isPaid ? "✓ পরিশোধিত" : (l.direction === "Taken" ? "আমার লোন (দেনা)" : "আমি পাবো (পাওনা)");
         const dirCls = isPaid ? "done" : (l.direction === "Taken" ? "taken" : "given");
 
-        let emiText = `শুরু: ${l.startDate}`;
+        let emiText = `শুরু: ${escapeHtml(l.startDate)}`;
         if (!isPaid && l.monthlyInstallment > 0) {
           const leftInstallments = Math.ceil(rem / l.monthlyInstallment);
           emiText = `মাসিক কিস্তি: ${formatBDT(l.monthlyInstallment)} • আর ~${leftInstallments.toLocaleString("bn-BD")} কিস্তি বাকি`;
         }
 
+        const safeId = escapeAttr(l.id);
         return `
           <div class="loan-item${isPaid ? " paid-item" : ""}">
             <div class="loan-item-header">
@@ -3049,34 +3109,18 @@
                 <div class="loan-sub-meta">${l.note ? escapeHtml(l.note) + " • " : ""}${pct.toLocaleString("bn-BD")}% সম্পন্ন</div>
               </div>
               <div class="loan-btns">
-                ${!isPaid ? `<button type="button" class="pay-emi-btn" onclick="openPayLoanModal('${l.id}')">${l.direction === "Taken" ? "কিস্তি দিন" : "আদায়"}</button>` : ""}
-                <button type="button" class="action-icon-btn edit-btn" title="এডিট" onclick="openLoanModal('${l.id}')">✏️</button>
-                <button type="button" class="action-icon-btn del-btn" title="মুছুন" onclick="deleteLoan('${l.id}')">✕</button>
+                ${!isPaid ? `<button type="button" class="pay-emi-btn" onclick="openPayLoanModal('${safeId}')">${l.direction === "Taken" ? "কিস্তি দিন" : "আদায়"}</button>` : ""}
+                <button type="button" class="action-icon-btn edit-btn" title="এডিট" onclick="openLoanModal('${safeId}')">✏️</button>
+                <button type="button" class="action-icon-btn del-btn" title="মুছুন" onclick="deleteLoan('${safeId}')">✕</button>
               </div>
             </div>
-
             <div class="loan-amounts-grid">
-              <div class="loan-amt-col">
-                <span>মোট লোন</span>
-                <strong>${formatBDT(l.totalAmount)}</strong>
-              </div>
-              <div class="loan-amt-col">
-                <span>পরিশোধিত</span>
-                <strong style="color:var(--income);">${formatBDT(l.paidAmount)}</strong>
-              </div>
-              <div class="loan-amt-col">
-                <span>অপরিশোধিত বাকি</span>
-                <strong style="color:${isPaid ? 'var(--income)' : 'var(--warning)'};">${formatBDT(rem)}</strong>
-              </div>
+              <div class="loan-amt-col"><span>মোট লোন</span><strong>${formatBDT(l.totalAmount)}</strong></div>
+              <div class="loan-amt-col"><span>পরিশোধিত</span><strong style="color:var(--income);">${formatBDT(l.paidAmount)}</strong></div>
+              <div class="loan-amt-col"><span>অপরিশোধিত বাকি</span><strong style="color:${isPaid ? 'var(--income)' : 'var(--warning)'};">${formatBDT(rem)}</strong></div>
             </div>
-
-            <div class="loan-progress-bg">
-              <div class="loan-progress-fill" style="width:${pct}%"></div>
-            </div>
-
-            <div class="loan-footer-row">
-              <span>${emiText}</span>
-            </div>
+            <div class="loan-progress-bg"><div class="loan-progress-fill" style="width:${pct}%"></div></div>
+            <div class="loan-footer-row"><span>${emiText}</span></div>
           </div>
         `;
       }).join("");
@@ -3086,20 +3130,18 @@
     // CUSTOM CATEGORY MANAGEMENT & DROPDOWNS
     // ==========================================
     function saveCategoriesLocally() {
-      localStorage.setItem("hk_expense_categories", JSON.stringify(state.expenseCategories));
-      localStorage.setItem("hk_income_categories", JSON.stringify(state.incomeCategories));
+      try {
+        localStorage.setItem("hk_expense_categories", JSON.stringify(state.expenseCategories));
+        localStorage.setItem("hk_income_categories", JSON.stringify(state.incomeCategories));
+      } catch (e) {}
     }
 
     function populateCategories(selectedVal) {
       const sel = document.getElementById("txCategory");
       const currentVal = selectedVal || sel.value;
       const list = state.entryType === "Expense" ? [...state.expenseCategories] : [...state.incomeCategories];
-      if (currentVal && currentVal !== "__ADD_NEW__" && !list.includes(currentVal)) {
-        list.unshift(currentVal);
-      }
-      let optionsHtml = list.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-      optionsHtml += `<option value="__ADD_NEW__">➕ নতুন ক্যাটাগরি তৈরি করুন...</option>`;
-      sel.innerHTML = optionsHtml;
+      if (currentVal && currentVal !== "__ADD_NEW__" && !list.includes(currentVal)) list.unshift(currentVal);
+      sel.innerHTML = list.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join("") + `<option value="__ADD_NEW__">➕ নতুন ক্যাটাগরি তৈরি করুন...</option>`;
       if (currentVal && currentVal !== "__ADD_NEW__") sel.value = currentVal;
     }
 
@@ -3113,12 +3155,8 @@
     function populateEditCategories(selectedVal) {
       const sel = document.getElementById("editTxCategory");
       const list = state.editEntryType === "Expense" ? [...state.expenseCategories] : [...state.incomeCategories];
-      if (selectedVal && selectedVal !== "__ADD_NEW__" && !list.includes(selectedVal)) {
-        list.unshift(selectedVal);
-      }
-      let optionsHtml = list.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-      optionsHtml += `<option value="__ADD_NEW__">➕ নতুন ক্যাটাগরি তৈরি করুন...</option>`;
-      sel.innerHTML = optionsHtml;
+      if (selectedVal && selectedVal !== "__ADD_NEW__" && !list.includes(selectedVal)) list.unshift(selectedVal);
+      sel.innerHTML = list.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join("") + `<option value="__ADD_NEW__">➕ নতুন ক্যাটাগরি তৈরি করুন...</option>`;
       if (selectedVal && selectedVal !== "__ADD_NEW__") sel.value = selectedVal;
     }
 
@@ -3144,7 +3182,7 @@
       document.getElementById("newCustomCatInput").value = "";
       switchCategoryModalType(state.catModalType);
       document.getElementById("categoryModal").classList.add("open");
-      setTimeout(() => document.getElementById("newCustomCatInput").focus(), 100);
+      setTimeout(() => document.getElementById("newCustomCatInput").focus(), 80);
     }
 
     function closeCategoryModal() {
@@ -3161,7 +3199,6 @@
     function renderCategoryManagerList() {
       const container = document.getElementById("customCatListContainer");
       const list = state.catModalType === "Expense" ? state.expenseCategories : state.incomeCategories;
-
       container.innerHTML = list.map((cat, idx) => `
         <div class="cat-manage-item">
           <span>${escapeHtml(cat)}</span>
@@ -3177,76 +3214,52 @@
       const list = state.catModalType === "Expense" ? state.expenseCategories : state.incomeCategories;
       const chosen = list[idx];
       if (!chosen) return;
-
-      if (state.catModalSource === "edit") {
-        setEditEntryType(state.catModalType, chosen);
-      } else {
-        setEntryType(state.catModalType);
-        populateCategories(chosen);
-      }
+      if (state.catModalSource === "edit") setEditEntryType(state.catModalType, chosen);
+      else { setEntryType(state.catModalType); populateCategories(chosen); }
       closeCategoryModal();
     }
 
     async function addCustomCategory() {
       const input = document.getElementById("newCustomCatInput");
       const rawName = input.value.trim();
-      if (!rawName) {
-        showToast("⚠️ ক্যাটাগরির নাম লিখুন।");
-        return;
-      }
-
+      if (!rawName) { showToast("⚠️ ক্যাটাগরির নাম লিখুন।"); return; }
       const list = state.catModalType === "Expense" ? state.expenseCategories : state.incomeCategories;
       if (list.some(c => c.toLowerCase() === rawName.toLowerCase())) {
         showToast("ℹ️ এই ক্যাটাগরিটি আগে থেকেই আছে!");
         return;
       }
-
       list.unshift(rawName);
       saveCategoriesLocally();
       input.value = "";
       renderCategoryManagerList();
-
-      if (state.catModalSource === "edit") {
-        setEditEntryType(state.catModalType, rawName);
-      } else {
-        setEntryType(state.catModalType);
-        populateCategories(rawName);
-      }
-
+      if (state.catModalSource === "edit") setEditEntryType(state.catModalType, rawName);
+      else { setEntryType(state.catModalType); populateCategories(rawName); }
       showToast("✅ নতুন ক্যাটাগরি যোগ হয়েছে: " + rawName);
-      await syncCategoriesToSheet();
+      syncCategoriesToSheet();
     }
 
     async function deleteCustomCategory(idx) {
       const list = state.catModalType === "Expense" ? state.expenseCategories : state.incomeCategories;
-      if (list.length <= 1) {
-        showToast("⚠️ অন্তত ১টি ক্যাটাগরি রাখতে হবে।");
-        return;
-      }
-
+      if (list.length <= 1) { showToast("⚠️ অন্তত ১টি ক্যাটাগরি রাখতে হবে।"); return; }
       const removed = list.splice(idx, 1)[0];
       saveCategoriesLocally();
       renderCategoryManagerList();
       populateCategories();
-      if (document.getElementById("editModal").classList.contains("open")) {
-        populateEditCategories();
-      }
+      if (document.getElementById("editModal").classList.contains("open")) populateEditCategories();
       showToast("🗑️ ক্যাটাগরি মুছে ফেলা হয়েছে: " + removed);
-      await syncCategoriesToSheet();
+      syncCategoriesToSheet();
     }
 
     async function resetDefaultCategories() {
-      if (!confirm("সব ক্যাটাগরি আগের ডিফল্ট অবস্থায় ফিরিয়ে আনতে চান?")) return;
+      if (!confirm("সব ক্যাটাগরি আগের ডিফল্ট অবস্থায় ফিরিয়ে আনতে চান?")) return;
       state.expenseCategories = [...DEFAULT_EXPENSE_CATEGORIES];
       state.incomeCategories = [...DEFAULT_INCOME_CATEGORIES];
       saveCategoriesLocally();
       renderCategoryManagerList();
       populateCategories();
-      if (document.getElementById("editModal").classList.contains("open")) {
-        populateEditCategories();
-      }
-      showToast("↺ ডিফল্ট ক্যাটাগরি ফিরিয়ে আনা হয়েছে");
-      await syncCategoriesToSheet();
+      if (document.getElementById("editModal").classList.contains("open")) populateEditCategories();
+      showToast("↺ ডিফল্ট ক্যাটাগরি ফিরিয়ে আনা হয়েছে");
+      syncCategoriesToSheet();
     }
 
     async function syncCategoriesToSheet() {
@@ -3257,59 +3270,29 @@
             `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}:batchUpdate`,
             {
               method: "POST",
-              body: JSON.stringify({
-                requests: [{ addSheet: { properties: { title: CAT_SHEET_NAME, hidden: true } } }]
-              })
+              body: JSON.stringify({ requests: [{ addSheet: { properties: { title: CAT_SHEET_NAME, hidden: true } } }] })
             }
           );
           const addedProps = batchRes.replies && batchRes.replies[0] && batchRes.replies[0].addSheet && batchRes.replies[0].addSheet.properties;
           if (addedProps) state.sheetMeta[CAT_SHEET_NAME] = addedProps.sheetId;
+          persistCache();
         }
-
         const rows = [["Type", "Category"]];
         state.expenseCategories.forEach(c => rows.push(["Expense", c]));
         state.incomeCategories.forEach(c => rows.push(["Income", c]));
-
         await gapiFetch(
           `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(CAT_SHEET_NAME) + "!A1:B500")}:clear`,
           { method: "POST", body: "{}" }
         );
-
         await gapiFetch(
           `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(CAT_SHEET_NAME) + "!A1:B" + rows.length)}?valueInputOption=USER_ENTERED`,
-          {
-            method: "PUT",
-            body: JSON.stringify({ values: rows })
-          }
+          { method: "PUT", body: JSON.stringify({ values: rows }) }
         );
-      } catch (e) {}
-    }
-
-    async function loadCategoriesFromSheet() {
-      if (state.mode !== "google" || !state.spreadsheetId || state.sheetMeta[CAT_SHEET_NAME] === undefined) return;
-      try {
-        const res = await gapiFetch(
-          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(CAT_SHEET_NAME) + "!A2:B500")}`
-        );
-        const rows = res.values || [];
-        if (rows.length > 0) {
-          const exp = [];
-          const inc = [];
-          rows.forEach(r => {
-            if (!r || !r[1]) return;
-            if (r[0] === "Income") inc.push(String(r[1]).trim());
-            else exp.push(String(r[1]).trim());
-          });
-          if (exp.length > 0) state.expenseCategories = exp;
-          if (inc.length > 0) state.incomeCategories = inc;
-          saveCategoriesLocally();
-          populateCategories();
-        }
       } catch (e) {}
     }
 
     // ==========================================
-    // GOOGLE OAUTH 2.0 PERSISTENT LOGIN
+    // GOOGLE OAUTH 2.0 LOGIN
     // ==========================================
     function initTokenClientInstance(isSilent) {
       tokenClient = google.accounts.oauth2.initTokenClient({
@@ -3337,7 +3320,8 @@
           localStorage.setItem("hk_token_expiry", String(state.tokenExpiry));
 
           openMainApp();
-          await initGoogleSpreadsheet();
+          hydrateFromCache();
+          await fastSyncGoogle(true);
         }
       });
     }
@@ -3348,12 +3332,10 @@
         showToast("⚠️ অনুগ্রহ করে সঠিক Google OAuth Client ID দিন!");
         return;
       }
-
       if (window.location.protocol === "file:") {
         showToast("⚠️ file:// থেকে Google লগইন হবে না। GitHub Pages লিংক থেকে খুলুন।");
         return;
       }
-
       state.clientId = inputId;
       localStorage.setItem("hk_client_id", inputId);
 
@@ -3361,7 +3343,6 @@
         showToast("⚠️ Google লগইন লোড হচ্ছে, ২ সেকেন্ড পর আবার ক্লিক করুন।");
         return;
       }
-
       initTokenClientInstance(false);
       const promptMode = localStorage.getItem("hk_has_consented") === "true" ? "" : "select_account";
       tokenClient.requestAccessToken({ prompt: promptMode });
@@ -3371,18 +3352,20 @@
       state.mode = "offline";
       openMainApp();
       const currentMonth = formatMonthName(getTodayISO());
-      const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
+      const savedData = readJsonLS("hk_offline_data", {});
       if (!savedData[currentMonth]) savedData[currentMonth] = [];
       localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
 
       state.sheets = Object.keys(savedData);
       state.activeMonth = currentMonth;
+      state.monthCache = savedData;
+      state.transactions = savedData[currentMonth] || [];
       state.loans = loadSavedLoans();
       document.getElementById("userStatusText").innerHTML = `<span class="status-dot" style="background:#f59e0b;"></span> <span>অফলাইন মোড</span>`;
       document.getElementById("openSheetLink").style.display = "none";
       renderMonthTabs();
       renderLoansSection();
-      loadActiveMonthTransactions();
+      renderDashboard();
     }
 
     function openMainApp() {
@@ -3396,66 +3379,77 @@
       }
       state.accessToken = null;
       state.tokenExpiry = 0;
+      state.spreadsheetId = "";
+      state.spreadsheetUrl = "";
+      state.userEmail = "";
+      state.sheetMeta = {};
+      state.sheets = [];
+      state.monthCache = {};
+      state.transactions = [];
+      state.loans = [];
       localStorage.removeItem("hk_logged_in");
       localStorage.removeItem("hk_access_token");
       localStorage.removeItem("hk_token_expiry");
+      localStorage.removeItem("hk_user_email");
+      localStorage.removeItem("hk_spreadsheet_id");
+      localStorage.removeItem(CACHE_KEY);
       document.getElementById("mainApp").style.display = "none";
       document.getElementById("loginScreen").style.display = "flex";
       showToast("✅ সফলভাবে লগআউট হয়েছে");
     }
 
     // ==========================================
-    // SAFE GOOGLE API HELPER
+    // FAST GOOGLE API HELPER (WITH TIMEOUT)
     // ==========================================
     async function gapiFetch(url, options = {}) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
       const headers = Object.assign(
-        {
-          "Authorization": "Bearer " + state.accessToken,
-          "Content-Type": "application/json"
-        },
+        { "Authorization": "Bearer " + state.accessToken, "Content-Type": "application/json" },
         options.headers || {}
       );
 
-      const res = await fetch(url, Object.assign({ cache: "no-store" }, options, { headers }));
-      const rawText = await res.text();
-
-      let data = null;
       try {
-        data = rawText ? JSON.parse(rawText) : {};
-      } catch (e) {
-        const err = new Error("HTTP_" + res.status);
-        err.status = res.status;
+        const res = await fetch(url, Object.assign({ cache: "no-store", signal: controller.signal }, options, { headers }));
+        const rawText = await res.text();
+        let data = {};
+        try { data = rawText ? JSON.parse(rawText) : {}; }
+        catch (e) {
+          const err = new Error("HTTP_" + res.status);
+          err.status = res.status;
+          throw err;
+        }
+        if (!res.ok) {
+          const msg = (data && data.error && data.error.message) ? data.error.message : ("HTTP_" + res.status);
+          const err = new Error(msg);
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      } catch (err) {
+        if (err.name === "AbortError") {
+          const tErr = new Error("ইন্টারনেট সংযোগ ধীর, আবার চেষ্টা করুন");
+          tErr.status = 408;
+          throw tErr;
+        }
         throw err;
+      } finally {
+        clearTimeout(timeoutId);
       }
-
-      if (!res.ok) {
-        const msg = (data && data.error && data.error.message) ? data.error.message : ("HTTP_" + res.status);
-        const err = new Error(msg);
-        err.status = res.status;
-        throw err;
-      }
-
-      return data;
     }
 
     async function getSheetIdByName(monthTitle) {
-      if (state.sheetMeta[monthTitle] !== undefined) {
-        return state.sheetMeta[monthTitle];
-      }
+      if (state.sheetMeta[monthTitle] !== undefined) return state.sheetMeta[monthTitle];
       try {
         const meta = await gapiFetch(
-          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}?fields=sheets.properties`
+          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}?fields=sheets.properties(sheetId,title)`
         );
-        (meta.sheets || []).forEach(s => {
-          state.sheetMeta[s.properties.title] = s.properties.sheetId;
-        });
+        (meta.sheets || []).forEach(s => { state.sheetMeta[s.properties.title] = s.properties.sheetId; });
+        persistCache();
       } catch (e) {}
       return state.sheetMeta[monthTitle];
     }
 
-    // ==========================================
-    // GOOGLE SHEET STYLING & ALIGNMENT
-    // ==========================================
     async function applySheetFormatting(sheetId) {
       if (sheetId === undefined || sheetId === null) return;
       try {
@@ -3463,13 +3457,13 @@
         const requests = [
           {
             updateSheetProperties: {
-              properties: { sheetId: sheetId, gridProperties: { frozenRowCount: 1 } },
+              properties: { sheetId, gridProperties: { frozenRowCount: 1 } },
               fields: "gridProperties.frozenRowCount"
             }
           },
           {
             repeatCell: {
-              range: { sheetId: sheetId, startRowIndex: 0, endRowIndex: 1, startColumnIndex: 0, endColumnIndex: 7 },
+              range: { sheetId, startRowIndex: 0, endRowIndex: 1, startColumnIndex: 0, endColumnIndex: 7 },
               cell: {
                 userEnteredFormat: {
                   backgroundColor: { red: 0.06, green: 0.46, blue: 0.43 },
@@ -3483,7 +3477,7 @@
           },
           {
             repeatCell: {
-              range: { sheetId: sheetId, startRowIndex: 1, endRowIndex: 1000, startColumnIndex: 5, endColumnIndex: 6 },
+              range: { sheetId, startRowIndex: 1, endRowIndex: 1000, startColumnIndex: 5, endColumnIndex: 6 },
               cell: {
                 userEnteredFormat: {
                   horizontalAlignment: "RIGHT",
@@ -3494,17 +3488,15 @@
             }
           }
         ];
-
         colWidths.forEach((px, idx) => {
           requests.push({
             updateDimensionProperties: {
-              range: { sheetId: sheetId, dimension: "COLUMNS", startIndex: idx, endIndex: idx + 1 },
+              range: { sheetId, dimension: "COLUMNS", startIndex: idx, endIndex: idx + 1 },
               properties: { pixelSize: px },
               fields: "pixelSize"
             }
           });
         });
-
         await gapiFetch(
           `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}:batchUpdate`,
           { method: "POST", body: JSON.stringify({ requests }) }
@@ -3512,123 +3504,213 @@
       } catch (e) {}
     }
 
-    // ==========================================
-    // GOOGLE DRIVE & SHEETS AUTO-SETUP
-    // ==========================================
-    async function fetchUserEmail() {
+    // Fetch email lazily in background only if missing
+    async function fetchUserEmailIfNeeded() {
+      if (state.userEmail) return;
       try {
         const info = await gapiFetch("https://www.googleapis.com/oauth2/v2/userinfo");
         if (info && info.email) {
           state.userEmail = info.email;
           localStorage.setItem("hk_user_email", info.email);
           localStorage.setItem("hk_has_consented", "true");
+          persistCache();
+          setSyncStatus("ok", info.email);
         }
       } catch (e) {}
     }
 
-    async function initGoogleSpreadsheet() {
-      try {
-        document.getElementById("userStatusText").innerHTML = `<span class="status-dot"></span> <span>Google Sheet খোঁজা হচ্ছে...</span>`;
-        await fetchUserEmail();
+    // ==========================================
+    // SUPER-FAST PARALLEL BATCH SYNC
+    // ==========================================
+    async function fetchBatchDataForSheets(targetSheets) {
+      const descriptors = [];
+      const activeM = state.activeMonth;
+      const prevM = getPrevMonthName(activeM);
 
-        let sheetData = null;
-
-        if (state.spreadsheetId) {
-          try {
-            sheetData = await gapiFetch(
-              `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}?fields=spreadsheetId,spreadsheetUrl,sheets.properties`
-            );
-          } catch (err) {
-            state.spreadsheetId = "";
-            localStorage.removeItem("hk_spreadsheet_id");
-            sheetData = null;
-          }
-        }
-
-        if (!sheetData) {
-          const query = encodeURIComponent(`name='${SPREADSHEET_TITLE}' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false`);
-          const driveRes = await gapiFetch(
-            `https://www.googleapis.com/drive/v3/files?q=${query}&fields=files(id,name)&orderBy=modifiedTime desc`
-          );
-
-          if (driveRes.files && driveRes.files.length > 0) {
-            state.spreadsheetId = driveRes.files[0].id;
-            localStorage.setItem("hk_spreadsheet_id", state.spreadsheetId);
-            sheetData = await gapiFetch(
-              `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}?fields=spreadsheetId,spreadsheetUrl,sheets.properties`
-            );
-          }
-        }
-
-        if (!sheetData) {
-          const initialMonth = formatMonthName(getTodayISO());
-          sheetData = await gapiFetch("https://sheets.googleapis.com/v4/spreadsheets", {
-            method: "POST",
-            body: JSON.stringify({
-              properties: { title: SPREADSHEET_TITLE },
-              sheets: [{ properties: { title: initialMonth } }]
-            })
-          });
-
-          state.spreadsheetId = sheetData.spreadsheetId;
-          localStorage.setItem("hk_spreadsheet_id", state.spreadsheetId);
-
-          const createdSheetId = sheetData.sheets && sheetData.sheets[0] && sheetData.sheets[0].properties.sheetId;
-          await gapiFetch(
-            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(initialMonth) + "!A1:G1")}?valueInputOption=USER_ENTERED`,
-            {
-              method: "PUT",
-              body: JSON.stringify({ values: [SHEET_HEADERS] })
-            }
-          );
-          await applySheetFormatting(createdSheetId);
-          showToast("✅ Google Drive-এ নতুন হিসাব খাতা শিট তৈরি হয়েছে!");
-        }
-
-        state.sheetMeta = {};
-        state.sheets = [];
-        (sheetData.sheets || []).forEach(s => {
-          const title = s.properties.title;
-          state.sheetMeta[title] = s.properties.sheetId;
-          if (!title.startsWith("_") && title !== LOAN_SHEET_NAME) {
-            state.sheets.push(title);
-          }
-        });
-
-        await loadCategoriesFromSheet();
-        await loadLoansFromSheet();
-
-        const currentMonth = formatMonthName(getTodayISO());
-        if (!state.sheets.includes(currentMonth)) {
-          await ensureMonthSheetExists(currentMonth);
-        }
-
-        if (!state.activeMonth || !state.sheets.includes(state.activeMonth)) {
-          state.activeMonth = currentMonth;
-        }
-
-        const sheetUrl = sheetData.spreadsheetUrl || `https://docs.google.com/spreadsheets/d/${state.spreadsheetId}/edit`;
-        const openBtn = document.getElementById("openSheetLink");
-        openBtn.href = sheetUrl;
-        openBtn.style.display = "inline-flex";
-
-        const label = state.userEmail ? state.userEmail : "Google Connected";
-        document.getElementById("userStatusText").innerHTML = `<span class="status-dot"></span> <span>${label}</span>`;
-
-        renderMonthTabs();
-        await loadActiveMonthTransactions();
-      } catch (err) {
-        if (err.status === 401) {
-          showReconnectBanner();
-        } else {
-          showToast("⚠️ Google Sheet সংযোগে সমস্যা: " + err.message);
-        }
+      if (activeM && targetSheets[activeM] !== undefined) {
+        descriptors.push({ kind: "tx", month: activeM, range: `${quoteSheetName(activeM)}!A1:G` });
       }
+      if (prevM && prevM !== activeM && targetSheets[prevM] !== undefined) {
+        descriptors.push({ kind: "tx", month: prevM, range: `${quoteSheetName(prevM)}!A1:G` });
+      }
+      if (targetSheets[LOAN_SHEET_NAME] !== undefined) {
+        descriptors.push({ kind: "loans", range: `${quoteSheetName(LOAN_SHEET_NAME)}!A2:K500` });
+      }
+      if (targetSheets[CAT_SHEET_NAME] !== undefined) {
+        descriptors.push({ kind: "cats", range: `${quoteSheetName(CAT_SHEET_NAME)}!A2:B500` });
+      }
+
+      if (descriptors.length === 0) return null;
+
+      const rangeQuery = descriptors.map(d => "ranges=" + encodeURIComponent(d.range)).join("&");
+      const batchData = await gapiFetch(
+        `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values:batchGet?${rangeQuery}`
+      );
+      return { descriptors, valueRanges: batchData.valueRanges || [] };
+    }
+
+    function applyBatchResult(batchResult) {
+      if (!batchResult) return;
+      const { descriptors, valueRanges } = batchResult;
+      descriptors.forEach((desc, i) => {
+        const vr = valueRanges[i] || {};
+        const values = vr.values || [];
+        if (desc.kind === "tx") {
+          const parsed = parseTransactionsFromRows(values);
+          state.monthCache[desc.month] = parsed;
+          if (desc.month === state.activeMonth) {
+            state.transactions = parsed;
+          }
+        } else if (desc.kind === "loans") {
+          state.loans = parseLoansFromRows(values);
+          try { localStorage.setItem("hk_offline_loans", JSON.stringify(state.loans)); } catch (e) {}
+        } else if (desc.kind === "cats" && values.length > 0) {
+          const { exp, inc } = parseCategoriesFromRows(values);
+          if (exp.length > 0) state.expenseCategories = exp;
+          if (inc.length > 0) state.incomeCategories = inc;
+          saveCategoriesLocally();
+          populateCategories();
+        }
+      });
+    }
+
+    async function fastSyncGoogle(silent = false) {
+      if (activeSyncPromise) return activeSyncPromise;
+      activeSyncPromise = (async () => {
+        try {
+          if (!silent) setSyncStatus("syncing", "সিঙ্ক হচ্ছে...");
+          else document.getElementById("syncBtn").classList.add("is-syncing");
+
+          // ইমেইল ব্যাকগ্রাউন্ডে আনুন (ব্লক করবে না)
+          fetchUserEmailIfNeeded();
+
+          let sheetData = null;
+          let batchResult = null;
+          const currentMonth = formatMonthName(getTodayISO());
+
+          if (state.spreadsheetId) {
+            // Fast Path: Metadata + Batch Data একই সাথে ১টি রাউন্ড-ট্রিপে!
+            const metaPromise = gapiFetch(
+              `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}?fields=spreadsheetId,spreadsheetUrl,sheets.properties(sheetId,title)`
+            );
+            const hasCachedMeta = Object.keys(state.sheetMeta).length > 0 && state.activeMonth;
+            const batchPromise = hasCachedMeta
+              ? fetchBatchDataForSheets(state.sheetMeta).catch(() => null)
+              : Promise.resolve(null);
+
+            const [metaRes, earlyBatch] = await Promise.allSettled([metaPromise, batchPromise]);
+
+            if (metaRes.status === "fulfilled") {
+              sheetData = metaRes.value;
+            } else {
+              const err = metaRes.reason;
+              if (err && err.status === 401) {
+                showReconnectBanner();
+                return;
+              }
+              if (err && err.status === 404) {
+                state.spreadsheetId = "";
+                localStorage.removeItem("hk_spreadsheet_id");
+              } else {
+                throw err;
+              }
+            }
+
+            if (earlyBatch.status === "fulfilled" && earlyBatch.value) {
+              batchResult = earlyBatch.value;
+            }
+          }
+
+          // যদি শিট আইডি না থাকে বা ডিলিট হয়ে থাকে তবে Drive থেকে খুঁজুন/তৈরি করুন
+          if (!sheetData) {
+            const query = encodeURIComponent(`name='${SPREADSHEET_TITLE}' and mimeType='application/vnd.google-apps.spreadsheet' and trashed=false`);
+            const driveRes = await gapiFetch(
+              `https://www.googleapis.com/drive/v3/files?q=${query}&fields=files(id,name)&orderBy=modifiedTime desc`
+            );
+
+            if (driveRes.files && driveRes.files.length > 0) {
+              state.spreadsheetId = driveRes.files[0].id;
+              localStorage.setItem("hk_spreadsheet_id", state.spreadsheetId);
+              sheetData = await gapiFetch(
+                `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}?fields=spreadsheetId,spreadsheetUrl,sheets.properties(sheetId,title)`
+              );
+            } else {
+              sheetData = await gapiFetch("https://sheets.googleapis.com/v4/spreadsheets", {
+                method: "POST",
+                body: JSON.stringify({
+                  properties: { title: SPREADSHEET_TITLE },
+                  sheets: [{ properties: { title: currentMonth } }]
+                })
+              });
+              state.spreadsheetId = sheetData.spreadsheetId;
+              localStorage.setItem("hk_spreadsheet_id", state.spreadsheetId);
+              const createdSheetId = sheetData.sheets && sheetData.sheets[0] && sheetData.sheets[0].properties.sheetId;
+              await gapiFetch(
+                `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(currentMonth) + "!A1:G1")}?valueInputOption=USER_ENTERED`,
+                { method: "PUT", body: JSON.stringify({ values: [SHEET_HEADERS] }) }
+              );
+              applySheetFormatting(createdSheetId);
+              showToast("✅ Google Drive-এ নতুন হিসাব খাতা শিট তৈরি হয়েছে!");
+            }
+          }
+
+          // মেটাডেটা আপডেট করুন
+          const newMeta = {};
+          const newSheets = [];
+          (sheetData.sheets || []).forEach(s => {
+            const title = s.properties.title;
+            newMeta[title] = s.properties.sheetId;
+            if (!title.startsWith("_") && title !== LOAN_SHEET_NAME) newSheets.push(title);
+          });
+          state.sheetMeta = newMeta;
+          state.sheets = newSheets;
+          state.spreadsheetUrl = sheetData.spreadsheetUrl || `https://docs.google.com/spreadsheets/d/${state.spreadsheetId}/edit`;
+
+          const openBtn = document.getElementById("openSheetLink");
+          openBtn.href = state.spreadsheetUrl;
+          openBtn.style.display = "inline-flex";
+
+          if (!state.sheets.includes(currentMonth)) {
+            await ensureMonthSheetExists(currentMonth);
+          }
+          if (!state.activeMonth || !state.sheets.includes(state.activeMonth)) {
+            state.activeMonth = currentMonth;
+          }
+
+          // যদি earlyBatch না হয়ে থাকে বা activeMonth নতুন হয়, তবে ১টি single batchGet করুন
+          const loadedActiveAlready = batchResult && batchResult.descriptors.some(d => d.kind === "tx" && d.month === state.activeMonth);
+          if (!loadedActiveAlready) {
+            batchResult = await fetchBatchDataForSheets(state.sheetMeta);
+          }
+
+          applyBatchResult(batchResult);
+          state.lastSyncedAt = Date.now();
+          persistCache();
+
+          renderMonthTabs();
+          renderLoansSection();
+          renderDashboard();
+          setSyncStatus("ok");
+
+          if (!silent) showToast("✅ সিঙ্ক সম্পন্ন হয়েছে");
+        } catch (err) {
+          if (err && err.status === 401) {
+            showReconnectBanner();
+          } else {
+            setSyncStatus("error", "সিঙ্ক সমস্যা");
+            if (!silent) showToast("⚠️ সিঙ্ক করতে সমস্যা হয়েছে: " + (err.message || err));
+          }
+        } finally {
+          document.getElementById("syncBtn").classList.remove("is-syncing");
+          activeSyncPromise = null;
+        }
+      })();
+      return activeSyncPromise;
     }
 
     async function ensureMonthSheetExists(monthTitle) {
       if (state.mode === "offline") {
-        const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
+        const savedData = readJsonLS("hk_offline_data", {});
         if (!savedData[monthTitle]) {
           savedData[monthTitle] = [];
           localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
@@ -3636,45 +3718,35 @@
         if (!state.sheets.includes(monthTitle)) state.sheets.push(monthTitle);
         return;
       }
-
-      if (state.sheets.includes(monthTitle)) return;
+      if (state.sheetMeta[monthTitle] !== undefined && state.sheets.includes(monthTitle)) return;
 
       const batchRes = await gapiFetch(
         `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}:batchUpdate`,
         {
           method: "POST",
-          body: JSON.stringify({
-            requests: [{ addSheet: { properties: { title: monthTitle } } }]
-          })
+          body: JSON.stringify({ requests: [{ addSheet: { properties: { title: monthTitle } } }] })
         }
       );
-
       const addedProps = batchRes.replies && batchRes.replies[0] && batchRes.replies[0].addSheet && batchRes.replies[0].addSheet.properties;
-      if (addedProps) {
-        state.sheetMeta[monthTitle] = addedProps.sheetId;
-      }
-      state.sheets.push(monthTitle);
+      if (addedProps) state.sheetMeta[monthTitle] = addedProps.sheetId;
+      if (!state.sheets.includes(monthTitle)) state.sheets.push(monthTitle);
 
       await gapiFetch(
         `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(monthTitle) + "!A1:G1")}?valueInputOption=USER_ENTERED`,
-        {
-          method: "PUT",
-          body: JSON.stringify({ values: [SHEET_HEADERS] })
-        }
+        { method: "PUT", body: JSON.stringify({ values: [SHEET_HEADERS] }) }
       );
-      if (addedProps) {
-        await applySheetFormatting(addedProps.sheetId);
-      }
+      if (addedProps) applySheetFormatting(addedProps.sheetId);
+      persistCache();
     }
 
     // ==========================================
-    // MONTH TABS & TRANSACTIONS CRUD
+    // MONTH TABS & INSTANT SWITCH
     // ==========================================
     function renderMonthTabs() {
       const bar = document.getElementById("monthTabsBar");
       let html = state.sheets.map(m => {
         const activeCls = m === state.activeMonth ? " active" : "";
-        return `<button class="month-tab${activeCls}" onclick="switchMonth('${m.replace(/'/g, "\\'")}')">${m}</button>`;
+        return `<button class="month-tab${activeCls}" onclick="switchMonth('${escapeAttr(m)}')">${escapeHtml(m)}</button>`;
       }).join("");
       html += `<button class="month-tab add-month" onclick="openMonthModal()">+ নতুন মাস</button>`;
       bar.innerHTML = html;
@@ -3687,127 +3759,50 @@
     async function switchMonth(monthTitle) {
       state.activeMonth = monthTitle;
       state.selectedChartIdx = null;
+      // ক্যাশ থেকে ০ সেকেন্ডেই মাস পরিবর্তন
+      state.transactions = Array.isArray(state.monthCache[monthTitle]) ? state.monthCache[monthTitle] : [];
       renderMonthTabs();
       renderLoansSection();
-      await loadActiveMonthTransactions();
+      renderDashboard();
+      persistCache();
+
+      if (state.mode === "google" && state.spreadsheetId && Date.now() < state.tokenExpiry - 15000) {
+        await fetchSingleMonthBackground(monthTitle);
+      }
     }
 
-    async function loadActiveMonthTransactions(silent = false) {
-      if (state.mode === "offline") {
-        const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
-        state.transactions = (savedData[state.activeMonth] || []).filter(t => parseAmount(t.amount) > 0);
-        renderDashboard();
-        return;
-      }
-
+    async function fetchSingleMonthBackground(monthTitle) {
       try {
-        const range = encodeURIComponent(`${quoteSheetName(state.activeMonth)}!A1:Z`);
+        document.getElementById("syncBtn").classList.add("is-syncing");
+        const range = encodeURIComponent(`${quoteSheetName(monthTitle)}!A1:G`);
         const res = await gapiFetch(
           `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${range}`
         );
-
-        const allRows = res.values || [];
-        let needsRepair = false;
-
-        if (allRows.length === 0) {
-          needsRepair = true;
-        } else {
-          const firstRow = allRows[0] || [];
-          if (String(firstRow[0] || "").trim() !== "ID") {
-            needsRepair = true;
-          }
+        const parsed = parseTransactionsFromRows(res.values || []);
+        state.monthCache[monthTitle] = parsed;
+        if (state.activeMonth === monthTitle) {
+          state.transactions = parsed;
+          renderDashboard();
         }
-
-        const extracted = [];
-        allRows.forEach((r, rIdx) => {
-          if (!Array.isArray(r)) return;
-          if (rIdx === 0 && String(r[0] || "").trim() === "ID") return;
-
-          let startCol = r.findIndex(cell => String(cell || "").trim().startsWith("tx_"));
-          if (startCol === -1) {
-            const dateCol = r.findIndex(cell => /^\d{4}-\d{2}-\d{2}$/.test(String(cell || "").trim()));
-            if (dateCol > 0) {
-              startCol = dateCol - 1;
-              needsRepair = true;
-            } else {
-              if (r.some(c => String(c || "").trim() !== "")) needsRepair = true;
-              return;
-            }
-          }
-
-          if (startCol > 0) {
-            needsRepair = true;
-          }
-
-          const amountVal = parseAmount(r[startCol + 5]);
-          if (amountVal <= 0) {
-            needsRepair = true;
-            return;
-          }
-
-          const txObj = {
-            id: String(r[startCol] || ("tx_" + Date.now() + "_" + rIdx)).trim(),
-            date: String(r[startCol + 1] || getTodayISO()).trim(),
-            type: normalizeType(r[startCol + 2]),
-            category: String(r[startCol + 3] || "অন্যান্য").trim(),
-            desc: String(r[startCol + 4] || "").trim(),
-            amount: amountVal,
-            createdAt: String(r[startCol + 6] || new Date().toISOString()).trim()
-          };
-
-          extracted.push(txObj);
-        });
-
-        if (needsRepair) {
-          const cleanMatrix = [SHEET_HEADERS].concat(
-            extracted.map(t => [
-              t.id,
-              t.date,
-              t.type,
-              t.category,
-              t.desc || "-",
-              t.amount,
-              t.createdAt
-            ])
-          );
-
-          await gapiFetch(
-            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(state.activeMonth) + "!A1:Z1000")}:clear`,
-            { method: "POST", body: "{}" }
-          );
-
-          await gapiFetch(
-            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(state.activeMonth) + "!A1:G" + cleanMatrix.length)}?valueInputOption=USER_ENTERED`,
-            {
-              method: "PUT",
-              body: JSON.stringify({ values: cleanMatrix })
-            }
-          );
-
-          const sid = await getSheetIdByName(state.activeMonth);
-          await applySheetFormatting(sid);
-        }
-
-        state.transactions = extracted.map((t, idx) => ({
-          ...t,
-          desc: t.desc === "-" ? "" : t.desc,
-          rowIndex: idx + 1
-        })).reverse();
-
-        renderDashboard();
-      } catch (err) {
-        if (!silent) {
-          if (err.status === 401) {
-            showReconnectBanner();
-          } else {
-            showToast("⚠️ ডেটা লোড করতে সমস্যা হয়েছে: " + err.message);
-          }
-        }
+        persistCache();
+      } catch (e) {
+        if (e && e.status === 401) showReconnectBanner();
+      } finally {
+        document.getElementById("syncBtn").classList.remove("is-syncing");
       }
     }
 
+    // ==========================================
+    // OPTIMISTIC ADD / EDIT / DELETE
+    // ==========================================
     async function handleAddTransaction(e) {
       e.preventDefault();
+      if (state.mode === "google" && Date.now() >= state.tokenExpiry - 15000) {
+        showToast("⚠️ সেশন শেষ, পুনরায় কানেক্ট করে সেভ করুন।");
+        reconnectNow();
+        return;
+      }
+
       const date = document.getElementById("txDate").value;
       const amount = parseAmount(document.getElementById("txAmount").value);
       const category = document.getElementById("txCategory").value;
@@ -3820,98 +3815,66 @@
 
       const targetMonth = formatMonthName(date);
       const tx = {
-        id: "tx_" + Date.now(),
-        date,
-        type: state.entryType,
-        category,
-        desc,
-        amount,
+        id: "tx_" + Date.now(), date, type: state.entryType, category, desc, amount,
         createdAt: new Date().toISOString()
       };
 
-      const btn = document.getElementById("saveTxBtn");
-      btn.disabled = true;
-      btn.textContent = "⏳ সেভ হচ্ছে...";
+      document.getElementById("txAmount").value = "";
+      document.getElementById("txDesc").value = "";
+      closeAddTxModal();
+
+      if (state.mode === "offline") {
+        const savedData = readJsonLS("hk_offline_data", {});
+        if (!savedData[targetMonth]) savedData[targetMonth] = [];
+        savedData[targetMonth].unshift(tx);
+        localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
+        state.monthCache = savedData;
+        if (!state.sheets.includes(targetMonth)) state.sheets.push(targetMonth);
+        state.activeMonth = targetMonth;
+        state.transactions = savedData[targetMonth];
+        renderMonthTabs();
+        renderDashboard();
+        showToast("✅ হিসাব সেভ হয়েছে!");
+        return;
+      }
+
+      // অপ্টিমিস্টিক আপডেট (তাৎক্ষণিকভাবে UI-তে বসে যাবে)
+      if (!state.monthCache[targetMonth]) state.monthCache[targetMonth] = [];
+      state.monthCache[targetMonth].unshift(tx);
+      const prevActive = state.activeMonth;
+      state.activeMonth = targetMonth;
+      if (!state.sheets.includes(targetMonth)) state.sheets.push(targetMonth);
+      state.transactions = state.monthCache[targetMonth];
+      renderMonthTabs();
+      renderDashboard();
+      persistCache();
+      showToast("✅ হিসাব যোগ হয়েছে • Google Sheet সিঙ্ক হচ্ছে");
 
       try {
-        await ensureMonthSheetExists(targetMonth);
-
-        if (state.mode === "offline") {
-          const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
-          if (!savedData[targetMonth]) savedData[targetMonth] = [];
-          savedData[targetMonth].unshift(tx);
-          localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
-        } else {
-          const colARes = await gapiFetch(
-            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(targetMonth) + "!A:A")}`
-          );
-          const colA = colARes.values || [];
-
-          if (colA.length === 0 || String((colA[0] || [])[0] || "").trim() !== "ID") {
-            await gapiFetch(
-              `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(targetMonth) + "!A1:G1")}?valueInputOption=USER_ENTERED`,
-              {
-                method: "PUT",
-                body: JSON.stringify({ values: [SHEET_HEADERS] })
-              }
-            );
-            const sid = await getSheetIdByName(targetMonth);
-            await applySheetFormatting(sid);
-          }
-
-          const nextRow = Math.max(colA.length + 1, 2);
-          const rowValues = [[tx.id, tx.date, tx.type, tx.category, tx.desc || "-", tx.amount, tx.createdAt]];
-          const exactRange = encodeURIComponent(`${quoteSheetName(targetMonth)}!A${nextRow}:G${nextRow}`);
-
-          await gapiFetch(
-            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${exactRange}?valueInputOption=USER_ENTERED`,
-            {
-              method: "PUT",
-              body: JSON.stringify({ values: rowValues })
-            }
-          );
-        }
-
-        document.getElementById("txAmount").value = "";
-        document.getElementById("txDesc").value = "";
-        closeAddTxModal();
-
-        if (state.activeMonth === targetMonth) {
-          tx.rowIndex = state.transactions.length + 1;
-          state.transactions.unshift(tx);
-          renderDashboard();
-        } else {
-          state.activeMonth = targetMonth;
-          renderMonthTabs();
-          await loadActiveMonthTransactions();
-        }
-
-        showToast("✅ হিসাব সেভ হয়েছে এবং Google Sheet-এ যুক্ত হয়েছে!");
+        await appendTxToGoogleSheet(targetMonth, tx);
+        state.lastSyncedAt = Date.now();
+        persistCache();
       } catch (err) {
-        if (err.status === 401) {
-          showReconnectBanner();
-        } else {
-          showToast("❌ সেভ ব্যর্থ হয়েছে: " + err.message);
-        }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "✅ হিসাব সেভ করুন";
+        // ব্যর্থ হলে রোলব্যাক
+        state.monthCache[targetMonth] = (state.monthCache[targetMonth] || []).filter(t => t.id !== tx.id);
+        state.activeMonth = prevActive;
+        state.transactions = state.monthCache[state.activeMonth] || [];
+        renderMonthTabs();
+        renderDashboard();
+        persistCache();
+        if (err && err.status === 401) showReconnectBanner();
+        else showToast("❌ Google Sheet-এ সেভ হয়নি: " + err.message);
       }
     }
 
-    // ==========================================
-    // EDIT / UPDATE TRANSACTION
-    // ==========================================
     function openEditModal(txId) {
       const tx = state.transactions.find(t => t.id === txId);
       if (!tx) return;
-
       document.getElementById("editTxId").value = tx.id;
       document.getElementById("editTxDate").value = tx.date;
       document.getElementById("editTxAmount").value = tx.amount;
       document.getElementById("editTxDesc").value = tx.desc || "";
       setEditEntryType(tx.type, tx.category);
-
       document.getElementById("editModal").classList.add("open");
     }
 
@@ -3921,6 +3884,12 @@
 
     async function handleUpdateTransaction(e) {
       e.preventDefault();
+      if (state.mode === "google" && Date.now() >= state.tokenExpiry - 15000) {
+        showToast("⚠️ সেশন শেষ, পুনরায় কানেক্ট করুন।");
+        reconnectNow();
+        return;
+      }
+
       const txId = document.getElementById("editTxId").value;
       const newDate = document.getElementById("editTxDate").value;
       const newAmount = parseAmount(document.getElementById("editTxAmount").value);
@@ -3934,35 +3903,33 @@
       }
 
       const oldTx = state.transactions.find(t => t.id === txId);
-      if (!oldTx) {
-        closeEditModal();
-        return;
-      }
+      if (!oldTx) { closeEditModal(); return; }
 
       const oldMonth = state.activeMonth;
       const targetMonth = formatMonthName(newDate);
+      const updatedTx = { ...oldTx, date: newDate, type: newType, category: newCategory, desc: newDesc, amount: newAmount };
       const btn = document.getElementById("updateTxBtn");
       btn.disabled = true;
       btn.textContent = "⏳ আপডেট হচ্ছে...";
 
       try {
         if (state.mode === "offline") {
-          const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
+          const savedData = readJsonLS("hk_offline_data", {});
           if (oldMonth === targetMonth) {
-            savedData[oldMonth] = (savedData[oldMonth] || []).map(t =>
-              t.id === txId ? { ...t, date: newDate, type: newType, category: newCategory, desc: newDesc, amount: newAmount } : t
-            );
+            savedData[oldMonth] = (savedData[oldMonth] || []).map(t => t.id === txId ? updatedTx : t);
           } else {
             savedData[oldMonth] = (savedData[oldMonth] || []).filter(t => t.id !== txId);
             if (!savedData[targetMonth]) savedData[targetMonth] = [];
-            savedData[targetMonth].unshift({ ...oldTx, date: newDate, type: newType, category: newCategory, desc: newDesc, amount: newAmount });
+            savedData[targetMonth].unshift(updatedTx);
           }
           localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
+          state.monthCache = savedData;
           state.sheets = Object.keys(savedData);
           state.activeMonth = targetMonth;
+          state.transactions = savedData[targetMonth] || [];
           closeEditModal();
           renderMonthTabs();
-          await loadActiveMonthTransactions();
+          renderDashboard();
           showToast("✅ হিসাব পরিবর্তন করা হয়েছে");
           return;
         }
@@ -3973,36 +3940,18 @@
           );
           const colA = colARes.values || [];
           const foundIdx = colA.findIndex(r => r && r[0] === txId);
-
           if (foundIdx > 0) {
             const sheetRowNum = foundIdx + 1;
             const updatedRow = [[txId, newDate, newType, newCategory, newDesc || "-", newAmount, oldTx.createdAt || new Date().toISOString()]];
-            const exactRange = encodeURIComponent(`${quoteSheetName(oldMonth)}!A${sheetRowNum}:G${sheetRowNum}`);
-
             await gapiFetch(
-              `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${exactRange}?valueInputOption=USER_ENTERED`,
-              {
-                method: "PUT",
-                body: JSON.stringify({ values: updatedRow })
-              }
+              `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(`${quoteSheetName(oldMonth)}!A${sheetRowNum}:G${sheetRowNum}`)}?valueInputOption=USER_ENTERED`,
+              { method: "PUT", body: JSON.stringify({ values: updatedRow }) }
             );
           }
+          state.monthCache[oldMonth] = (state.monthCache[oldMonth] || []).map(t => t.id === txId ? updatedTx : t);
+          state.transactions = state.monthCache[oldMonth];
         } else {
-          await ensureMonthSheetExists(targetMonth);
-
-          const colAResNew = await gapiFetch(
-            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(targetMonth) + "!A:A")}`
-          );
-          const nextRow = Math.max((colAResNew.values || []).length + 1, 2);
-          const movedRow = [[txId, newDate, newType, newCategory, newDesc || "-", newAmount, oldTx.createdAt || new Date().toISOString()]];
-          await gapiFetch(
-            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(`${quoteSheetName(targetMonth)}!A${nextRow}:G${nextRow}`)}?valueInputOption=USER_ENTERED`,
-            {
-              method: "PUT",
-              body: JSON.stringify({ values: movedRow })
-            }
-          );
-
+          await appendTxToGoogleSheet(targetMonth, updatedTx);
           const oldSheetId = await getSheetIdByName(oldMonth);
           const colAResOld = await gapiFetch(
             `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(oldMonth) + "!A:A")}`
@@ -4014,48 +3963,42 @@
               {
                 method: "POST",
                 body: JSON.stringify({
-                  requests: [{
-                    deleteDimension: {
-                      range: {
-                        sheetId: oldSheetId,
-                        dimension: "ROWS",
-                        startIndex: oldFoundIdx,
-                        endIndex: oldFoundIdx + 1
-                      }
-                    }
-                  }]
+                  requests: [{ deleteDimension: { range: { sheetId: oldSheetId, dimension: "ROWS", startIndex: oldFoundIdx, endIndex: oldFoundIdx + 1 } } }]
                 })
               }
             );
           }
+          state.monthCache[oldMonth] = (state.monthCache[oldMonth] || []).filter(t => t.id !== txId);
+          if (!state.monthCache[targetMonth]) state.monthCache[targetMonth] = [];
+          state.monthCache[targetMonth].unshift(updatedTx);
           state.activeMonth = targetMonth;
+          state.transactions = state.monthCache[targetMonth];
         }
 
+        persistCache();
         closeEditModal();
         renderMonthTabs();
-        await loadActiveMonthTransactions();
-        showToast("✅ পরিবর্তন সেভ হয়ে Google Sheet-ও আপডেট হয়েছে!");
+        renderDashboard();
+        showToast("✅ পরিবর্তন সেভ হয়ে Google Sheet আপডেট হয়েছে!");
       } catch (err) {
-        if (err.status === 401) {
-          showReconnectBanner();
-        } else {
-          showToast("❌ আপডেট ব্যর্থ হয়েছে: " + err.message);
-        }
+        if (err && err.status === 401) showReconnectBanner();
+        else showToast("❌ আপডেট ব্যর্থ হয়েছে: " + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "💾 পরিবর্তন সেভ করুন (Google Sheet আপডেট হবে)";
+        btn.textContent = "💾 পরিবর্তন সেভ করুন";
       }
     }
 
-    async function deleteTransaction(txId, fallbackRowIndex) {
+    async function deleteTransaction(txId) {
       if (!confirm("এই হিসাবটি মুছে ফেলতে চান?")) return;
-
       try {
         if (state.mode === "offline") {
-          const savedData = JSON.parse(localStorage.getItem("hk_offline_data") || "{}");
+          const savedData = readJsonLS("hk_offline_data", {});
           savedData[state.activeMonth] = (savedData[state.activeMonth] || []).filter(t => t.id !== txId);
           localStorage.setItem("hk_offline_data", JSON.stringify(savedData));
-          await loadActiveMonthTransactions();
+          state.monthCache = savedData;
+          state.transactions = savedData[state.activeMonth] || [];
+          renderDashboard();
           showToast("🗑️ হিসাব মুছে ফেলা হয়েছে");
           return;
         }
@@ -4066,42 +4009,34 @@
           return;
         }
 
-        let targetRowIndex = fallbackRowIndex;
-        try {
-          const colARes = await gapiFetch(
-            `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(state.activeMonth) + "!A:A")}`
-          );
-          const colA = colARes.values || [];
-          const foundIdx = colA.findIndex(r => r && r[0] === txId);
-          if (foundIdx > 0) {
-            targetRowIndex = foundIdx;
-          }
-        } catch (e) {}
+        const colARes = await gapiFetch(
+          `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}/values/${encodeURIComponent(quoteSheetName(state.activeMonth) + "!A:A")}`
+        );
+        const foundIdx = (colARes.values || []).findIndex(r => r && r[0] === txId);
+        if (foundIdx <= 0) {
+          showToast("⚠️ Google Sheet-এ এই সারিটি পাওয়া যায়নি।");
+          await fetchSingleMonthBackground(state.activeMonth);
+          return;
+        }
 
         await gapiFetch(
           `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(state.spreadsheetId)}:batchUpdate`,
           {
             method: "POST",
             body: JSON.stringify({
-              requests: [{
-                deleteDimension: {
-                  range: {
-                    sheetId: sheetId,
-                    dimension: "ROWS",
-                    startIndex: targetRowIndex,
-                    endIndex: targetRowIndex + 1
-                  }
-                }
-              }]
+              requests: [{ deleteDimension: { range: { sheetId, dimension: "ROWS", startIndex: foundIdx, endIndex: foundIdx + 1 } } }]
             })
           }
         );
 
         state.transactions = state.transactions.filter(t => t.id !== txId);
+        state.monthCache[state.activeMonth] = state.transactions;
+        persistCache();
         renderDashboard();
         showToast("🗑️ Google Sheet থেকে মুছে ফেলা হয়েছে");
       } catch (err) {
-        showToast("❌ মুছতে সমস্যা হয়েছে: " + err.message);
+        if (err && err.status === 401) showReconnectBanner();
+        else showToast("❌ মুছতে সমস্যা হয়েছে: " + err.message);
       }
     }
 
@@ -4110,15 +4045,15 @@
         showToast("ℹ️ আপনি এখন অফলাইন মোডে আছেন।");
         return;
       }
-      const btn = document.getElementById("syncBtn");
-      btn.textContent = "⏳...";
-      await initGoogleSpreadsheet();
-      btn.textContent = "🔄 সিঙ্ক";
-      showToast("✅ Google Sheet ও লোন ব্যালেন্স সিঙ্ক সম্পন্ন হয়েছে");
+      if (Date.now() >= state.tokenExpiry - 15000) {
+        reconnectNow();
+        return;
+      }
+      await fastSyncGoogle(false);
     }
 
     // ==========================================
-    // UI RENDERING & FILTERS
+    // FAST RENDERING & DATE GROUPING
     // ==========================================
     function setFilter(filterType, btnEl) {
       state.filter = filterType;
@@ -4127,7 +4062,7 @@
         parent.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
         btnEl.classList.add("active");
       }
-      renderDashboard();
+      renderFilteredTxList();
     }
 
     function formatBDT(num) {
@@ -4139,65 +4074,95 @@
       const sign = isInc ? "+" : "-";
       const cls = isInc ? "income" : "expense";
       const emoji = getCategoryEmoji(t.category, t.type);
-      const metaText = t.desc ? `${t.date} • ${escapeHtml(t.desc)}` : t.date;
+      const safeId = escapeAttr(t.id);
       return `
         <div class="tx-item">
           <div class="tx-left">
             <div class="tx-badge ${cls}">${emoji}</div>
             <div class="tx-info">
               <div class="tx-cat">${escapeHtml(t.category)}</div>
-              <div class="tx-meta">${metaText}</div>
+              <div class="tx-meta">${t.desc ? escapeHtml(t.desc) : (isInc ? "আয়" : "খরচ")}</div>
             </div>
           </div>
           <div class="tx-right">
             <div class="tx-amount ${cls}">${sign}${formatBDT(t.amount)}</div>
-            <button class="action-icon-btn edit-btn" title="পরিবর্তন করুন" onclick="openEditModal('${t.id}')">✏️</button>
-            <button class="action-icon-btn del-btn" title="মুছুন" onclick="deleteTransaction('${t.id}', ${t.rowIndex || 0})">✕</button>
+            <button class="action-icon-btn edit-btn" title="পরিবর্তন করুন" onclick="openEditModal('${safeId}')">✏️</button>
+            <button class="action-icon-btn del-btn" title="মুছুন" onclick="deleteTransaction('${safeId}')">✕</button>
           </div>
         </div>
       `;
     }
 
-    function renderDashboard() {
-      let totalIncome = 0;
-      let totalExpense = 0;
-
-      state.transactions.forEach(t => {
-        if (t.type === "Income") totalIncome += t.amount;
-        else totalExpense += t.amount;
+    function buildGroupedTxHtml(items) {
+      const groups = {};
+      items.forEach(t => {
+        const key = t.date || "unknown";
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(t);
       });
 
-      const balance = totalIncome - totalExpense;
-      document.getElementById("totalIncomeEl").textContent = formatBDT(totalIncome);
-      document.getElementById("totalExpenseEl").textContent = formatBDT(totalExpense);
-      document.getElementById("netBalanceEl").textContent = formatBDT(balance);
+      const sortedDates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+      return sortedDates.map(dKey => {
+        const groupList = groups[dKey];
+        const dayExp = groupList.reduce((acc, item) => acc + (item.type === "Expense" ? item.amount : 0), 0);
+        const dayInc = groupList.reduce((acc, item) => acc + (item.type === "Income" ? item.amount : 0), 0);
+        const rightMeta = dayExp > 0
+          ? `খরচ: ${formatBDT(dayExp)}`
+          : (dayInc > 0 ? `আয়: +${formatBDT(dayInc)}` : "");
+        return `
+          <div class="date-group">
+            <div class="date-group-head">
+              <span>${escapeHtml(formatGroupDateLabel(dKey))}</span>
+              <span class="date-group-total">${rightMeta}</span>
+            </div>
+            <div class="tx-list">${groupList.map(buildTxItemHtml).join("")}</div>
+          </div>
+        `;
+      }).join("");
+    }
 
-      const totalFlow = totalIncome + totalExpense;
-      if (totalFlow > 0) {
-        const incPct = Math.round((totalIncome / totalFlow) * 100);
-        const expPct = 100 - incPct;
-        document.getElementById("incomeBar").style.width = incPct + "%";
-        document.getElementById("expenseBar").style.width = expPct + "%";
-        document.getElementById("ratioText").textContent = `${expPct}% ব্যয় • ${incPct}% আয়`;
-      } else {
-        document.getElementById("incomeBar").style.width = "50%";
-        document.getElementById("expenseBar").style.width = "50%";
-        document.getElementById("ratioText").textContent = "০% ব্যয়";
-      }
-
-      // Render Interactive Round Chart
-      renderRoundChart();
-
-      // Render Recent 5 Transactions on Home Tab
+    function renderHomeTxList() {
       const homeListEl = document.getElementById("homeTxListContainer");
-      const recentList = state.transactions.slice(0, 5);
-      if (recentList.length === 0) {
-        homeListEl.innerHTML = `<div class="empty-state">এই মাসে এখনো কোনো লেনদেন যোগ করা হয়নি। নিচের <b>+</b> বাটনে চেপে প্রথম হিসাব লিখুন।</div>`;
+      const chipEl = document.getElementById("homeTxFilterChip");
+      const chipLabel = document.getElementById("homeTxFilterLabel");
+
+      let displayItems = state.transactions;
+
+      if (state.selectedChartIdx !== null && state.chartSegments[state.selectedChartIdx]) {
+        const seg = state.chartSegments[state.selectedChartIdx];
+        if (seg.filterType === "CAT") {
+          const catSet = new Set(seg.cats || []);
+          displayItems = state.transactions.filter(t => t.type === "Expense" && catSet.has(t.category || "অন্যান্য"));
+        } else if (seg.filterType === "GENERAL_EXP") {
+          displayItems = state.transactions.filter(t => {
+            if (t.type !== "Expense") return false;
+            const lc = String(t.category || "").toLowerCase();
+            return !(lc.includes("লোন") || lc.includes("কিস্তি") || lc.includes("ধার"));
+          });
+        } else if (seg.filterType === "LOAN_EXP") {
+          displayItems = state.transactions.filter(t => {
+            if (t.type !== "Expense") return false;
+            const lc = String(t.category || "").toLowerCase();
+            return lc.includes("লোন") || lc.includes("কিস্তি") || lc.includes("ধার");
+          });
+        } else if (seg.filterType === "INCOME") {
+          displayItems = state.transactions.filter(t => t.type === "Income");
+        }
+        chipLabel.textContent = `ফিল্টার: ${seg.label} (${displayItems.length.toLocaleString("bn-BD")}টি)`;
+        chipEl.classList.add("show");
       } else {
-        homeListEl.innerHTML = recentList.map(buildTxItemHtml).join("");
+        chipEl.classList.remove("show");
+        displayItems = state.transactions.slice(0, 6);
       }
 
-      // Render Filtered & Searched List on Transactions Tab
+      if (displayItems.length === 0) {
+        homeListEl.innerHTML = `<div class="empty-state">এই মাসে এখনো কোনো লেনদেন নেই। নিচের <b>+</b> বাটনে চেপে প্রথম হিসাব লিখুন।</div>`;
+      } else {
+        homeListEl.innerHTML = buildGroupedTxHtml(displayItems);
+      }
+    }
+
+    function renderFilteredTxList() {
       const searchInput = document.getElementById("txSearchInput");
       const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
       const fullListEl = document.getElementById("txListContainer");
@@ -4217,8 +4182,58 @@
       if (filtered.length === 0) {
         fullListEl.innerHTML = `<div class="empty-state">কোনো লেনদেন পাওয়া যায়নি।</div>`;
       } else {
-        fullListEl.innerHTML = filtered.map(buildTxItemHtml).join("");
+        fullListEl.innerHTML = buildGroupedTxHtml(filtered);
       }
+    }
+
+    function renderDashboard() {
+      let totalIncome = 0;
+      let totalExpense = 0;
+      state.transactions.forEach(t => {
+        if (t.type === "Income") totalIncome += t.amount;
+        else totalExpense += t.amount;
+      });
+
+      const balance = totalIncome - totalExpense;
+      document.getElementById("totalIncomeEl").textContent = formatBDT(totalIncome);
+      document.getElementById("totalExpenseEl").textContent = formatBDT(totalExpense);
+      document.getElementById("netBalanceEl").textContent = formatBDT(balance);
+
+      const compareEl = document.getElementById("heroCompareText");
+      const prevM = getPrevMonthName(state.activeMonth);
+      const prevList = prevM ? state.monthCache[prevM] : null;
+      if (Array.isArray(prevList) && prevList.length > 0) {
+        const prevExp = prevList.reduce((acc, t) => acc + (t.type === "Expense" ? t.amount : 0), 0);
+        if (prevExp > 0) {
+          const diffPct = Math.round(((totalExpense - prevExp) / prevExp) * 100);
+          if (diffPct > 0) compareEl.textContent = `গত মাসের তুলনায় খরচ ${diffPct.toLocaleString("bn-BD")}% বেশি`;
+          else if (diffPct < 0) compareEl.textContent = `গত মাসের তুলনায় খরচ ${Math.abs(diffPct).toLocaleString("bn-BD")}% কম ✓`;
+          else compareEl.textContent = `গত মাসের সমান খরচ হয়েছে`;
+        } else {
+          compareEl.textContent = "";
+        }
+      } else {
+        compareEl.textContent = state.transactions.length > 0
+          ? `মোট ${state.transactions.length.toLocaleString("bn-BD")}টি লেনদেন`
+          : "";
+      }
+
+      const totalFlow = totalIncome + totalExpense;
+      if (totalFlow > 0) {
+        const incPct = Math.round((totalIncome / totalFlow) * 100);
+        const expPct = 100 - incPct;
+        document.getElementById("incomeBar").style.width = incPct + "%";
+        document.getElementById("expenseBar").style.width = expPct + "%";
+        document.getElementById("ratioText").textContent = `${expPct.toLocaleString("bn-BD")}% ব্যয় • ${incPct.toLocaleString("bn-BD")}% আয়`;
+      } else {
+        document.getElementById("incomeBar").style.width = "50%";
+        document.getElementById("expenseBar").style.width = "50%";
+        document.getElementById("ratioText").textContent = "০% ব্যয়";
+      }
+
+      renderRoundChart();
+      renderHomeTxList();
+      renderFilteredTxList();
     }
 
     function escapeHtml(str) {
@@ -4229,12 +4244,15 @@
         .replace(/"/g, "&quot;");
     }
 
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
     // ==========================================
     // MODALS (ADD MONTH & UPDATE)
     // ==========================================
     function openMonthModal() {
-      const today = getTodayISO().slice(0, 7);
-      document.getElementById("newMonthPicker").value = today;
+      document.getElementById("newMonthPicker").value = getTodayISO().slice(0, 7);
       document.getElementById("monthModal").classList.add("open");
     }
 
@@ -4244,19 +4262,20 @@
 
     async function createNewMonthTab() {
       const val = document.getElementById("newMonthPicker").value;
-      if (!val) {
-        showToast("⚠️ মাস ও বছর সিলেক্ট করুন।");
-        return;
-      }
+      if (!val) { showToast("⚠️ মাস ও বছর সিলেক্ট করুন।"); return; }
       const monthTitle = formatMonthName(val + "-01");
       closeMonthModal();
       try {
         await ensureMonthSheetExists(monthTitle);
         state.activeMonth = monthTitle;
         state.selectedChartIdx = null;
+        if (!state.monthCache[monthTitle]) state.monthCache[monthTitle] = [];
+        state.transactions = state.monthCache[monthTitle];
+        persistCache();
         renderMonthTabs();
         renderLoansSection();
-        await loadActiveMonthTransactions();
+        renderDashboard();
+        if (state.mode === "google") await fetchSingleMonthBackground(monthTitle);
         showToast("✅ নতুন Sub-Sheet তৈরি হয়েছে: " + monthTitle);
       } catch (err) {
         showToast("❌ তৈরি করতে সমস্যা হয়েছে: " + err.message);
@@ -4279,9 +4298,7 @@
     }
 
     function checkRemoteUpdate(manual) {
-      if (manual) {
-        showToast("✅ আপনি সর্বশেষ ভার্সন (v" + APP_VERSION + ") ব্যবহার করছেন!");
-      }
+      if (manual) showToast("✅ আপনি সর্বশেষ ভার্সন (v" + APP_VERSION + ") ব্যবহার করছেন!");
     }
 
     function upgradeFromFile(event) {
