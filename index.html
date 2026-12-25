@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
 :root {
   --bg: #090d16; --surface: #111827; --surface-elevated: #172033;
@@ -24,26 +23,27 @@
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body { font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.5; padding-bottom: 94px; overflow-x: hidden; }
 
-/* LOGIN */
+/* LOGIN / SETUP */
 .login-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; background: radial-gradient(circle at 85% 10%, rgba(20, 184, 166, 0.2) 0%, transparent 45%), radial-gradient(circle at 15% 90%, rgba(14, 165, 233, 0.12) 0%, transparent 45%), var(--bg); }
-.login-card { width: 100%; max-width: 420px; background: #111827; border: 1px solid var(--border-strong); border-radius: 26px; padding: 28px 22px; box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.65); }
+.login-card { width: 100%; max-width: 410px; background: #111827; border: 1px solid var(--border-strong); border-radius: 26px; padding: 28px 22px; box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.65); }
 .top-badge-row { display: flex; justify-content: flex-end; margin-bottom: 10px; }
 .version-pill { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); color: var(--text-secondary); font-size: 11.5px; padding: 4px 11px; border-radius: 999px; }
 .app-logo { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 20px; background: linear-gradient(135deg, #14b8a6, #0d9488); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 26px rgba(20, 184, 166, 0.3); }
 .login-title { text-align: center; font-size: 26px; font-weight: 700; margin-bottom: 4px; }
 .login-title span { font-size: 15px; font-weight: 500; color: var(--text-muted); }
-.login-sub { text-align: center; color: var(--text-secondary); font-size: 13.5px; margin-bottom: 18px; }
+.login-sub { text-align: center; color: var(--text-secondary); font-size: 13.5px; margin-bottom: 20px; }
 .auth-field { margin-bottom: 12px; }
 .auth-field label { display: block; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 5px; font-weight: 500; }
-.input-field { width: 100%; background: #0b101b; border: 1px solid var(--border-strong); color: var(--text); padding: 11px 14px; border-radius: var(--radius-sm); font-size: 14px; font-family: inherit; outline: none; transition: border-color 0.15s; }
+.input-field { width: 100%; background: #0b101b; border: 1px solid var(--border-strong); color: var(--text); padding: 11px 14px; border-radius: var(--radius-sm); font-size: 14.5px; font-family: inherit; outline: none; transition: border-color 0.15s; }
 .input-field:focus { border-color: var(--primary); }
-.btn-google { width: 100%; background: #f8fafc; color: #0f172a; border: none; border-radius: 15px; padding: 13px 18px; font-family: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
-.btn-google:disabled { opacity: 0.6; cursor: not-allowed; }
-.auth-error { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--expense-soft); border: 1px solid rgba(251, 113, 133, 0.35); color: #fecdd3; font-size: 12.5px; display: none; line-height: 1.45; }
-.help-details { margin-top: 16px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: 12px; color: var(--text-secondary); }
-.help-details summary { cursor: pointer; font-weight: 600; color: #5eead4; }
-.help-details ul { margin: 8px 0 0 18px; line-height: 1.55; }
-.origin-box { margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: #0b101b; border: 1px solid var(--border); font-family: monospace; font-size: 11px; color: #fbbf24; word-break: break-all; }
+.pwd-wrap { position: relative; }
+.pwd-wrap input { padding-right: 44px; }
+.pwd-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; padding: 4px 6px; }
+.btn-primary { width: 100%; background: linear-gradient(135deg, #14b8a6, #0f766e); color: #fff; border: none; border-radius: 15px; padding: 13px 18px; font-family: inherit; font-size: 15.5px; font-weight: 600; cursor: pointer; margin-top: 6px; box-shadow: 0 8px 20px rgba(20, 184, 166, 0.28); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.auth-error { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--expense-soft); border: 1px solid rgba(251, 113, 133, 0.35); color: #fecdd3; font-size: 12.5px; display: none; }
+.auth-loading { text-align: center; padding: 24px 0; color: var(--text-secondary); font-size: 14px; }
+.helper-note { font-size: 11.5px; color: var(--text-muted); margin-top: 10px; text-align: center; }
 
 /* APP SHELL */
 .app-container { max-width: 640px; margin: 0 auto; display: none; }
@@ -205,8 +205,6 @@ body { font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-ser
 .mini-cat-btn { background: var(--primary-soft); border: 1px solid rgba(20, 184, 166, 0.35); color: #5eead4; font-family: inherit; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
 .btn-submit { width: 100%; margin-top: 8px; background: linear-gradient(135deg, #14b8a6, #0f766e); color: #fff; border: none; border-radius: 14px; padding: 13px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
 .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
-.btn-secondary { width: 100%; margin-top: 10px; background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border-strong); border-radius: 14px; padding: 11px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
-.btn-secondary:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn-danger { width: 100%; margin-top: 10px; background: var(--expense-soft); color: #fda4af; border: 1px solid rgba(251, 113, 133, 0.35); border-radius: 14px; padding: 11px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .modal-backdrop { position: fixed; inset: 0; background: rgba(3, 6, 12, 0.85); display: none; align-items: flex-end; justify-content: center; z-index: 95; }
 .modal-backdrop.open { display: flex; }
@@ -241,11 +239,11 @@ body { font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-ser
 </head>
 <body>
 
-<!-- GOOGLE OAUTH LOGIN SCREEN -->
+<!-- AUTH SCREEN (SETUP / LOGIN) -->
 <div id="loginScreen" class="login-wrapper">
   <div class="login-card">
     <div class="top-badge-row">
-      <span class="version-pill">v5.0 • GitHub + Google Sheet (Zero Code)</span>
+      <span class="version-pill">v5.0 • সুরক্ষিত লগইন</span>
     </div>
     <div class="app-logo">
       <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -255,38 +253,60 @@ body { font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-ser
       </svg>
     </div>
     <h1 class="login-title">হিসাব খাতা <span>(Hisab Khata)</span></h1>
-    <p class="login-sub">সরাসরি আপনার Google Sheet-এর সাথে সংযুক্ত (আয় ও খরচ আলাদা সেকশন ও অটো-টোটালসহ)। Sheet-এ কোনো Apps Script কোড লাগবে না।</p>
 
-    <div class="auth-field">
-      <label>Google OAuth Client ID (Web Application)</label>
-      <input type="text" id="clientIdInput" class="input-field" placeholder="xxxxxxxx.apps.googleusercontent.com" />
+    <div id="authLoadingBox" class="auth-loading">⏳ যাচাই করা হচ্ছে...</div>
+
+    <!-- FIRST-TIME ADMIN SETUP -->
+    <div id="setupFormBox" style="display:none;">
+      <p class="login-sub">প্রথমবার চালু করার জন্য আপনার অ্যাডমিন ইউজারনেম ও পাসওয়ার্ড তৈরি করুন।</p>
+      <form onsubmit="handleSetupSubmit(event)">
+        <div class="auth-field">
+          <label>আপনার নাম (ঐচ্ছিক)</label>
+          <input type="text" id="setupDisplayName" class="input-field" placeholder="যেমন: অ্যাডমিন" />
+        </div>
+        <div class="auth-field">
+          <label>ইউজারনেম (কমপক্ষে ৩ অক্ষর)</label>
+          <input type="text" id="setupUsername" class="input-field" placeholder="যেমন: admin" autocomplete="username" required />
+        </div>
+        <div class="auth-field">
+          <label>পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)</label>
+          <div class="pwd-wrap">
+            <input type="password" id="setupPassword" class="input-field" placeholder="পাসওয়ার্ড লিখুন" autocomplete="new-password" required />
+            <button type="button" class="pwd-toggle" onclick="togglePwd('setupPassword')">👁️</button>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label>পাসওয়ার্ড নিশ্চিত করুন</label>
+          <div class="pwd-wrap">
+            <input type="password" id="setupConfirmPassword" class="input-field" placeholder="আবার লিখুন" autocomplete="new-password" required />
+            <button type="button" class="pwd-toggle" onclick="togglePwd('setupConfirmPassword')">👁️</button>
+          </div>
+        </div>
+        <button type="submit" id="setupBtn" class="btn-primary">✅ অ্যাকাউন্ট তৈরি করে প্রবেশ করুন</button>
+      </form>
+      <div id="setupErrorBox" class="auth-error"></div>
+      <p class="helper-note">এই তথ্য নিরাপদে আপনার Google Apps Script-এ সংরক্ষিত থাকবে।</p>
     </div>
-    <div class="auth-field">
-      <label>Google Sheet লিংক বা ID (ঐচ্ছিক — পুরোনো শিট থাকলে দিন)</label>
-      <input type="text" id="sheetIdInput" class="input-field" placeholder="ফাঁকা রাখলে নিজে থেকে খুঁজবে বা নতুন বানাবে" />
+
+    <!-- LOGIN FORM -->
+    <div id="loginFormBox" style="display:none;">
+      <p class="login-sub">আপনার হিসাব খাতায় প্রবেশ করতে ইউজারনেম ও পাসওয়ার্ড দিন।</p>
+      <form onsubmit="handleLoginSubmit(event)">
+        <div class="auth-field">
+          <label>ইউজারনেম</label>
+          <input type="text" id="authUsername" class="input-field" placeholder="ইউজারনেম লিখুন" autocomplete="username" required />
+        </div>
+        <div class="auth-field">
+          <label>পাসওয়ার্ড</label>
+          <div class="pwd-wrap">
+            <input type="password" id="authPassword" class="input-field" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password" required />
+            <button type="button" class="pwd-toggle" onclick="togglePwd('authPassword')">👁️</button>
+          </div>
+        </div>
+        <button type="submit" id="loginBtn" class="btn-primary">🔐 লগইন করুন</button>
+      </form>
+      <div id="loginErrorBox" class="auth-error"></div>
     </div>
-
-    <button type="button" id="googleLoginBtn" class="btn-google" onclick="startGoogleLogin()">
-      <svg width="20" height="20" viewBox="0 0 48 48">
-        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-      </svg>
-      <span>Google দিয়ে লগইন করুন</span>
-    </button>
-
-    <div id="loginErrorBox" class="auth-error"></div>
-
-    <details class="help-details">
-      <summary>প্রথমবার সেটআপ নির্দেশিকা (ক্লিক করুন)</summary>
-      <ul>
-        <li>Google Cloud Console-এ আপনার প্রোজেক্টে <b>Google Sheets API</b> চালু রাখুন। (পুরোনো শিট অটো-খুঁজতে চাইলে <b>Google Drive API</b>-ও চালু করতে পারেন, নইলে শুধু শিটের লিংক পেস্ট করলেই হবে।)</li>
-        <li>OAuth Client ID-এর <b>Authorized JavaScript origins</b>-এ আপনার GitHub Pages লিংকটি যোগ করা থাকতে হবে:
-          <div class="origin-box" id="currentOriginText"></div>
-        </li>
-      </ul>
-    </details>
   </div>
 </div>
 
@@ -309,7 +329,7 @@ body { font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-ser
       <div class="header-actions">
         <a id="openSheetLink" href="#" target="_blank" class="icon-pill-btn sheet-link" style="display:none;">📊 Sheet</a>
         <button class="icon-pill-btn" onclick="syncNow()" id="syncBtn"><span class="spin-icon">🔄</span> সিঙ্ক</button>
-        <button class="icon-pill-btn" onclick="openSettingsModal()" title="সেটিংস">⚙️</button>
+        <button class="icon-pill-btn" onclick="openAccountModal()" title="অ্যাকাউন্ট">⚙️</button>
       </div>
     </div>
     <div class="month-bar" id="monthTabsBar"></div>
@@ -537,7 +557,7 @@ body { font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-ser
       </div>
       <label class="checkbox-row" id="loanSyncTxCheckboxRow">
         <input type="checkbox" id="loanAddInitialTxCheck" />
-        <span id="loanInitialTxLabel">মূল টাকা এই মাসের আয়/ব্যয় শিটেও যোগ করুন</span>
+        <span id="loanInitialTxLabel">মূল টাকা এই মাসের আয়/ব্যয় শিটেও যোগ করুন</span>
       </label>
       <button type="submit" class="btn-submit" id="saveLoanBtn">✅ লোন সেভ করুন</button>
     </form>
@@ -609,22 +629,21 @@ body { font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-ser
   </div>
 </div>
 
-<!-- SETTINGS MODAL -->
-<div id="settingsModal" class="modal-backdrop">
+<!-- ACCOUNT MODAL (PASSWORD & LOGOUT) -->
+<div id="accountModal" class="modal-backdrop">
   <div class="modal-box">
     <div class="modal-header">
-      <h3 style="font-size:17px;">⚙️ সেটিংস ও সংযোগ</h3>
-      <button class="close-modal" onclick="closeSettingsModal()">✕</button>
+      <h3 style="font-size:17px;">⚙️ অ্যাকাউন্ট সেটিংস</h3>
+      <button class="close-modal" onclick="closeAccountModal()">✕</button>
     </div>
-    <div class="auth-field">
-      <label>সংযুক্ত Google Sheet লিংক বা ID</label>
-      <input type="text" id="settingsSheetInput" class="input-field" placeholder="Google Sheet URL বা ID" />
-    </div>
-    <button type="button" class="btn-submit" onclick="applyNewSheetConnection()">🔗 এই Sheet সংযুক্ত করুন</button>
-    <button type="button" class="btn-secondary" id="reorgAllBtn" onclick="reorganizeAllMonthSheets()">✨ সব পুরোনো মাসের শিট নতুন ডিজাইনে সাজান</button>
-    <p style="font-size:11.5px; color:var(--text-muted); margin-top:8px;">
-      প্রতিটি মাসের শিটে <b>আয়</b> ও <b>খরচ</b> আলাদা নিচে-নিচে সেকশনে সাজানো থাকবে এবং নিচে <code>=SUM(...)</code> ও ব্যালেন্স সূত্র যুক্ত থাকবে।
-    </p>
+    <p style="font-size:13px; color:var(--text-secondary); margin-bottom:12px;">লগইন করা অ্যাকাউন্ট: <strong id="accountUserLabel" style="color:#5eead4;"></strong></p>
+    <form onsubmit="handleChangePassword(event)">
+      <div class="auth-field"><label>বর্তমান পাসওয়ার্ড</label><input type="password" id="oldPasswordInput" class="input-field" autocomplete="current-password" required /></div>
+      <div class="auth-field"><label>নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)</label><input type="password" id="newPasswordInput" class="input-field" autocomplete="new-password" required /></div>
+      <div class="auth-field"><label>নতুন পাসওয়ার্ড নিশ্চিত করুন</label><input type="password" id="confirmNewPasswordInput" class="input-field" autocomplete="new-password" required /></div>
+      <button type="submit" id="changePwdBtn" class="btn-submit">🔑 পাসওয়ার্ড পরিবর্তন করুন</button>
+    </form>
+    <div id="pwdErrorBox" class="auth-error"></div>
     <button type="button" class="btn-danger" onclick="logoutApp()">🚪 লগআউট করুন</button>
   </div>
 </div>
@@ -632,38 +651,18 @@ body { font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-ser
 <div id="toast" class="toast"></div>
 
 <script>
-const SHEET_HEADERS = ["ID", "Date", "Type", "Category", "Description", "Amount", "CreatedAt"];
-const INC_SECTION_TITLE = "📥 আয়ের হিসাব (Income)";
-const EXP_SECTION_TITLE = "📤 খরচের হিসাব (Expense)";
-const SUMMARY_TITLE = "📊 মাসের সারাংশ (Monthly Summary)";
-
-const LOAN_SHEET_NAME = "Loans_DenaPaona";
-const LOAN_HEADERS = ["LoanID", "Direction", "Title", "TotalAmount", "PaidAmount", "RemainingAmount", "MonthlyInstallment", "StartDate", "Note", "Status", "UpdatedAt"];
-const CAT_SHEET_NAME = "_Categories";
-
 const DEFAULT_EXPENSE_CATEGORIES = ["বাজার ও খাবার", "বাসা ভাড়া ও বিল", "যাতায়াত", "লোন কিস্তি / পরিশোধ", "চিকিৎসা ও ওষুধ", "মোবাইল ও ইন্টারনেট", "কেনাকাটা", "পরিবার ও অন্যান্য"];
 const DEFAULT_INCOME_CATEGORIES = ["বেতন (Salary)", "ব্যবসা ও বিক্রি", "ধার আদায় / লোন", "ফ্রিল্যান্সিং", "বোনাস / উপহার", "অন্যান্য আয়"];
 const DONUT_COLORS = ["#fb7185", "#14b8a6", "#fbbf24", "#38bdf8", "#c084fc", "#f97316", "#64748b"];
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const BN_MONTH_NAMES = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
-
-const CLIENT_ID_KEY = "hk_v5_oauth_client_id";
-const SHEET_ID_KEY = "hk_v5_sheet_id";
-const TOKEN_KEY = "hk_v5_oauth_token";
-const TOKEN_EXP_KEY = "hk_v5_oauth_exp";
-const OAUTH_SCOPES = "https://www.googleapis.com/auth/spreadsheets https://www.googleapis.com/auth/drive.file";
-
-let tokenClient = null;
-let initializedClientId = "";
-let writeQueue = Promise.resolve();
+const TOKEN_KEY = "hk_v5_session_token";
 
 let state = {
-  accessToken: "",
-  spreadsheetId: "",
-  spreadsheetTitle: "",
+  token: localStorage.getItem(TOKEN_KEY) || "",
+  user: null,
+  todayISO: "",
   spreadsheetUrl: "",
-  timeZone: "Asia/Dhaka",
-  sheetMeta: {}, // { [title]: { sheetId, rowCount, columnCount, hidden } }
   sheets: [],
   monthCache: {},
   activeMonth: "",
@@ -683,134 +682,143 @@ let state = {
   transactions: []
 };
 
-function queueWrite(task) {
-  const next = writeQueue.then(task, task);
-  writeQueue = next.catch(() => {});
-  return next;
-}
-
-window.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("currentOriginText").textContent = window.location.origin;
-  document.getElementById("txDate").addEventListener("change", updateTargetSheetHint);
-
-  const savedClient = localStorage.getItem(CLIENT_ID_KEY) || "";
-  const savedSheet = localStorage.getItem(SHEET_ID_KEY) || "";
-  if (savedClient) document.getElementById("clientIdInput").value = savedClient;
-  if (savedSheet) document.getElementById("sheetIdInput").value = savedSheet;
-
-  const savedTok = sessionStorage.getItem(TOKEN_KEY) || "";
-  const savedExp = parseInt(sessionStorage.getItem(TOKEN_EXP_KEY) || "0", 10);
-  if (savedTok && savedExp > Date.now() + 60000) {
-    state.accessToken = savedTok;
-    state.spreadsheetId = savedSheet;
-    openMainApp();
-    bootstrapFromGoogle().catch(err => handleApiError(err, "সংযোগ সমস্যা: "));
-  }
-});
-
-// ==========================================
-// GOOGLE OAUTH (GIS)
-// ==========================================
-function showLoginError(msg) {
-  const el = document.getElementById("loginErrorBox");
-  el.textContent = msg;
-  el.style.display = msg ? "block" : "none";
-}
-
-function setLoginBtnLoading(loading) {
-  const btn = document.getElementById("googleLoginBtn");
-  btn.disabled = loading;
-  btn.querySelector("span").textContent = loading ? "লগইন হচ্ছে..." : "Google দিয়ে লগইন করুন";
-}
-
-function extractSheetId(input) {
-  const s = String(input || "").trim();
-  if (!s) return "";
-  const m = s.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-  if (m && m[1]) return m[1];
-  if (/^[a-zA-Z0-9-_]{20,}$/.test(s)) return s;
-  return null;
-}
-
-function startGoogleLogin() {
-  showLoginError("");
-  const clientId = document.getElementById("clientIdInput").value.trim();
-  const rawSheet = document.getElementById("sheetIdInput").value.trim();
-
-  if (!clientId || !clientId.includes(".apps.googleusercontent.com")) {
-    showLoginError("সঠিক Google OAuth Client ID দিন (শেষে .apps.googleusercontent.com থাকবে)।");
-    return;
-  }
-
-  let parsedSheetId = "";
-  if (rawSheet) {
-    parsedSheetId = extractSheetId(rawSheet);
-    if (!parsedSheetId) {
-      showLoginError("সঠিক Google Sheet লিংক অথবা Spreadsheet ID দিন (অথবা ঘরটি ফাঁকা রাখুন)।");
+function callServer(fnName, ...args) {
+  return new Promise((resolve, reject) => {
+    if (typeof google === "undefined" || !google.script || !google.script.run) {
+      reject(new Error("Apps Script পরিবেশ পাওয়া যায়নি।"));
       return;
     }
-  }
+    google.script.run
+      .withSuccessHandler(resolve)
+      .withFailureHandler(err => reject(new Error(err && err.message ? err.message : String(err || "সার্ভার সমস্যা"))))
+      [fnName](...args);
+  });
+}
 
-  if (!window.google || !google.accounts || !google.accounts.oauth2) {
-    showLoginError("Google Login স্ক্রিপ্ট এখনো লোড হয়নি। ২ সেকেন্ড পর আবার চেষ্টা করুন।");
+function handleServerError(err, customMsg) {
+  const msg = String(err && err.message ? err.message : err);
+  if (msg.indexOf("UNAUTHORIZED") !== -1) {
+    forceToLogin("সেশনের মেয়াদ শেষ হয়েছে। অনুগ্রহ করে আবার লগইন করুন।");
     return;
   }
+  showToast((customMsg || "❌ সমস্যা হয়েছে: ") + msg);
+}
 
-  localStorage.setItem(CLIENT_ID_KEY, clientId);
-  if (parsedSheetId) localStorage.setItem(SHEET_ID_KEY, parsedSheetId);
-  else localStorage.removeItem(SHEET_ID_KEY);
-  state.spreadsheetId = parsedSheetId;
+window.addEventListener("DOMContentLoaded", async () => {
+  document.getElementById("txDate").addEventListener("change", updateTargetSheetHint);
+  await initAuthFlow();
+});
 
-  if (!tokenClient || initializedClientId !== clientId) {
-    initializedClientId = clientId;
-    tokenClient = google.accounts.oauth2.initTokenClient({
-      client_id: clientId,
-      scope: OAUTH_SCOPES,
-      callback: (resp) => {
-        setLoginBtnLoading(false);
-        if (resp.error) {
-          showLoginError("Google লগইন ব্যর্থ: " + (resp.error_description || resp.error));
-          return;
-        }
-        state.accessToken = resp.access_token;
-        const expiresMs = Date.now() + ((Number(resp.expires_in) || 3500) * 1000);
-        sessionStorage.setItem(TOKEN_KEY, state.accessToken);
-        sessionStorage.setItem(TOKEN_EXP_KEY, String(expiresMs));
-        openMainApp();
-        bootstrapFromGoogle().catch(err => handleApiError(err, "তথ্য লোড ব্যর্থ: "));
-      },
-      error_callback: (err) => {
-        setLoginBtnLoading(false);
-        showLoginError("লগইন পপআপ বন্ধ হয়েছে বা অনুমতি পাওয়া যায়নি।");
-      }
-    });
+async function initAuthFlow() {
+  showAuthView("loading");
+  try {
+    const res = await callServer("checkAuthStatus", state.token);
+    if (res.needsSetup) {
+      showAuthView("setup");
+    } else if (res.authenticated && res.user) {
+      state.user = res.user;
+      openMainApp();
+      setSyncStatus("syncing", "তথ্য লোড হচ্ছে...");
+      const boot = await callServer("apiBootstrap", state.token, state.activeMonth || null);
+      applyBootstrap(boot);
+    } else {
+      localStorage.removeItem(TOKEN_KEY);
+      state.token = "";
+      showAuthView("login");
+    }
+  } catch (err) {
+    showAuthView("login");
+    showAuthErr("loginErrorBox", "সংযোগ সমস্যা: " + err.message);
   }
+}
 
-  setLoginBtnLoading(true);
-  tokenClient.requestAccessToken({ prompt: "select_account" });
+function showAuthView(kind) {
+  document.getElementById("mainApp").style.display = "none";
+  document.getElementById("loginScreen").style.display = "flex";
+  document.getElementById("authLoadingBox").style.display = kind === "loading" ? "block" : "none";
+  document.getElementById("setupFormBox").style.display = kind === "setup" ? "block" : "none";
+  document.getElementById("loginFormBox").style.display = kind === "login" ? "block" : "none";
 }
 
 function forceToLogin(msg) {
-  state.accessToken = "";
-  sessionStorage.removeItem(TOKEN_KEY);
-  sessionStorage.removeItem(TOKEN_EXP_KEY);
-  document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
-  document.getElementById("mainApp").style.display = "none";
-  document.getElementById("loginScreen").style.display = "flex";
-  setLoginBtnLoading(false);
-  if (msg) showLoginError(msg);
-}
-
-function logoutApp() {
-  const oldTok = state.accessToken;
+  localStorage.removeItem(TOKEN_KEY);
+  state.token = "";
+  state.user = null;
   state.monthCache = {};
   state.transactions = [];
   state.loans = [];
-  state.sheets = [];
-  forceToLogin("");
-  showToast("✅ লগআউট সম্পন্ন হয়েছে");
-  if (oldTok && window.google && google.accounts && google.accounts.oauth2) {
-    try { google.accounts.oauth2.revoke(oldTok, () => {}); } catch (e) {}
+  document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+  showAuthView("login");
+  if (msg) showAuthErr("loginErrorBox", msg);
+}
+
+function showAuthErr(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+function clearAuthErr(id) {
+  const el = document.getElementById(id);
+  el.textContent = "";
+  el.style.display = "none";
+}
+
+function togglePwd(id) {
+  const el = document.getElementById(id);
+  el.type = el.type === "password" ? "text" : "password";
+}
+
+async function handleSetupSubmit(e) {
+  e.preventDefault();
+  clearAuthErr("setupErrorBox");
+  const displayName = document.getElementById("setupDisplayName").value.trim();
+  const username = document.getElementById("setupUsername").value.trim();
+  const password = document.getElementById("setupPassword").value;
+  const confirmPwd = document.getElementById("setupConfirmPassword").value;
+  if (password !== confirmPwd) {
+    showAuthErr("setupErrorBox", "দুটি পাসওয়ার্ড মেলেনি!");
+    return;
+  }
+  const btn = document.getElementById("setupBtn");
+  btn.disabled = true; btn.textContent = "⏳ তৈরি হচ্ছে...";
+  try {
+    const res = await callServer("setupAdminAccount", username, password, displayName);
+    if (!res.ok) { showAuthErr("setupErrorBox", res.error || "অ্যাকাউন্ট তৈরি ব্যর্থ হয়েছে।"); return; }
+    state.token = res.token;
+    state.user = res.user;
+    localStorage.setItem(TOKEN_KEY, state.token);
+    openMainApp();
+    applyBootstrap(res.bootstrap);
+    showToast("✅ অ্যাডমিন অ্যাকাউন্ট তৈরি হয়েছে!");
+  } catch (err) {
+    showAuthErr("setupErrorBox", err.message);
+  } finally {
+    btn.disabled = false; btn.textContent = "✅ অ্যাকাউন্ট তৈরি করে প্রবেশ করুন";
+  }
+}
+
+async function handleLoginSubmit(e) {
+  e.preventDefault();
+  clearAuthErr("loginErrorBox");
+  const username = document.getElementById("authUsername").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const btn = document.getElementById("loginBtn");
+  btn.disabled = true; btn.textContent = "⏳ যাচাই হচ্ছে...";
+  try {
+    const res = await callServer("loginWithPassword", username, password);
+    if (!res.ok) { showAuthErr("loginErrorBox", res.error || "লগইন ব্যর্থ হয়েছে।"); return; }
+    state.token = res.token;
+    state.user = res.user;
+    localStorage.setItem(TOKEN_KEY, state.token);
+    document.getElementById("authPassword").value = "";
+    openMainApp();
+    applyBootstrap(res.bootstrap);
+    showToast("✅ স্বাগতম, " + (state.user.displayName || state.user.username) + "!");
+  } catch (err) {
+    showAuthErr("loginErrorBox", err.message);
+  } finally {
+    btn.disabled = false; btn.textContent = "🔐 লগইন করুন";
   }
 }
 
@@ -819,799 +827,33 @@ function openMainApp() {
   document.getElementById("mainApp").style.display = "block";
 }
 
-// ==========================================
-// GOOGLE SHEETS & DRIVE REST API HELPERS
-// ==========================================
-async function googleFetch(url, options = {}) {
-  const headers = Object.assign(
-    { Authorization: "Bearer " + state.accessToken },
-    options.body ? { "Content-Type": "application/json" } : {},
-    options.headers || {}
-  );
-  const res = await fetch(url, Object.assign({}, options, { headers }));
-  if (res.status === 401) {
-    const err = new Error("UNAUTHORIZED");
-    err.status = 401;
-    throw err;
-  }
-  const text = await res.text();
-  let json = {};
-  try { json = text ? JSON.parse(text) : {}; } catch (e) {}
-  if (!res.ok) {
-    const apiMsg = (json.error && json.error.message) ? json.error.message : ("HTTP " + res.status);
-    const err = new Error(apiMsg);
-    err.status = res.status;
-    throw err;
-  }
-  return json;
-}
+function applyBootstrap(boot) {
+  if (!boot) return;
+  state.todayISO = boot.todayISO || getTodayISO();
+  state.spreadsheetUrl = boot.spreadsheetUrl || "";
+  state.sheets = Array.isArray(boot.sheets) ? boot.sheets : [];
+  state.activeMonth = boot.activeMonth || state.sheets[0] || formatMonthName(state.todayISO);
+  state.monthCache = boot.monthCache || {};
+  state.transactions = Array.isArray(state.monthCache[state.activeMonth]) ? state.monthCache[state.activeMonth] : [];
+  state.loans = Array.isArray(boot.loans) ? boot.loans : [];
+  if (Array.isArray(boot.expenseCategories) && boot.expenseCategories.length > 0) state.expenseCategories = boot.expenseCategories;
+  if (Array.isArray(boot.incomeCategories) && boot.incomeCategories.length > 0) state.incomeCategories = boot.incomeCategories;
 
-function handleApiError(err, prefix) {
-  const msg = String(err && err.message ? err.message : err);
-  if (err && err.status === 401 || msg.includes("UNAUTHORIZED")) {
-    forceToLogin("লগইনের মেয়াদ শেষ হয়েছে। আবার Google দিয়ে লগইন করুন।");
-    return;
-  }
-  setSyncStatus("error");
-  if (document.getElementById("mainApp").style.display === "block") {
-    showToast((prefix || "❌ সমস্যা: ") + msg);
-  } else {
-    showLoginError((prefix || "") + msg);
-  }
-}
-
-function quoteSheet(title) {
-  return "'" + String(title).replace(/'/g, "''") + "'";
-}
-
-function a1Range(title, cells) {
-  return quoteSheet(title) + "!" + cells;
-}
-
-function hexToRgb(hex) {
-  const h = hex.replace("#", "");
-  return {
-    red: parseInt(h.substring(0, 2), 16) / 255,
-    green: parseInt(h.substring(2, 4), 16) / 255,
-    blue: parseInt(h.substring(4, 6), 16) / 255
-  };
-}
-
-function storeSpreadsheetMeta(meta) {
-  state.spreadsheetId = meta.spreadsheetId || state.spreadsheetId;
-  state.spreadsheetTitle = (meta.properties && meta.properties.title) || "হিসাব খাতা";
-  state.timeZone = (meta.properties && meta.properties.timeZone) || "Asia/Dhaka";
-  state.spreadsheetUrl = `https://docs.google.com/spreadsheets/d/${state.spreadsheetId}/edit`;
-  state.sheetMeta = {};
-  (meta.sheets || []).forEach(s => {
-    const p = s.properties || {};
-    const g = p.gridProperties || {};
-    state.sheetMeta[p.title] = {
-      sheetId: p.sheetId,
-      rowCount: g.rowCount || 1000,
-      columnCount: g.columnCount || 26,
-      hidden: Boolean(p.hidden)
-    };
-  });
-  state.sheets = Object.keys(state.sheetMeta).filter(n => !n.startsWith("_") && n !== LOAN_SHEET_NAME);
-}
-
-async function fetchSpreadsheetMeta(id) {
-  const url = `https://sheets.googleapis.com/v4/spreadsheets/${id}?fields=spreadsheetId,properties(title,timeZone),sheets(properties(sheetId,title,hidden,gridProperties(rowCount,columnCount)))`;
-  const meta = await googleFetch(url);
-  storeSpreadsheetMeta(meta);
-  return meta;
-}
-
-async function resolveSpreadsheetId() {
-  if (state.spreadsheetId) {
-    try {
-      await fetchSpreadsheetMeta(state.spreadsheetId);
-      return state.spreadsheetId;
-    } catch (err) {
-      if (err.status === 401) throw err;
-      throw new Error("প্রদত্ত Google Sheet খুলতে পারেনি। Sheet ID বা অনুমতি যাচাই করুন। (" + err.message + ")");
-    }
-  }
-
-  // Try locating existing spreadsheet via Drive API (if enabled)
-  try {
-    const q = encodeURIComponent("mimeType='application/vnd.google-apps.spreadsheet' and trashed=false and (name contains 'হিসাব খাতা' or name contains 'Hisab Khata')");
-    const driveRes = await googleFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)&orderBy=modifiedTime%20desc&pageSize=5`);
-    if (driveRes.files && driveRes.files.length > 0) {
-      const foundId = driveRes.files[0].id;
-      localStorage.setItem(SHEET_ID_KEY, foundId);
-      state.spreadsheetId = foundId;
-      await fetchSpreadsheetMeta(foundId);
-      return foundId;
-    }
-  } catch (err) {
-    if (err.status === 401) throw err;
-    // Drive API disabled or unavailable — proceed to creating a new spreadsheet via Sheets API
-  }
-
-  // Create a brand new spreadsheet directly via Sheets API (no Apps Script needed)
-  const curMonth = formatMonthName(getTodayISO());
-  const createRes = await googleFetch("https://sheets.googleapis.com/v4/spreadsheets", {
-    method: "POST",
-    body: JSON.stringify({
-      properties: { title: "হিসাব খাতা (Hisab Khata)", timeZone: "Asia/Dhaka" },
-      sheets: [
-        { properties: { title: curMonth, gridProperties: { rowCount: 120, columnCount: 7, frozenRowCount: 1 } } }
-      ]
-    })
-  });
-  localStorage.setItem(SHEET_ID_KEY, createRes.spreadsheetId);
-  storeSpreadsheetMeta(createRes);
-  await rewriteMonthSheetLayout(curMonth, []);
-  return createRes.spreadsheetId;
-}
-
-async function ensureSheetExists(title, opts = {}) {
-  if (state.sheetMeta[title]) return state.sheetMeta[title];
-  const addProps = {
-    title,
-    hidden: Boolean(opts.hidden),
-    gridProperties: {
-      rowCount: opts.rowCount || 120,
-      columnCount: opts.columnCount || 7,
-      frozenRowCount: opts.frozenRowCount !== undefined ? opts.frozenRowCount : 1
-    }
-  };
-  const res = await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}:batchUpdate`, {
-    method: "POST",
-    body: JSON.stringify({ requests: [{ addSheet: { properties: addProps } }] })
-  });
-  const reply = res.replies && res.replies[0] && res.replies[0].addSheet && res.replies[0].addSheet.properties;
-  state.sheetMeta[title] = {
-    sheetId: reply ? reply.sheetId : 0,
-    rowCount: (reply && reply.gridProperties && reply.gridProperties.rowCount) || addProps.gridProperties.rowCount,
-    columnCount: (reply && reply.gridProperties && reply.gridProperties.columnCount) || addProps.gridProperties.columnCount,
-    hidden: Boolean(opts.hidden)
-  };
-  state.sheets = Object.keys(state.sheetMeta).filter(n => !n.startsWith("_") && n !== LOAN_SHEET_NAME);
-  return state.sheetMeta[title];
-}
-
-async function getSheetValues(title, rangeA1) {
-  if (!state.sheetMeta[title]) return [];
-  const encoded = encodeURIComponent(a1Range(title, rangeA1));
-  const res = await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}/values/${encoded}?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=FORMATTED_STRING`);
-  return Array.isArray(res.values) ? res.values : [];
-}
-
-// ==========================================
-// SEPARATED INCOME / EXPENSE SHEET WRITER
-// ==========================================
-function sanitizeCell(val) {
-  const s = String(val === undefined || val === null ? "" : val).trim();
-  if (!s) return "";
-  if (/^[=+\-@]/.test(s)) return "'" + s;
-  return s;
-}
-
-function isSheetLayoutCurrent(rows) {
-  if (!Array.isArray(rows) || rows.length < 2) return false;
-  let hasInc = false, hasExp = false, hasSum = false;
-  for (let i = 0; i < rows.length; i++) {
-    const c0 = String((rows[i] && rows[i][0]) || "").trim();
-    if (c0.startsWith("📥 আয়ের হিসাব")) hasInc = true;
-    else if (c0.startsWith("📤 খরচের হিসাব")) hasExp = true;
-    else if (c0.startsWith("📊 মাসের সারাংশ")) hasSum = true;
-  }
-  return hasInc && hasExp && hasSum;
-}
-
-function sortAsc(list) {
-  return list.slice().sort((a, b) => {
-    const da = String(a.date || ""), db = String(b.date || "");
-    if (da !== db) return da.localeCompare(db);
-    const ca = String(a.createdAt || ""), cb = String(b.createdAt || "");
-    if (ca !== cb) return ca.localeCompare(cb);
-    return String(a.id || "").localeCompare(String(b.id || ""));
-  });
-}
-
-function parseTransactionsFromRows(rows) {
-  if (!Array.isArray(rows) || rows.length < 2) return [];
-  const out = [];
-  for (let i = 0; i < rows.length; i++) {
-    const r = rows[i];
-    if (!Array.isArray(r) || r.length === 0) continue;
-    const c0 = String(r[0] || "").trim();
-    if (
-      c0.toLowerCase() === "id" ||
-      c0.startsWith("📥") ||
-      c0.startsWith("📤") ||
-      c0.startsWith("📊") ||
-      c0.startsWith("মোট ") ||
-      c0.startsWith("অবশিষ্ট ") ||
-      c0.startsWith("এই মাসে ")
-    ) continue;
-
-    let startCol = -1;
-    for (let c = 0; c < r.length; c++) {
-      if (String(r[c] || "").trim().startsWith("tx_")) { startCol = c; break; }
-    }
-    if (startCol === -1) {
-      for (let c = 0; c < r.length; c++) {
-        if (/^\d{4}-\d{2}-\d{2}$/.test(normalizeDateStr(r[c]))) {
-          if (c > 0) startCol = c - 1;
-          break;
-        }
-      }
-    }
-    if (startCol === -1) continue;
-
-    const amt = parseAmount(r[startCol + 5]);
-    if (amt <= 0) continue;
-    const descRaw = String(r[startCol + 4] || "").trim();
-    out.push({
-      id: String(r[startCol] || ("tx_" + Date.now() + "_" + i)).trim(),
-      date: normalizeDateStr(r[startCol + 1]) || getTodayISO(),
-      type: normalizeType(r[startCol + 2]),
-      category: String(r[startCol + 3] || "অন্যান্য").trim(),
-      desc: descRaw === "-" ? "" : descRaw,
-      amount: amt,
-      createdAt: String(r[startCol + 6] || "").trim()
-    });
-  }
-  out.sort((a, b) => {
-    const da = String(a.date || ""), db = String(b.date || "");
-    if (da !== db) return db.localeCompare(da);
-    const ca = String(a.createdAt || ""), cb = String(b.createdAt || "");
-    if (ca !== cb) return cb.localeCompare(ca);
-    return String(b.id || "").localeCompare(String(a.id || ""));
-  });
-  return out;
-}
-
-async function rewriteMonthSheetLayout(monthTitle, txs, prevRowCountHint = 60) {
-  const meta = await ensureSheetExists(monthTitle, { rowCount: 120, columnCount: 7, frozenRowCount: 1 });
-  const sheetId = meta.sheetId;
-
-  const list = Array.isArray(txs) ? txs : [];
-  const incomes = sortAsc(list.filter(t => normalizeType(t.type) === "Income"));
-  const expenses = sortAsc(list.filter(t => normalizeType(t.type) !== "Income"));
-
-  const values = [];
-  const rowMeta = [];
-
-  const pushRow = (arr, kind, alt = false) => {
-    const r0 = values.length; // 0-based index for batchUpdate
-    const r1 = r0 + 1;        // 1-based row number for A1 formulas
-    values.push(arr);
-    rowMeta.push({ r0, kind, alt });
-    return r1;
-  };
-
-  pushRow(SHEET_HEADERS, "header");
-
-  // --- INCOME SECTION ---
-  pushRow([INC_SECTION_TITLE, "", "", "", "", "", ""], "incHeader");
-  let incStart1 = -1, incEnd1 = -1;
-  if (incomes.length > 0) {
-    incStart1 = values.length + 1;
-    incomes.forEach((tx, idx) => {
-      pushRow([
-        String(tx.id),
-        "'" + String(tx.date || getTodayISO()),
-        "Income",
-        sanitizeCell(tx.category),
-        sanitizeCell(tx.desc),
-        parseAmount(tx.amount),
-        String(tx.createdAt || "")
-      ], "incData", idx % 2 === 1);
-    });
-    incEnd1 = values.length;
-  } else {
-    pushRow(["এই মাসে এখনো কোনো আয় যোগ হয়নি", "", "", "", "", "", ""], "empty");
-  }
-  const incTotal1 = pushRow([
-    "মোট আয় (Total Income)", "", "", "", "",
-    incomes.length > 0 ? `=SUM(F${incStart1}:F${incEnd1})` : 0,
-    ""
-  ], "incTotal");
-
-  pushRow(["", "", "", "", "", "", ""], "spacer");
-
-  // --- EXPENSE SECTION ---
-  pushRow([EXP_SECTION_TITLE, "", "", "", "", "", ""], "expHeader");
-  let expStart1 = -1, expEnd1 = -1;
-  if (expenses.length > 0) {
-    expStart1 = values.length + 1;
-    expenses.forEach((tx, idx) => {
-      pushRow([
-        String(tx.id),
-        "'" + String(tx.date || getTodayISO()),
-        "Expense",
-        sanitizeCell(tx.category),
-        sanitizeCell(tx.desc),
-        parseAmount(tx.amount),
-        String(tx.createdAt || "")
-      ], "expData", idx % 2 === 1);
-    });
-    expEnd1 = values.length;
-  } else {
-    pushRow(["এই মাসে এখনো কোনো খরচ যোগ হয়নি", "", "", "", "", "", ""], "empty");
-  }
-  const expTotal1 = pushRow([
-    "মোট খরচ (Total Expense)", "", "", "", "",
-    expenses.length > 0 ? `=SUM(F${expStart1}:F${expEnd1})` : 0,
-    ""
-  ], "expTotal");
-
-  pushRow(["", "", "", "", "", "", ""], "spacer");
-
-  // --- MONTHLY SUMMARY ---
-  pushRow([SUMMARY_TITLE, "", "", "", "", "", ""], "sumHeader");
-  const sumInc1 = pushRow(["মোট আয় (Total Income)", "", "", "", "", `=F${incTotal1}`, ""], "sumInc");
-  const sumExp1 = pushRow(["মোট খরচ (Total Expense)", "", "", "", "", `=F${expTotal1}`, ""], "sumExp");
-  pushRow(["অবশিষ্ট ব্যালেন্স / সঞ্চয় (Net Balance)", "", "", "", "", `=F${sumInc1}-F${sumExp1}`, ""], "sumNet");
-
-  // Step 1: Ensure grid size, unmerge old cells, and reset formatting
-  const neededRows = Math.max(values.length + 15, meta.rowCount);
-  const neededCols = Math.max(7, meta.columnCount);
-  const clearEndRow = Math.min(neededRows, Math.max(values.length + 15, prevRowCountHint + 15, 60));
-
-  const prepReqs = [
-    {
-      updateSheetProperties: {
-        properties: {
-          sheetId,
-          gridProperties: { rowCount: neededRows, columnCount: neededCols, frozenRowCount: 1 }
-        },
-        fields: "gridProperties.rowCount,gridProperties.columnCount,gridProperties.frozenRowCount"
-      }
-    },
-    {
-      unmergeCells: {
-        range: { sheetId, startRowIndex: 0, endRowIndex: clearEndRow, startColumnIndex: 0, endColumnIndex: 7 }
-      }
-    },
-    {
-      repeatCell: {
-        range: { sheetId, startRowIndex: 0, endRowIndex: clearEndRow, startColumnIndex: 0, endColumnIndex: 7 },
-        cell: { userEnteredFormat: {} },
-        fields: "userEnteredFormat"
-      }
-    }
-  ];
-  await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}:batchUpdate`, {
-    method: "POST",
-    body: JSON.stringify({ requests: prepReqs })
-  });
-  meta.rowCount = neededRows;
-  meta.columnCount = neededCols;
-
-  // Step 2: Clear values in A:G and write new values with formulas
-  await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}/values/${encodeURIComponent(a1Range(monthTitle, "A1:G"))}:clear`, {
-    method: "POST",
-    body: "{}"
-  });
-
-  const writeRange = a1Range(monthTitle, `A1:G${values.length}`);
-  await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}/values/${encodeURIComponent(writeRange)}?valueInputOption=USER_ENTERED`, {
-    method: "PUT",
-    body: JSON.stringify({ values })
-  });
-
-  // Step 3: Build styling requests
-  const fmtReqs = [];
-  const rowCell = (r0, c0, c1, fmt, fields) => {
-    fmtReqs.push({
-      repeatCell: {
-        range: { sheetId, startRowIndex: r0, endRowIndex: r0 + 1, startColumnIndex: c0, endColumnIndex: c1 },
-        cell: { userEnteredFormat: fmt },
-        fields: "userEnteredFormat(" + fields + ")"
-      }
-    });
-  };
-  const mergeRow = (r0, c0, c1) => {
-    fmtReqs.push({
-      mergeCells: {
-        range: { sheetId, startRowIndex: r0, endRowIndex: r0 + 1, startColumnIndex: c0, endColumnIndex: c1 },
-        mergeType: "MERGE_ALL"
-      }
-    });
-  };
-  const rowHeight = (r0, px) => {
-    fmtReqs.push({
-      updateDimensionProperties: {
-        range: { sheetId, dimension: "ROWS", startIndex: r0, endIndex: r0 + 1 },
-        properties: { pixelSize: px },
-        fields: "pixelSize"
-      }
-    });
-  };
-
-  // Base font + vertical align
-  fmtReqs.push({
-    repeatCell: {
-      range: { sheetId, startRowIndex: 0, endRowIndex: values.length, startColumnIndex: 0, endColumnIndex: 7 },
-      cell: { userEnteredFormat: { textFormat: { fontFamily: "Arial", fontSize: 10 }, verticalAlignment: "MIDDLE" } },
-      fields: "userEnteredFormat(textFormat.fontFamily,textFormat.fontSize,verticalAlignment)"
-    }
-  });
-
-  rowMeta.forEach(m => {
-    const r0 = m.r0;
-    if (m.kind === "header") {
-      rowCell(r0, 0, 7, {
-        backgroundColor: hexToRgb("#0f766e"),
-        textFormat: { foregroundColor: hexToRgb("#ffffff"), bold: true, fontSize: 11 },
-        horizontalAlignment: "CENTER"
-      }, "backgroundColor,textFormat,horizontalAlignment");
-      rowHeight(r0, 32);
-    } else if (m.kind === "incHeader") {
-      mergeRow(r0, 0, 7);
-      rowCell(r0, 0, 7, {
-        backgroundColor: hexToRgb("#d1fae5"),
-        textFormat: { foregroundColor: hexToRgb("#065f46"), bold: true, fontSize: 11 },
-        horizontalAlignment: "LEFT"
-      }, "backgroundColor,textFormat,horizontalAlignment");
-      rowHeight(r0, 28);
-    } else if (m.kind === "expHeader") {
-      mergeRow(r0, 0, 7);
-      rowCell(r0, 0, 7, {
-        backgroundColor: hexToRgb("#ffe4e6"),
-        textFormat: { foregroundColor: hexToRgb("#9f1239"), bold: true, fontSize: 11 },
-        horizontalAlignment: "LEFT"
-      }, "backgroundColor,textFormat,horizontalAlignment");
-      rowHeight(r0, 28);
-    } else if (m.kind === "sumHeader") {
-      mergeRow(r0, 0, 7);
-      rowCell(r0, 0, 7, {
-        backgroundColor: hexToRgb("#1e293b"),
-        textFormat: { foregroundColor: hexToRgb("#ffffff"), bold: true, fontSize: 11 },
-        horizontalAlignment: "LEFT"
-      }, "backgroundColor,textFormat,horizontalAlignment");
-      rowHeight(r0, 29);
-    } else if (m.kind === "incData" || m.kind === "expData") {
-      const isInc = m.kind === "incData";
-      const bg = m.alt ? (isInc ? "#f0fdf4" : "#fff1f2") : "#ffffff";
-      const fg = isInc ? "#047857" : "#be123c";
-      rowCell(r0, 0, 7, { backgroundColor: hexToRgb(bg) }, "backgroundColor");
-      rowCell(r0, 1, 2, { numberFormat: { type: "TEXT" }, horizontalAlignment: "CENTER" }, "numberFormat,horizontalAlignment");
-      rowCell(r0, 2, 3, { textFormat: { foregroundColor: hexToRgb(fg), bold: true }, horizontalAlignment: "CENTER" }, "textFormat,horizontalAlignment");
-      rowCell(r0, 5, 6, { numberFormat: { type: "NUMBER", pattern: "#,##0.00" }, textFormat: { foregroundColor: hexToRgb(fg), bold: true }, horizontalAlignment: "RIGHT" }, "numberFormat,textFormat,horizontalAlignment");
-      fmtReqs.push({
-        updateBorders: {
-          range: { sheetId, startRowIndex: r0, endRowIndex: r0 + 1, startColumnIndex: 0, endColumnIndex: 7 },
-          top: { style: "SOLID", color: hexToRgb("#e2e8f0") },
-          bottom: { style: "SOLID", color: hexToRgb("#e2e8f0") },
-          left: { style: "SOLID", color: hexToRgb("#e2e8f0") },
-          right: { style: "SOLID", color: hexToRgb("#e2e8f0") }
-        }
-      });
-      rowHeight(r0, 24);
-    } else if (m.kind === "empty") {
-      mergeRow(r0, 0, 7);
-      rowCell(r0, 0, 7, {
-        backgroundColor: hexToRgb("#f8fafc"),
-        textFormat: { foregroundColor: hexToRgb("#64748b"), italic: true },
-        horizontalAlignment: "CENTER"
-      }, "backgroundColor,textFormat,horizontalAlignment");
-      rowHeight(r0, 24);
-    } else if (m.kind === "incTotal" || m.kind === "expTotal") {
-      const isInc = m.kind === "incTotal";
-      mergeRow(r0, 0, 5);
-      rowCell(r0, 0, 7, {
-        backgroundColor: hexToRgb(isInc ? "#a7f3d0" : "#fecdd3"),
-        textFormat: { foregroundColor: hexToRgb(isInc ? "#065f46" : "#9f1239"), bold: true }
-      }, "backgroundColor,textFormat");
-      rowCell(r0, 0, 5, { horizontalAlignment: "RIGHT" }, "horizontalAlignment");
-      rowCell(r0, 5, 6, { numberFormat: { type: "NUMBER", pattern: "#,##0.00" }, horizontalAlignment: "RIGHT" }, "numberFormat,horizontalAlignment");
-      fmtReqs.push({
-        updateBorders: {
-          range: { sheetId, startRowIndex: r0, endRowIndex: r0 + 1, startColumnIndex: 0, endColumnIndex: 7 },
-          top: { style: "SOLID", color: hexToRgb(isInc ? "#059669" : "#e11d48") },
-          bottom: { style: "SOLID", color: hexToRgb(isInc ? "#059669" : "#e11d48") }
-        }
-      });
-      rowHeight(r0, 27);
-    } else if (m.kind === "sumInc" || m.kind === "sumExp") {
-      const isInc = m.kind === "sumInc";
-      mergeRow(r0, 0, 5);
-      rowCell(r0, 0, 7, {
-        backgroundColor: hexToRgb(isInc ? "#f0fdf4" : "#fff1f2"),
-        textFormat: { foregroundColor: hexToRgb(isInc ? "#065f46" : "#9f1239"), bold: true }
-      }, "backgroundColor,textFormat");
-      rowCell(r0, 0, 5, { horizontalAlignment: "RIGHT" }, "horizontalAlignment");
-      rowCell(r0, 5, 6, { numberFormat: { type: "NUMBER", pattern: "#,##0.00" }, horizontalAlignment: "RIGHT" }, "numberFormat,horizontalAlignment");
-      rowHeight(r0, 26);
-    } else if (m.kind === "sumNet") {
-      mergeRow(r0, 0, 5);
-      rowCell(r0, 0, 7, {
-        backgroundColor: hexToRgb("#ccfbf1"),
-        textFormat: { foregroundColor: hexToRgb("#0f172a"), bold: true, fontSize: 11 }
-      }, "backgroundColor,textFormat");
-      rowCell(r0, 0, 5, { horizontalAlignment: "RIGHT" }, "horizontalAlignment");
-      rowCell(r0, 5, 6, {
-        numberFormat: { type: "NUMBER", pattern: "#,##0.00" },
-        textFormat: { foregroundColor: hexToRgb("#0f766e"), bold: true, fontSize: 11 },
-        horizontalAlignment: "RIGHT"
-      }, "numberFormat,textFormat,horizontalAlignment");
-      fmtReqs.push({
-        updateBorders: {
-          range: { sheetId, startRowIndex: r0, endRowIndex: r0 + 1, startColumnIndex: 0, endColumnIndex: 7 },
-          top: { style: "SOLID_MEDIUM", color: hexToRgb("#0f766e") },
-          bottom: { style: "SOLID_MEDIUM", color: hexToRgb("#0f766e") }
-        }
-      });
-      rowHeight(r0, 31);
-    } else if (m.kind === "spacer") {
-      rowHeight(r0, 14);
-    }
-  });
-
-  // Column widths
-  const widths = [175, 115, 105, 175, 225, 130, 190];
-  widths.forEach((px, i) => {
-    fmtReqs.push({
-      updateDimensionProperties: {
-        range: { sheetId, dimension: "COLUMNS", startIndex: i, endIndex: i + 1 },
-        properties: { pixelSize: px },
-        fields: "pixelSize"
-      }
-    });
-  });
-
-  await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}:batchUpdate`, {
-    method: "POST",
-    body: JSON.stringify({ requests: fmtReqs })
-  });
-}
-
-// ==========================================
-// BOOTSTRAP & SYNC
-// ==========================================
-async function bootstrapFromGoogle(requestedMonth = null) {
-  setSyncStatus("syncing", "সংযুক্ত হচ্ছে...");
-  await resolveSpreadsheetId();
-
-  const curMonth = formatMonthName(getTodayISO());
-  if (!state.sheetMeta[curMonth]) {
-    await ensureSheetExists(curMonth, { rowCount: 120, columnCount: 7, frozenRowCount: 1 });
-    await rewriteMonthSheetLayout(curMonth, [], 1);
-  }
-
-  let activeMonth = (requestedMonth && state.sheetMeta[requestedMonth]) ? requestedMonth : curMonth;
-  if (!state.sheets.includes(activeMonth)) activeMonth = state.sheets[0];
-
-  const prevMonth = getPrevMonthName(activeMonth);
-  const ranges = [a1Range(activeMonth, "A1:G1000")];
-  const mapKeys = [{ kind: "month", key: activeMonth }];
-
-  if (prevMonth && prevMonth !== activeMonth && state.sheetMeta[prevMonth]) {
-    ranges.push(a1Range(prevMonth, "A1:G1000"));
-    mapKeys.push({ kind: "month", key: prevMonth });
-  }
-  if (state.sheetMeta[LOAN_SHEET_NAME]) {
-    ranges.push(a1Range(LOAN_SHEET_NAME, "A1:K500"));
-    mapKeys.push({ kind: "loans" });
-  }
-  if (state.sheetMeta[CAT_SHEET_NAME]) {
-    ranges.push(a1Range(CAT_SHEET_NAME, "A1:B200"));
-    mapKeys.push({ kind: "cats" });
-  }
-
-  const qParams = ranges.map(r => "ranges=" + encodeURIComponent(r)).join("&");
-  const batchRes = await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}/values:batchGet?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=FORMATTED_STRING&${qParams}`);
-  const valueRanges = batchRes.valueRanges || [];
-
-  state.monthCache = {};
-  state.loans = [];
-  let loadedExp = [], loadedInc = [];
-
-  for (let i = 0; i < mapKeys.length; i++) {
-    const info = mapKeys[i];
-    const rows = (valueRanges[i] && valueRanges[i].values) || [];
-    if (info.kind === "month") {
-      const txs = parseTransactionsFromRows(rows);
-      state.monthCache[info.key] = txs;
-      // Auto-upgrade old flat sheet into separated layout with totals
-      if (!isSheetLayoutCurrent(rows)) {
-        await rewriteMonthSheetLayout(info.key, txs, rows.length);
-      }
-    } else if (info.kind === "loans") {
-      state.loans = parseLoansFromRows(rows);
-    } else if (info.kind === "cats") {
-      rows.slice(1).forEach(r => {
-        if (!r || !r[1]) return;
-        if (String(r[0]).trim() === "Income") loadedInc.push(String(r[1]).trim());
-        else loadedExp.push(String(r[1]).trim());
-      });
-    }
-  }
-
-  if (loadedExp.length > 0) state.expenseCategories = loadedExp;
-  if (loadedInc.length > 0) state.incomeCategories = loadedInc;
-  state.activeMonth = activeMonth;
-  state.transactions = state.monthCache[activeMonth] || [];
-
-  document.getElementById("txDate").value = getTodayISO();
+  document.getElementById("txDate").value = state.todayISO;
   updateTargetSheetHint();
   populateCategories();
 
-  const link = document.getElementById("openSheetLink");
-  link.href = state.spreadsheetUrl;
-  link.style.display = "inline-flex";
-
+  if (state.spreadsheetUrl) {
+    const link = document.getElementById("openSheetLink");
+    link.href = state.spreadsheetUrl;
+    link.style.display = "inline-flex";
+  }
   setSyncStatus("ok");
   renderMonthTabs();
   renderLoansSection();
   renderDashboard();
 }
 
-async function syncNow() {
-  try {
-    await bootstrapFromGoogle(state.activeMonth || null);
-    showToast("✅ সিঙ্ক সম্পন্ন হয়েছে");
-  } catch (err) {
-    handleApiError(err, "⚠️ সিঙ্ক ব্যর্থ: ");
-  }
-}
-
-async function reorganizeAllMonthSheets() {
-  if (!confirm("সব মাসের শিটকে আয়/খরচ আলাদা সেকশন ও মোট হিসাবসহ সাজাতে চান? (কোনো ডেটা মুছবে না)")) return;
-  const btn = document.getElementById("reorgAllBtn");
-  btn.disabled = true; btn.textContent = "⏳ সাজানো হচ্ছে...";
-  setSyncStatus("syncing", "শিট সাজানো হচ্ছে...");
-  try {
-    await queueWrite(async () => {
-      await fetchSpreadsheetMeta(state.spreadsheetId);
-      for (const mTitle of state.sheets) {
-        const rows = await getSheetValues(mTitle, "A1:G1000");
-        const txs = parseTransactionsFromRows(rows);
-        await rewriteMonthSheetLayout(mTitle, txs, rows.length);
-        state.monthCache[mTitle] = txs;
-      }
-    });
-    state.transactions = state.monthCache[state.activeMonth] || [];
-    renderDashboard();
-    setSyncStatus("ok");
-    showToast("✅ সব মাসের শিট নতুন ডিজাইনে সাজানো হয়েছে!");
-  } catch (err) {
-    handleApiError(err, "❌ সমস্যা: ");
-  } finally {
-    btn.disabled = false; btn.textContent = "✨ সব পুরোনো মাসের শিট নতুন ডিজাইনে সাজান";
-  }
-}
-
-// ==========================================
-// SETTINGS MODAL
-// ==========================================
-function openSettingsModal() {
-  document.getElementById("settingsSheetInput").value = state.spreadsheetUrl || state.spreadsheetId || "";
-  document.getElementById("settingsModal").classList.add("open");
-}
-function closeSettingsModal() { document.getElementById("settingsModal").classList.remove("open"); }
-async function applyNewSheetConnection() {
-  const raw = document.getElementById("settingsSheetInput").value.trim();
-  const id = extractSheetId(raw);
-  if (!id) { showToast("⚠️ সঠিক Google Sheet লিংক বা ID দিন।"); return; }
-  const oldId = state.spreadsheetId;
-  state.spreadsheetId = id;
-  try {
-    await fetchSpreadsheetMeta(id);
-    localStorage.setItem(SHEET_ID_KEY, id);
-    closeSettingsModal();
-    await bootstrapFromGoogle(null);
-    showToast("✅ নতুন Sheet সংযুক্ত হয়েছে!");
-  } catch (err) {
-    state.spreadsheetId = oldId;
-    handleApiError(err, "❌ সংযোগ ব্যর্থ: ");
-  }
-}
-
-// ==========================================
-// LOANS & CATEGORIES API
-// ==========================================
-function parseLoansFromRows(rows) {
-  if (!Array.isArray(rows) || rows.length < 2) return [];
-  const loaded = [];
-  for (let i = 1; i < rows.length; i++) {
-    const r = rows[i];
-    if (!r || !r[2]) continue;
-    const total = parseAmount(r[3]);
-    const paid = parseAmount(r[4]);
-    if (total <= 0) continue;
-    const rem = Math.max(0, total - paid);
-    const noteRaw = String(r[8] || "").trim();
-    loaded.push({
-      id: String(r[0] || ("loan_" + Date.now() + "_" + i)).trim(),
-      direction: String(r[1] || "Taken").trim() === "Given" ? "Given" : "Taken",
-      title: String(r[2]).trim(),
-      totalAmount: total,
-      paidAmount: paid,
-      remainingAmount: rem,
-      monthlyInstallment: parseAmount(r[6]),
-      startDate: normalizeDateStr(r[7]) || getTodayISO(),
-      note: noteRaw === "-" ? "" : noteRaw,
-      status: rem <= 0 ? "Paid" : "Active",
-      updatedAt: String(r[10] || "").trim()
-    });
-  }
-  return loaded;
-}
-
-async function writeAllLoansToSheet(loans) {
-  const meta = await ensureSheetExists(LOAN_SHEET_NAME, { rowCount: Math.max(100, loans.length + 20), columnCount: 11, frozenRowCount: 1 });
-  await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}/values/${encodeURIComponent(a1Range(LOAN_SHEET_NAME, "A1:K"))}:clear`, {
-    method: "POST",
-    body: "{}"
-  });
-  const rows = [LOAN_HEADERS].concat(loans.map(l => {
-    const rem = Math.max(0, l.totalAmount - l.paidAmount);
-    return [
-      l.id,
-      l.direction === "Given" ? "Given" : "Taken",
-      sanitizeCell(l.title),
-      l.totalAmount,
-      l.paidAmount,
-      rem,
-      l.monthlyInstallment || 0,
-      "'" + String(l.startDate || getTodayISO()),
-      sanitizeCell(l.note),
-      rem <= 0 ? "Paid" : "Active",
-      l.updatedAt || new Date().toISOString()
-    ];
-  }));
-  await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}/values/${encodeURIComponent(a1Range(LOAN_SHEET_NAME, `A1:K${rows.length}`))}?valueInputOption=USER_ENTERED`, {
-    method: "PUT",
-    body: JSON.stringify({ values: rows })
-  });
-  await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}:batchUpdate`, {
-    method: "POST",
-    body: JSON.stringify({
-      requests: [{
-        repeatCell: {
-          range: { sheetId: meta.sheetId, startRowIndex: 0, endRowIndex: 1, startColumnIndex: 0, endColumnIndex: 11 },
-          cell: {
-            userEnteredFormat: {
-              backgroundColor: hexToRgb("#b45309"),
-              textFormat: { foregroundColor: hexToRgb("#ffffff"), bold: true, fontSize: 11 },
-              horizontalAlignment: "CENTER"
-            }
-          },
-          fields: "userEnteredFormat(backgroundColor,textFormat,horizontalAlignment)"
-        }
-      }, {
-        repeatCell: {
-          range: { sheetId: meta.sheetId, startRowIndex: 1, endRowIndex: Math.max(2, rows.length), startColumnIndex: 3, endColumnIndex: 7 },
-          cell: { userEnteredFormat: { numberFormat: { type: "NUMBER", pattern: "#,##0.00" }, horizontalAlignment: "RIGHT" } },
-          fields: "userEnteredFormat(numberFormat,horizontalAlignment)"
-        }
-      }]
-    })
-  });
-}
-
-async function persistCategories() {
-  try {
-    await queueWrite(async () => {
-      await ensureSheetExists(CAT_SHEET_NAME, { hidden: true, rowCount: 150, columnCount: 2, frozenRowCount: 1 });
-      await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}/values/${encodeURIComponent(a1Range(CAT_SHEET_NAME, "A1:B"))}:clear`, {
-        method: "POST",
-        body: "{}"
-      });
-      const rows = [["Type", "Category"]];
-      state.expenseCategories.forEach(c => { if (c.trim()) rows.push(["Expense", sanitizeCell(c)]); });
-      state.incomeCategories.forEach(c => { if (c.trim()) rows.push(["Income", sanitizeCell(c)]); });
-      await googleFetch(`https://sheets.googleapis.com/v4/spreadsheets/${state.spreadsheetId}/values/${encodeURIComponent(a1Range(CAT_SHEET_NAME, `A1:B${rows.length}`))}?valueInputOption=USER_ENTERED`, {
-        method: "PUT",
-        body: JSON.stringify({ values: rows })
-      });
-    });
-  } catch (err) {
-    handleApiError(err, "⚠️ ক্যাটাগরি সিঙ্ক হয়নি: ");
-  }
-}
-
-// ==========================================
-// UTILS & UI STATUS
-// ==========================================
 function setSyncStatus(kind, label) {
   const statusEl = document.getElementById("userStatusText");
   const syncBtn = document.getElementById("syncBtn");
@@ -1623,10 +865,66 @@ function setSyncStatus(kind, label) {
     statusEl.innerHTML = `<span class="status-dot" style="background:#fb7185;"></span> <span>${escapeHtml(label || "সিঙ্ক সমস্যা")}</span>`;
   } else {
     syncBtn.classList.remove("is-syncing");
-    statusEl.innerHTML = `<span class="status-dot"></span> <span>${escapeHtml(state.spreadsheetTitle || "সংযুক্ত")}</span>`;
+    const name = state.user ? (state.user.displayName || state.user.username) : "সংযুক্ত";
+    statusEl.innerHTML = `<span class="status-dot"></span> <span>${escapeHtml(name)}</span>`;
   }
 }
 
+async function syncNow() {
+  setSyncStatus("syncing", "সিঙ্ক হচ্ছে...");
+  try {
+    const boot = await callServer("apiBootstrap", state.token, state.activeMonth || null);
+    applyBootstrap(boot);
+    showToast("✅ সিঙ্ক সম্পন্ন হয়েছে");
+  } catch (err) {
+    setSyncStatus("error");
+    handleServerError(err, "⚠️ সিঙ্ক ব্যর্থ: ");
+  }
+}
+
+function openAccountModal() {
+  const label = state.user ? `${state.user.displayName || state.user.username} (@${state.user.username})` : "";
+  document.getElementById("accountUserLabel").textContent = label;
+  document.getElementById("oldPasswordInput").value = "";
+  document.getElementById("newPasswordInput").value = "";
+  document.getElementById("confirmNewPasswordInput").value = "";
+  clearAuthErr("pwdErrorBox");
+  document.getElementById("accountModal").classList.add("open");
+}
+
+function closeAccountModal() {
+  document.getElementById("accountModal").classList.remove("open");
+}
+
+async function handleChangePassword(e) {
+  e.preventDefault();
+  clearAuthErr("pwdErrorBox");
+  const oldP = document.getElementById("oldPasswordInput").value;
+  const newP = document.getElementById("newPasswordInput").value;
+  const confP = document.getElementById("confirmNewPasswordInput").value;
+  if (newP !== confP) { showAuthErr("pwdErrorBox", "নতুন দুটি পাসওয়ার্ড মেলেনি!"); return; }
+  const btn = document.getElementById("changePwdBtn");
+  btn.disabled = true; btn.textContent = "⏳ পরিবর্তন হচ্ছে...";
+  try {
+    const res = await callServer("changePassword", state.token, oldP, newP);
+    if (!res.ok) { showAuthErr("pwdErrorBox", res.error || "পরিবর্তন ব্যর্থ হয়েছে।"); return; }
+    closeAccountModal();
+    showToast("✅ পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে");
+  } catch (err) {
+    handleServerError(err, "❌ ");
+  } finally {
+    btn.disabled = false; btn.textContent = "🔑 পাসওয়ার্ড পরিবর্তন করুন";
+  }
+}
+
+async function logoutApp() {
+  const oldTok = state.token;
+  forceToLogin("");
+  showToast("✅ সফলভাবে লগআউট হয়েছে");
+  try { if (oldTok) await callServer("logoutSession", oldTok); } catch (e) {}
+}
+
+// UTILS
 function showToast(msg) {
   if (!msg) return;
   const el = document.getElementById("toast");
@@ -1634,40 +932,17 @@ function showToast(msg) {
   el.classList.add("show");
   setTimeout(() => el.classList.remove("show"), 3000);
 }
-
 function getTodayISO() {
-  try {
-    return new Intl.DateTimeFormat("en-CA", { timeZone: state.timeZone || "Asia/Dhaka", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-  } catch (e) {
-    const d = new Date();
-    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
-  }
+  if (state.todayISO) return state.todayISO;
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split("T")[0];
 }
-
-function normalizeDateStr(val) {
-  const s = String(val || "").trim();
-  if (!s) return "";
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-  const slash = s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
-  if (slash) return `${slash[1]}-${slash[2].padStart(2, "0")}-${slash[3].padStart(2, "0")}`;
-  const mdy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if (mdy) return `${mdy[3]}-${mdy[1].padStart(2, "0")}-${mdy[2].padStart(2, "0")}`;
-  return s;
-}
-
-function normalizeType(rawType) {
-  const t = String(rawType || "").trim().toLowerCase();
-  if (t === "income" || t === "আয়" || t === "আয়" || t.includes("inc")) return "Income";
-  return "Expense";
-}
-
 function formatMonthName(dateStr) {
   const parts = String(dateStr || getTodayISO()).split("-");
   const y = parseInt(parts[0], 10), m = parseInt(parts[1], 10) - 1;
   if (isNaN(y) || isNaN(m) || m < 0 || m > 11) return formatMonthName(getTodayISO());
   return `${MONTH_NAMES[m]} ${y}`;
 }
-
 function getPrevMonthName(monthTitle) {
   const parts = String(monthTitle || "").trim().split(" ");
   if (parts.length !== 2) return null;
@@ -1675,7 +950,6 @@ function getPrevMonthName(monthTitle) {
   if (mIdx === -1 || isNaN(yr)) return null;
   return mIdx === 0 ? `${MONTH_NAMES[11]} ${yr - 1}` : `${MONTH_NAMES[mIdx - 1]} ${yr}`;
 }
-
 function formatGroupDateLabel(dateStr) {
   const today = getTodayISO();
   const parts = String(dateStr || "").split("-");
@@ -1688,14 +962,12 @@ function formatGroupDateLabel(dateStr) {
   }
   return dateStr || "অজানা তারিখ";
 }
-
 function parseAmount(raw) {
   if (typeof raw === "number") return isNaN(raw) ? 0 : raw;
   const bnDigits = { "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4", "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9" };
   const num = parseFloat(String(raw || "0").replace(/[০-৯]/g, d => bnDigits[d]).replace(/[,৳\s]/g, ""));
   return isNaN(num) ? 0 : num;
 }
-
 function formatBDT(num) { return "৳ " + Number(num || 0).toLocaleString("bn-BD"); }
 function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function escapeAttr(s) { return escapeHtml(s).replace(/'/g, "&#39;"); }
@@ -1718,9 +990,7 @@ function updateTargetSheetHint() {
   document.getElementById("targetSheetHint").textContent = "Sub-Sheet: " + formatMonthName(document.getElementById("txDate").value || getTodayISO());
 }
 
-// ==========================================
-// NAVIGATION & MONTH TABS
-// ==========================================
+// NAV
 function switchBottomTab(tabName) {
   document.querySelectorAll(".tab-view").forEach(el => el.classList.remove("active"));
   document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
@@ -1737,13 +1007,13 @@ function switchBottomTab(tabName) {
   window.scrollTo({ top: 0 });
 }
 
+// MONTHS
 function renderMonthTabs() {
   const bar = document.getElementById("monthTabsBar");
   bar.innerHTML = state.sheets.map(m => `<button class="month-tab${m === state.activeMonth ? " active" : ""}" onclick="switchMonth('${escapeAttr(m)}')">${escapeHtml(m)}</button>`).join("")
     + `<button class="month-tab add-month" onclick="openMonthModal()">+ নতুন মাস</button>`;
   document.querySelectorAll(".active-month-label").forEach(el => { el.textContent = state.activeMonth; });
 }
-
 async function switchMonth(monthTitle) {
   state.activeMonth = monthTitle;
   state.selectedChartIdx = null;
@@ -1751,22 +1021,18 @@ async function switchMonth(monthTitle) {
   renderMonthTabs(); renderDashboard();
   setSyncStatus("syncing", "লোড হচ্ছে...");
   try {
-    const rows = await getSheetValues(monthTitle, "A1:G1000");
-    const txs = parseTransactionsFromRows(rows);
-    if (!isSheetLayoutCurrent(rows)) {
-      await queueWrite(() => rewriteMonthSheetLayout(monthTitle, txs, rows.length));
-    }
-    state.monthCache[monthTitle] = txs;
+    const res = await callServer("apiGetMonth", state.token, monthTitle);
+    state.monthCache[monthTitle] = res.transactions || [];
+    if (Array.isArray(res.sheets)) state.sheets = res.sheets;
     if (state.activeMonth === monthTitle) {
-      state.transactions = txs;
+      state.transactions = state.monthCache[monthTitle];
       renderMonthTabs(); renderDashboard();
     }
     setSyncStatus("ok");
   } catch (err) {
-    handleApiError(err);
+    setSyncStatus("error"); handleServerError(err);
   }
 }
-
 function openMonthModal() {
   document.getElementById("newMonthPicker").value = getTodayISO().slice(0, 7);
   document.getElementById("monthModal").classList.add("open");
@@ -1779,30 +1045,20 @@ async function createNewMonthTab() {
   closeMonthModal();
   setSyncStatus("syncing", "তৈরি হচ্ছে...");
   try {
-    let txs = [];
-    await queueWrite(async () => {
-      if (state.sheetMeta[monthTitle]) {
-        const rows = await getSheetValues(monthTitle, "A1:G1000");
-        txs = parseTransactionsFromRows(rows);
-        if (!isSheetLayoutCurrent(rows)) await rewriteMonthSheetLayout(monthTitle, txs, rows.length);
-      } else {
-        await rewriteMonthSheetLayout(monthTitle, [], 1);
-      }
-    });
-    state.monthCache[monthTitle] = txs;
+    const res = await callServer("apiCreateMonth", state.token, monthTitle);
+    state.sheets = res.sheets || state.sheets;
+    state.monthCache[monthTitle] = res.transactions || [];
     state.activeMonth = monthTitle;
     state.selectedChartIdx = null;
-    state.transactions = txs;
+    state.transactions = state.monthCache[monthTitle];
     renderMonthTabs(); renderDashboard(); setSyncStatus("ok");
     showToast("✅ নতুন Sub-Sheet তৈরি হয়েছে: " + monthTitle);
   } catch (err) {
-    handleApiError(err);
+    setSyncStatus("error"); handleServerError(err);
   }
 }
 
-// ==========================================
-// TRANSACTIONS (ADD / EDIT / DELETE)
-// ==========================================
+// TRANSACTIONS
 function openAddTxModal(type) {
   setEntryType(type || "Expense");
   if (!document.getElementById("txDate").value) document.getElementById("txDate").value = getTodayISO();
@@ -1811,7 +1067,6 @@ function openAddTxModal(type) {
   setTimeout(() => document.getElementById("txAmount").focus(), 80);
 }
 function closeAddTxModal() { document.getElementById("addTxModal").classList.remove("open"); }
-
 async function handleAddTransaction(e) {
   e.preventDefault();
   const date = document.getElementById("txDate").value;
@@ -1820,34 +1075,21 @@ async function handleAddTransaction(e) {
   const desc = document.getElementById("txDesc").value.trim();
   if (!date || amount <= 0 || !category || category === "__ADD_NEW__") { showToast("⚠️ সঠিক তথ্য দিন।"); return; }
 
-  const month = formatMonthName(date);
-  const tx = { id: "tx_" + Date.now(), date, type: state.entryType, category, desc, amount, createdAt: new Date().toISOString() };
-
   const btn = document.getElementById("saveTxBtn");
-  btn.disabled = true; btn.textContent = "⏳ Sheet-এ সেভ হচ্ছে...";
-  setSyncStatus("syncing", "সেভ হচ্ছে...");
+  btn.disabled = true; btn.textContent = "⏳ সেভ হচ্ছে...";
   try {
-    let updatedList = [];
-    await queueWrite(async () => {
-      const existingRows = state.sheetMeta[month] ? await getSheetValues(month, "A1:G1000") : [];
-      const existingTxs = parseTransactionsFromRows(existingRows).filter(t => t.id !== tx.id);
-      existingTxs.push(tx);
-      await rewriteMonthSheetLayout(month, existingTxs, existingRows.length);
-      updatedList = parseTransactionsFromRows(
-        existingTxs.map(t => [t.id, t.date, t.type, t.category, t.desc, t.amount, t.createdAt])
-      );
-      updatedList = [tx].concat(existingTxs.filter(t => t.id !== tx.id))
-        .sort((a, b) => b.date.localeCompare(a.date) || String(b.createdAt).localeCompare(String(a.createdAt)));
-    });
-    state.monthCache[month] = updatedList;
-    state.activeMonth = month;
-    state.transactions = updatedList;
+    const res = await callServer("apiAddTransaction", state.token, { date, type: state.entryType, category, desc, amount });
+    if (!state.monthCache[res.month]) state.monthCache[res.month] = [];
+    state.monthCache[res.month].unshift(res.tx);
+    state.sheets = res.sheets || state.sheets;
+    state.activeMonth = res.month;
+    state.transactions = state.monthCache[res.month];
     document.getElementById("txAmount").value = "";
     document.getElementById("txDesc").value = "";
-    closeAddTxModal(); renderMonthTabs(); renderDashboard(); setSyncStatus("ok");
-    showToast("✅ Google Sheet-এ সেভ ও মোট আপডেট হয়েছে!");
+    closeAddTxModal(); renderMonthTabs(); renderDashboard();
+    showToast("✅ হিসাব Google Sheet-এ সেভ হয়েছে!");
   } catch (err) {
-    handleApiError(err, "❌ সেভ ব্যর্থ: ");
+    handleServerError(err, "❌ সেভ ব্যর্থ: ");
   } finally {
     btn.disabled = false; btn.textContent = "✅ হিসাব সেভ করুন";
   }
@@ -1864,55 +1106,40 @@ function openEditModal(txId) {
   document.getElementById("editModal").classList.add("open");
 }
 function closeEditModal() { document.getElementById("editModal").classList.remove("open"); }
-
 async function handleUpdateTransaction(e) {
   e.preventDefault();
   const txId = document.getElementById("editTxId").value;
   const oldTx = state.transactions.find(t => t.id === txId);
   if (!oldTx) { closeEditModal(); return; }
-  const oldMonth = state.activeMonth;
-  const newDate = document.getElementById("editTxDate").value;
-  const newAmount = parseAmount(document.getElementById("editTxAmount").value);
-  const newCategory = document.getElementById("editTxCategory").value;
-  const newDesc = document.getElementById("editTxDesc").value.trim();
-  const newType = state.editEntryType;
-  if (!newDate || newAmount <= 0 || !newCategory || newCategory === "__ADD_NEW__") { showToast("⚠️ সঠিক তথ্য দিন।"); return; }
-
-  const newMonth = formatMonthName(newDate);
-  const updatedTx = { id: txId, date: newDate, type: newType, category: newCategory, desc: newDesc, amount: newAmount, createdAt: oldTx.createdAt || new Date().toISOString() };
-
+  const payload = {
+    id: txId, oldMonth: state.activeMonth,
+    date: document.getElementById("editTxDate").value,
+    amount: parseAmount(document.getElementById("editTxAmount").value),
+    category: document.getElementById("editTxCategory").value,
+    desc: document.getElementById("editTxDesc").value.trim(),
+    type: state.editEntryType, createdAt: oldTx.createdAt
+  };
+  if (!payload.date || payload.amount <= 0 || !payload.category || payload.category === "__ADD_NEW__") {
+    showToast("⚠️ সঠিক তথ্য দিন।"); return;
+  }
   const btn = document.getElementById("updateTxBtn");
   btn.disabled = true; btn.textContent = "⏳ আপডেট হচ্ছে...";
-  setSyncStatus("syncing", "আপডেট হচ্ছে...");
   try {
-    let newMonthList = [];
-    await queueWrite(async () => {
-      if (oldMonth === newMonth) {
-        const rows = await getSheetValues(oldMonth, "A1:G1000");
-        const list = parseTransactionsFromRows(rows).filter(t => t.id !== txId);
-        list.push(updatedTx);
-        await rewriteMonthSheetLayout(oldMonth, list, rows.length);
-        newMonthList = list.sort((a, b) => b.date.localeCompare(a.date) || String(b.createdAt).localeCompare(String(a.createdAt)));
-      } else {
-        const newRows = state.sheetMeta[newMonth] ? await getSheetValues(newMonth, "A1:G1000") : [];
-        const targetList = parseTransactionsFromRows(newRows).filter(t => t.id !== txId);
-        targetList.push(updatedTx);
-        await rewriteMonthSheetLayout(newMonth, targetList, newRows.length);
-        newMonthList = targetList.sort((a, b) => b.date.localeCompare(a.date) || String(b.createdAt).localeCompare(String(a.createdAt)));
-
-        const oldRows = await getSheetValues(oldMonth, "A1:G1000");
-        const oldList = parseTransactionsFromRows(oldRows).filter(t => t.id !== txId);
-        await rewriteMonthSheetLayout(oldMonth, oldList, oldRows.length);
-        state.monthCache[oldMonth] = oldList;
-      }
-    });
-    state.monthCache[newMonth] = newMonthList;
-    state.activeMonth = newMonth;
-    state.transactions = newMonthList;
-    closeEditModal(); renderMonthTabs(); renderDashboard(); setSyncStatus("ok");
-    showToast("✅ হিসাব ও মোট আপডেট হয়েছে!");
+    const res = await callServer("apiUpdateTransaction", state.token, payload);
+    state.sheets = res.sheets || state.sheets;
+    if (res.oldMonth === res.newMonth) {
+      state.monthCache[res.oldMonth] = (state.monthCache[res.oldMonth] || []).map(t => t.id === txId ? res.tx : t);
+    } else {
+      state.monthCache[res.oldMonth] = (state.monthCache[res.oldMonth] || []).filter(t => t.id !== txId);
+      if (!state.monthCache[res.newMonth]) state.monthCache[res.newMonth] = [];
+      state.monthCache[res.newMonth].unshift(res.tx);
+    }
+    state.activeMonth = res.newMonth;
+    state.transactions = state.monthCache[res.newMonth] || [];
+    closeEditModal(); renderMonthTabs(); renderDashboard();
+    showToast("✅ হিসাব আপডেট হয়েছে!");
   } catch (err) {
-    handleApiError(err, "❌ আপডেট ব্যর্থ: ");
+    handleServerError(err, "❌ আপডেট ব্যর্থ: ");
   } finally {
     btn.disabled = false; btn.textContent = "💾 পরিবর্তন সেভ করুন";
   }
@@ -1920,29 +1147,20 @@ async function handleUpdateTransaction(e) {
 
 async function deleteTransaction(txId) {
   if (!confirm("এই হিসাবটি মুছে ফেলতে চান?")) return;
-  const month = state.activeMonth;
   setSyncStatus("syncing", "মুছে ফেলা হচ্ছে...");
   try {
-    let remaining = [];
-    await queueWrite(async () => {
-      const rows = await getSheetValues(month, "A1:G1000");
-      const current = parseTransactionsFromRows(rows);
-      remaining = current.filter(t => t.id !== txId);
-      if (remaining.length === current.length) throw new Error("সারিটি শিটে পাওয়া যায়নি।");
-      await rewriteMonthSheetLayout(month, remaining, rows.length);
-    });
-    state.monthCache[month] = remaining;
-    state.transactions = remaining;
+    const res = await callServer("apiDeleteTransaction", state.token, state.activeMonth, txId);
+    if (!res.ok) { showToast("⚠️ " + (res.error || "পাওয়া যায়নি।")); setSyncStatus("ok"); return; }
+    state.transactions = state.transactions.filter(t => t.id !== txId);
+    state.monthCache[state.activeMonth] = state.transactions;
     renderDashboard(); setSyncStatus("ok");
     showToast("🗑️ Google Sheet থেকে মুছে ফেলা হয়েছে");
   } catch (err) {
-    handleApiError(err, "❌ মুছতে সমস্যা: ");
+    setSyncStatus("error"); handleServerError(err, "❌ মুছতে সমস্যা: ");
   }
 }
 
-// ==========================================
 // CATEGORIES
-// ==========================================
 function populateCategories(selectedVal) {
   const sel = document.getElementById("txCategory");
   const cur = selectedVal || sel.value;
@@ -2009,6 +1227,10 @@ function selectCategoryFromModal(idx) {
   else { setEntryType(state.catModalType); populateCategories(list[idx]); }
   closeCategoryModal();
 }
+async function persistCategories() {
+  try { await callServer("apiSaveCategories", state.token, state.expenseCategories, state.incomeCategories); }
+  catch (err) { handleServerError(err, "⚠️ ক্যাটাগরি সিঙ্ক হয়নি: "); }
+}
 function addCustomCategory() {
   const input = document.getElementById("newCustomCatInput");
   const raw = input.value.trim();
@@ -2041,9 +1263,7 @@ function resetDefaultCategories() {
   persistCategories();
 }
 
-// ==========================================
 // LOANS
-// ==========================================
 function setLoanFilter(f) {
   state.loanFilter = f;
   document.getElementById("loanFilterActiveBtn").classList.toggle("active", f === "ACTIVE");
@@ -2086,64 +1306,39 @@ function openLoanModal(loanId = null) {
   document.getElementById("loanModal").classList.add("open");
 }
 function closeLoanModal() { document.getElementById("loanModal").classList.remove("open"); }
-
 async function handleSaveLoan(e) {
   e.preventDefault();
-  const editId = document.getElementById("editLoanId").value.trim();
-  const direction = state.loanDirection;
-  const title = document.getElementById("loanTitleInput").value.trim();
-  const totalAmount = parseAmount(document.getElementById("loanTotalInput").value);
-  const paidAmount = Math.min(totalAmount, Math.max(0, parseAmount(document.getElementById("loanPaidInput").value)));
-  const monthlyInstallment = Math.max(0, parseAmount(document.getElementById("loanEmiInput").value));
-  const startDate = document.getElementById("loanStartDateInput").value || getTodayISO();
-  const note = document.getElementById("loanNoteInput").value.trim();
-  const addInitialTx = !editId && document.getElementById("loanAddInitialTxCheck").checked;
-  if (!title || totalAmount <= 0) { showToast("⚠️ সঠিক তথ্য দিন।"); return; }
-
-  const rem = Math.max(0, totalAmount - paidAmount);
-  const nowIso = new Date().toISOString();
-  const updatedLoans = editId
-    ? state.loans.map(l => l.id !== editId ? l : { id: editId, direction, title, totalAmount, paidAmount, remainingAmount: rem, monthlyInstallment, startDate, note, status: rem <= 0 ? "Paid" : "Active", updatedAt: nowIso })
-    : [{ id: "loan_" + Date.now(), direction, title, totalAmount, paidAmount, remainingAmount: rem, monthlyInstallment, startDate, note, status: rem <= 0 ? "Paid" : "Active", updatedAt: nowIso }].concat(state.loans);
-
+  const payload = {
+    editId: document.getElementById("editLoanId").value,
+    direction: state.loanDirection,
+    title: document.getElementById("loanTitleInput").value.trim(),
+    totalAmount: parseAmount(document.getElementById("loanTotalInput").value),
+    paidAmount: parseAmount(document.getElementById("loanPaidInput").value),
+    monthlyInstallment: parseAmount(document.getElementById("loanEmiInput").value),
+    startDate: document.getElementById("loanStartDateInput").value || getTodayISO(),
+    note: document.getElementById("loanNoteInput").value.trim(),
+    addInitialTx: document.getElementById("loanAddInitialTxCheck").checked
+  };
+  if (!payload.title || payload.totalAmount <= 0) { showToast("⚠️ সঠিক তথ্য দিন।"); return; }
   const btn = document.getElementById("saveLoanBtn");
   btn.disabled = true; btn.textContent = "⏳ সেভ হচ্ছে...";
   try {
-    let addedTx = null, addedMonth = null, updatedMonthList = null;
-    await queueWrite(async () => {
-      await writeAllLoansToSheet(updatedLoans);
-      if (addInitialTx) {
-        addedMonth = formatMonthName(startDate);
-        addedTx = {
-          id: "tx_" + (Date.now() + 1),
-          date: startDate,
-          type: direction === "Taken" ? "Income" : "Expense",
-          category: direction === "Taken" ? "ধার আদায় / লোন" : "লোন কিস্তি / পরিশোধ",
-          desc: (direction === "Taken" ? "লোন গ্রহণ: " : "ধার প্রদান: ") + title,
-          amount: totalAmount,
-          createdAt: nowIso
-        };
-        const rows = state.sheetMeta[addedMonth] ? await getSheetValues(addedMonth, "A1:G1000") : [];
-        const txs = parseTransactionsFromRows(rows);
-        txs.push(addedTx);
-        await rewriteMonthSheetLayout(addedMonth, txs, rows.length);
-        updatedMonthList = txs.sort((a, b) => b.date.localeCompare(a.date) || String(b.createdAt).localeCompare(String(a.createdAt)));
-      }
-    });
-    state.loans = updatedLoans;
-    if (addedMonth && updatedMonthList) {
-      state.monthCache[addedMonth] = updatedMonthList;
-      if (state.activeMonth === addedMonth) state.transactions = updatedMonthList;
+    const res = await callServer("apiSaveLoan", state.token, payload);
+    state.loans = res.loans || [];
+    state.sheets = res.sheets || state.sheets;
+    if (res.addedTx && res.addedTxMonth) {
+      if (!state.monthCache[res.addedTxMonth]) state.monthCache[res.addedTxMonth] = [];
+      state.monthCache[res.addedTxMonth].unshift(res.addedTx);
+      if (state.activeMonth === res.addedTxMonth) state.transactions = state.monthCache[res.addedTxMonth];
     }
     closeLoanModal(); renderMonthTabs(); renderLoansSection(); renderDashboard();
     showToast("✅ লোন সেভ হয়েছে!");
   } catch (err) {
-    handleApiError(err, "❌ লোন সেভ ব্যর্থ: ");
+    handleServerError(err, "❌ লোন সেভ ব্যর্থ: ");
   } finally {
     btn.disabled = false; btn.textContent = "✅ লোন সেভ করুন";
   }
 }
-
 function openPayLoanModal(loanId) {
   const l = state.loans.find(x => x.id === loanId);
   if (!l) return;
@@ -2162,74 +1357,45 @@ function openPayLoanModal(loanId) {
   document.getElementById("payLoanModal").classList.add("open");
 }
 function closePayLoanModal() { document.getElementById("payLoanModal").classList.remove("open"); }
-
 async function handlePayLoanInstallment(e) {
   e.preventDefault();
-  const loanId = document.getElementById("payLoanIdInput").value;
-  const payDate = document.getElementById("payLoanDateInput").value || getTodayISO();
-  const payAmt = parseAmount(document.getElementById("payLoanAmountInput").value);
-  const payNote = document.getElementById("payLoanNoteInput").value.trim();
-  const recordTx = document.getElementById("payLoanRecordTxCheck").checked;
-  const target = state.loans.find(l => l.id === loanId);
-  if (!target || payAmt <= 0) { showToast("⚠️ সঠিক পরিমাণ দিন।"); return; }
-
-  const newPaid = Math.min(target.totalAmount, target.paidAmount + payAmt);
-  const newRem = Math.max(0, target.totalAmount - newPaid);
-  const nowIso = new Date().toISOString();
-  const updatedLoans = state.loans.map(l => l.id !== loanId ? l : Object.assign({}, l, { paidAmount: newPaid, remainingAmount: newRem, status: newRem <= 0 ? "Paid" : "Active", updatedAt: nowIso }));
-
+  const payload = {
+    loanId: document.getElementById("payLoanIdInput").value,
+    payDate: document.getElementById("payLoanDateInput").value || getTodayISO(),
+    payAmt: parseAmount(document.getElementById("payLoanAmountInput").value),
+    payNote: document.getElementById("payLoanNoteInput").value.trim(),
+    recordTx: document.getElementById("payLoanRecordTxCheck").checked
+  };
+  if (payload.payAmt <= 0) { showToast("⚠️ সঠিক পরিমাণ দিন।"); return; }
   const btn = document.getElementById("confirmPayLoanBtn");
   btn.disabled = true; btn.textContent = "⏳ আপডেট হচ্ছে...";
   try {
-    let addedMonth = null, updatedMonthList = null;
-    await queueWrite(async () => {
-      await writeAllLoansToSheet(updatedLoans);
-      if (recordTx) {
-        addedMonth = formatMonthName(payDate);
-        const descBase = (target.direction === "Taken" ? "লোন কিস্তি: " : "ধার আদায়: ") + target.title;
-        const addedTx = {
-          id: "tx_" + (Date.now() + 1),
-          date: payDate,
-          type: target.direction === "Taken" ? "Expense" : "Income",
-          category: target.direction === "Taken" ? "লোন কিস্তি / পরিশোধ" : "ধার আদায় / লোন",
-          desc: payNote ? `${descBase} (${payNote})` : descBase,
-          amount: payAmt,
-          createdAt: nowIso
-        };
-        const rows = state.sheetMeta[addedMonth] ? await getSheetValues(addedMonth, "A1:G1000") : [];
-        const txs = parseTransactionsFromRows(rows);
-        txs.push(addedTx);
-        await rewriteMonthSheetLayout(addedMonth, txs, rows.length);
-        updatedMonthList = txs.sort((a, b) => b.date.localeCompare(a.date) || String(b.createdAt).localeCompare(String(a.createdAt)));
-      }
-    });
-    state.loans = updatedLoans;
-    if (addedMonth && updatedMonthList) {
-      state.monthCache[addedMonth] = updatedMonthList;
-      if (state.activeMonth === addedMonth) state.transactions = updatedMonthList;
+    const res = await callServer("apiPayLoan", state.token, payload);
+    state.loans = res.loans || [];
+    state.sheets = res.sheets || state.sheets;
+    if (res.addedTx && res.addedTxMonth) {
+      if (!state.monthCache[res.addedTxMonth]) state.monthCache[res.addedTxMonth] = [];
+      state.monthCache[res.addedTxMonth].unshift(res.addedTx);
+      if (state.activeMonth === res.addedTxMonth) state.transactions = state.monthCache[res.addedTxMonth];
     }
     closePayLoanModal(); renderMonthTabs(); renderLoansSection(); renderDashboard();
-    showToast(newRem <= 0 ? "🎉 অভিনন্দন! এই লোনটি পরিশোধ হয়েছে!" : `✅ কিস্তি আপডেট! বাকি: ${formatBDT(newRem)}`);
+    showToast(res.newRem <= 0 ? "🎉 অভিনন্দন! এই লোনটি পরিশোধ হয়েছে!" : `✅ কিস্তি আপডেট! বাকি: ${formatBDT(res.newRem)}`);
   } catch (err) {
-    handleApiError(err, "❌ কিস্তি আপডেট ব্যর্থ: ");
+    handleServerError(err, "❌ কিস্তি আপডেট ব্যর্থ: ");
   } finally {
     btn.disabled = false; btn.textContent = "✅ কিস্তি আপডেট করুন";
   }
 }
-
 async function deleteLoan(loanId) {
   if (!confirm("এই লোনের হিসাবটি মুছে ফেলতে চান?")) return;
-  const updatedLoans = state.loans.filter(l => l.id !== loanId);
   try {
-    await queueWrite(() => writeAllLoansToSheet(updatedLoans));
-    state.loans = updatedLoans;
-    renderLoansSection();
-    showToast("🗑️ লোন মুছে ফেলা হয়েছে");
+    const res = await callServer("apiDeleteLoan", state.token, loanId);
+    state.loans = res.loans || [];
+    renderLoansSection(); showToast("🗑️ লোন মুছে ফেলা হয়েছে");
   } catch (err) {
-    handleApiError(err, "❌ মুছতে সমস্যা: ");
+    handleServerError(err, "❌ মুছতে সমস্যা: ");
   }
 }
-
 function renderLoansSection() {
   let taken = 0, tCount = 0, given = 0, gCount = 0;
   state.loans.forEach(l => {
@@ -2277,9 +1443,7 @@ function renderLoansSection() {
   }).join("");
 }
 
-// ==========================================
-// CHART & DASHBOARD RENDERING
-// ==========================================
+// CHART & RENDERING
 function setChartMode(mode) {
   state.chartMode = mode; state.selectedChartIdx = null;
   document.getElementById("chartModeExpenseBtn").classList.toggle("active", mode === "EXPENSE");
